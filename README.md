@@ -10,13 +10,11 @@
 | Differential calculus and linear algebra | MSE, chain rule, gradients, Hessian | 12 automated tests |
 | Learning-rate stability | Closed-form recurrence + numerical verification | CSV data, visualizations, interactive lab |
 
-**Mathematical notation:** Every equation is typeset from its LaTeX source, including stacked fractions, matrices, summation limits and aligned derivations. The [editable LaTeX version](README_LATEX.md) contains the source. The rendered equations are stored in `assets/math/`.
-
 [Quick start](#1-quick-start) · [Mathematical derivation](#3-mathematical-foundations) · [Experimental results](#7-results-and-analysis) · [Interactive laboratory](#9-interactive-laboratory) · [Code walkthrough](research/CODE_WALKTHROUGH.md) · [Publish on GitHub](#11-publishing-your-personal-github-repository)
 
 ![Actual experiment: learning-rate comparison](results/learning_rate_comparison.png)
 
-**Figure 1.** Actual Python results for three learning rates, initialized identically at zero, over 60 full-batch parameter updates. The vertical axis is logarithmic; the plotting floor is <img src="assets/math/inline-001.png" alt="10^{-15}" width="38" align="middle">, never a modification of the underlying numerical loss.
+**Figure 1.** Actual Python results for three learning rates, initialized identically at zero, over 60 full-batch parameter updates. The vertical axis is logarithmic; the plotting floor is $`10^{-15}`$, never a modification of the underlying numerical loss.
 
 > **Note**
 >
@@ -98,9 +96,9 @@ An ML training library can hide the mathematical decisions behind optimization. 
 
 | ID | Question | Prediction established before comparing numerical evidence |
 | :--- | :--- | :--- |
-| RQ1 | Can gradient descent learn the correct relationship from observations? | A convergent learning rate approaches the unique minimum <img src="assets/math/inline-002.png" alt="(3,2)" width="36" align="middle">. |
+| RQ1 | Can gradient descent learn the correct relationship from observations? | A convergent learning rate approaches the unique minimum $`(3,2)`$. |
 | RQ2 | How does changing the learning rate affect training? | At 60 updates, 0.01 converges more slowly than 0.1; 0.6 diverges. |
-| RQ3 | Why does the learning rate change the behavior? Can the stability range be derived exactly? | The error multipliers imply <img src="assets/math/inline-003.png" alt="0 &lt;\eta &lt;0.5" width="81" align="middle"> for convergence from the specified initialization. |
+| RQ3 | Why does the learning rate change the behavior? Can the stability range be derived exactly? | The error multipliers imply $`0 <\eta <0.5`$ for convergence from the specified initialization. |
 | RQ4 | What happens just below, at and just above the boundary? | 0.49 converges slowly with oscillation, 0.50 oscillates without converging, 0.51 diverges. |
 | RQ5 | Are the implemented gradients mathematically correct? | Finite differences agree with analytic derivatives at four points, within numerical tolerance. |
 | RQ6 | Does the iterative solution agree with the analytical recurrence? | All 427 states agree within the documented floating-point tolerances. |
@@ -111,11 +109,13 @@ These are controlled, deterministic hypotheses and analytical predictions, not s
 
 Assume observations generated from the relationship
 
-<p align="center"><img src="assets/math/display-001.png" alt="y=3x+2." width="121"></p>
+```math
+y=3x+2.
+```
 
 The optimizer is given only the five input/output pairs; it does not use the known slope or intercept as its update rule.
 
-| Observation | Input <img src="assets/math/inline-004.png" alt="x_i" width="16" align="middle"> | Actual target <img src="assets/math/inline-005.png" alt="y_i" width="14" align="middle"> |
+| Observation | Input $`x_i`$ | Actual target $`y_i`$ |
 | ---: | ---: | ---: |
 | 1 | -2 | -4 |
 | 2 | -1 | -1 |
@@ -127,9 +127,11 @@ We use a single numeric input feature, five noiseless observations, a linear mod
 
 The prediction equation is
 
-<p align="center"><img src="assets/math/display-002.png" alt="\hat y_i=wx_i+b" width="132"></p>
+```math
+\hat y_i=wx_i+b
+```
 
-where <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> is weight/slope, <img src="assets/math/inline-007.png" alt="b" width="9" align="middle"> is bias/intercept, <img src="assets/math/inline-004.png" alt="x_i" width="16" align="middle"> is an observed input, <img src="assets/math/inline-005.png" alt="y_i" width="14" align="middle"> is its true target and <img src="assets/math/inline-008.png" alt="\hat y_i" width="14" align="middle"> is its predicted target. We initialize <img src="assets/math/inline-009.png" alt="w=b=0" width="71" align="middle">.
+where $`w`$ is weight/slope, $`b`$ is bias/intercept, $`x_i`$ is an observed input, $`y_i`$ is its true target and $`\hat y_i`$ is its predicted target. We initialize $`w=b=0`$.
 
 ---
 
@@ -137,86 +139,158 @@ where <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> i
 
 ### 3.1 Deriving the loss function
 
-For one data point <img src="assets/math/inline-010.png" alt="x=2,y=8" width="85" align="middle">, assume the model predicts 5. The signed error is <img src="assets/math/inline-011.png" alt="5-8=-3" width="79" align="middle"> and the squared error is <img src="assets/math/inline-012.png" alt="9" width="10" align="middle">. In general:
+For one data point $`x=2,y=8`$, assume the model predicts 5. The signed error is $`5-8=-3`$ and the squared error is $`9`$. In general:
 
-<p align="center"><img src="assets/math/display-003.png" alt="e_i=\hat y_i-y_i=wx_i+b-y_i" width="268"></p>
+```math
+e_i=\hat y_i-y_i=wx_i+b-y_i
+```
 
-<p align="center"><img src="assets/math/display-004.png" alt="\ell_i(w,b)=e_i^2=(wx_i+b-y_i)^2" width="305"></p>
+```math
+\ell_i(w,b)=e_i^2=(wx_i+b-y_i)^2
+```
 
 The square prevents positive and negative errors from cancelling each other. The mean makes the loss a per-observation quantity:
 
-<p align="center"><img src="assets/math/display-005.png" alt="\boxed{L(w,b)=\frac{1}{n}\sum_{i=1}^{n}(wx_i+b-y_i)^2}" width="324"></p>
+```math
+\boxed{L(w,b)=\frac{1}{n}\sum_{i=1}^{n}(wx_i+b-y_i)^2}
+```
 
-Here <img src="assets/math/inline-013.png" alt="n=5" width="41" align="middle">. Zero loss means every training prediction matches its observed target. The MSE has squared target units; the magnitude is not a percentage.
+Here $`n=5`$. Zero loss means every training prediction matches its observed target. The MSE has squared target units; the magnitude is not a percentage.
 
 ### 3.2 Ordinary differentiation vs. partial differentiation
 
-An ordinary derivative <img src="assets/math/inline-014.png" alt="df/dt" width="39" align="middle"> gives the rate of change of a function of one independent variable. A partial derivative <img src="assets/math/inline-015.png" alt="\partial L/\partial w" width="51" align="middle"> describes the local change in <img src="assets/math/inline-016.png" alt="L" width="13" align="middle"> with respect to <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> while holding <img src="assets/math/inline-007.png" alt="b" width="9" align="middle"> and the fixed data constant.
+An ordinary derivative $`df/dt`$ gives the rate of change of a function of one independent variable. A partial derivative $`\partial L/\partial w`$ describes the local change in $`L`$ with respect to $`w`$ while holding $`b`$ and the fixed data constant.
 
 **A constant is not set equal to zero. Its derivative is zero.** For example:
 
-<p align="center"><img src="assets/math/display-006.png" alt="f(x,y)=5x+3y,\qquad \frac{\partial f}{\partial x}=5(1)+3(0)=5." width="451"></p>
+```math
+f(x,y)=5x+3y,\qquad
+\frac{\partial f}{\partial x}=5(1)+3(0)=5.
+```
 
-For <img src="assets/math/inline-017.png" alt="f(x,y)=(x+y)^2=x^2+2xy+y^2" width="239" align="middle">, treating <img src="assets/math/inline-018.png" alt="y" width="11" align="middle"> as a constant still gives <img src="assets/math/inline-019.png" alt="\partial f/\partial x=2x+2y" width="121" align="middle">. The mixed term depends on <img src="assets/math/inline-020.png" alt="x" width="11" align="middle">.
+For $`f(x,y)=(x+y)^2=x^2+2xy+y^2`$, treating $`y`$ as a constant still gives $`\partial f/\partial x=2x+2y`$. The mixed term depends on $`x`$.
 
 ### 3.3 Chain rule from the ground up
 
-For <img src="assets/math/inline-021.png" alt="f(t)=[g(t)]^2" width="92" align="middle">, the chain rule states
+For $`f(t)=[g(t)]^2`$, the chain rule states
 
-<p align="center"><img src="assets/math/display-007.png" alt="\frac{df}{dt}=2g(t)\frac{dg}{dt}." width="146"></p>
+```math
+\frac{df}{dt}=2g(t)\frac{dg}{dt}.
+```
 
-For example, <img src="assets/math/inline-022.png" alt="f(t)=(3t+5)^2" width="110" align="middle"> gives <img src="assets/math/inline-023.png" alt="f&#x27;(t)=2(3t+5)\cdot3=6(3t+5)" width="217" align="middle">.
+For example, $`f(t)=(3t+5)^2`$ gives $`f'(t)=2(3t+5)\cdot3=6(3t+5)`$.
 
-For a single regression observation, write <img src="assets/math/inline-024.png" alt="u=wx+b-y" width="108" align="middle"> and <img src="assets/math/inline-025.png" alt="\ell=u^2" width="45" align="middle">.
+For a single regression observation, write $`u=wx+b-y`$ and $`\ell=u^2`$.
 
-<p align="center"><img src="assets/math/gradient-descent-flow.png" width="510" alt="Parameters and fixed input produce prediction; prediction and fixed target produce error; square and average the error; calculate partial derivatives and update parameters."></p>
+```mermaid
+flowchart LR
+    W["w, b"] --> P["prediction: wx + b"]
+    X["fixed x"] --> P
+    P --> E["error u = prediction − y"]
+    Y["fixed y"] --> E
+    E --> S["squared error u²"]
+    S --> M["mean across all observations"]
+    M --> G["partial derivatives"]
+    G --> U["parameter update"]
+    classDef param fill:#daeaf7,stroke:#3566a8,color:#142b42
+    classDef calc fill:#dff3ef,stroke:#087f78,color:#142b42
+    class W,X,Y param
+    class P,E,S,M,G,U calc
+```
 
 ### 3.4 Partial derivative with respect to the weight
 
-Differentiate the outer function: <img src="assets/math/inline-026.png" alt="d\ell/du=2u=2(wx+b-y)" width="196" align="middle">.
+Differentiate the outer function: $`d\ell/du=2u=2(wx+b-y)`$.
 
-Differentiate the inner function with respect to <img src="assets/math/inline-006.png" alt="w" width="14" align="middle">, holding <img src="assets/math/inline-027.png" alt="x,b,y" width="41" align="middle"> fixed:
+Differentiate the inner function with respect to $`w`$, holding $`x,b,y`$ fixed:
 
-<p align="center"><img src="assets/math/display-008.png" alt="\begin{aligned} \frac{\partial u}{\partial w} &amp;=\frac{\partial(wx)}{\partial w} +\frac{\partial b}{\partial w} -\frac{\partial y}{\partial w}\\ &amp;=w\underbrace{\frac{\partial x}{\partial w}}_{0} +x\underbrace{\frac{\partial w}{\partial w}}_{1}+0-0\\ &amp;=x. \end{aligned}" width="286"></p>
+```math
+\begin{aligned}
+\frac{\partial u}{\partial w}
+&=\frac{\partial(wx)}{\partial w}
++\frac{\partial b}{\partial w}
+-\frac{\partial y}{\partial w}\\
+&=w\underbrace{\frac{\partial x}{\partial w}}_{0}
++x\underbrace{\frac{\partial w}{\partial w}}_{1}+0-0\\
+&=x.
+\end{aligned}
+```
 
 Use the chain rule to multiply the two derivatives:
 
-<p align="center"><img src="assets/math/display-009.png" alt="\frac{\partial \ell}{\partial w} =\frac{d\ell}{du}\frac{\partial u}{\partial w} =2(wx+b-y)x." width="320"></p>
+```math
+\frac{\partial \ell}{\partial w}
+=\frac{d\ell}{du}\frac{\partial u}{\partial w}
+=2(wx+b-y)x.
+```
 
-The mean is a sum divided by constant <img src="assets/math/inline-028.png" alt="n" width="12" align="middle">. Thus
+The mean is a sum divided by constant $`n`$. Thus
 
-<p align="center"><img src="assets/math/display-010.png" alt="\boxed{ \frac{\partial L}{\partial w} =\frac{2}{n}\sum_{i=1}^{n}x_i(wx_i+b-y_i) }" width="304"></p>
+```math
+\boxed{
+\frac{\partial L}{\partial w}
+=\frac{2}{n}\sum_{i=1}^{n}x_i(wx_i+b-y_i)
+}
+```
 
 **Independent derivation by algebraic expansion.** This addresses why constant terms remain in the final answer:
 
-<p align="center"><img src="assets/math/display-011.png" alt="\begin{aligned} \ell&amp;=[wx+(b-y)]^2\\ &amp;=w^2x^2+2wx(b-y)+(b-y)^2. \end{aligned}" width="342"></p>
+```math
+\begin{aligned}
+\ell&=[wx+(b-y)]^2\\
+&=w^2x^2+2wx(b-y)+(b-y)^2.
+\end{aligned}
+```
 
 Differentiate term by term:
 
-<p align="center"><img src="assets/math/display-012.png" alt="\begin{aligned} \frac{\partial\ell}{\partial w} &amp;=2wx^2+2x(b-y)+0\\ &amp;=2x(wx+b-y). \end{aligned}" width="280"></p>
+```math
+\begin{aligned}
+\frac{\partial\ell}{\partial w}
+&=2wx^2+2x(b-y)+0\\
+&=2x(wx+b-y).
+\end{aligned}
+```
 
-Only the term <img src="assets/math/inline-029.png" alt="(b-y)^2" width="54" align="middle"> is wholly independent of <img src="assets/math/inline-006.png" alt="w" width="14" align="middle">. A constant coefficient multiplied by <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> must remain. Both derivations give the same result.
+Only the term $`(b-y)^2`$ is wholly independent of $`w`$. A constant coefficient multiplied by $`w`$ must remain. Both derivations give the same result.
 
 ### 3.5 Partial derivative with respect to the bias
 
-Hold <img src="assets/math/inline-030.png" alt="w,x,y" width="46" align="middle"> fixed. The inner derivative is
+Hold $`w,x,y`$ fixed. The inner derivative is
 
-<p align="center"><img src="assets/math/display-013.png" alt="\begin{aligned} \frac{\partial u}{\partial b} &amp;=\frac{\partial(wx)}{\partial b} +\frac{\partial b}{\partial b} -\frac{\partial y}{\partial b}\\ &amp;=0+1-0=1. \end{aligned}" width="245"></p>
+```math
+\begin{aligned}
+\frac{\partial u}{\partial b}
+&=\frac{\partial(wx)}{\partial b}
++\frac{\partial b}{\partial b}
+-\frac{\partial y}{\partial b}\\
+&=0+1-0=1.
+\end{aligned}
+```
 
 Then
 
-<p align="center"><img src="assets/math/display-014.png" alt="\frac{\partial \ell}{\partial b} =\frac{d\ell}{du}\frac{\partial u}{\partial b} =2(wx+b-y)(1)." width="325"></p>
+```math
+\frac{\partial \ell}{\partial b}
+=\frac{d\ell}{du}\frac{\partial u}{\partial b}
+=2(wx+b-y)(1).
+```
 
 Taking the mean:
 
-<p align="center"><img src="assets/math/display-015.png" alt="\boxed{ \frac{\partial L}{\partial b} =\frac{2}{n}\sum_{i=1}^{n}(wx_i+b-y_i) }" width="279"></p>
+```math
+\boxed{
+\frac{\partial L}{\partial b}
+=\frac{2}{n}\sum_{i=1}^{n}(wx_i+b-y_i)
+}
+```
 
-The same result follows by expanding <img src="assets/math/inline-031.png" alt="\ell=[b+(wx-y)]^2=b^2+2b(wx-y)+(wx-y)^2" width="349" align="middle"> and differentiating with respect to <img src="assets/math/inline-007.png" alt="b" width="9" align="middle">: <img src="assets/math/inline-032.png" alt="2b+2(wx-y)+0" width="133" align="middle">.
+The same result follows by expanding $`\ell=[b+(wx-y)]^2=b^2+2b(wx-y)+(wx-y)^2`$ and differentiating with respect to $`b`$: $`2b+2(wx-y)+0`$.
 
 | Gradient | Inner derivative | Final expression |
 | :--- | :--- | :--- |
-| Weight <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> | <img src="assets/math/inline-004.png" alt="x_i" width="16" align="middle"> | <img src="assets/math/inline-033.png" alt="\frac{2}{n}\sum_i x_i e_i" width="63" align="middle"> |
-| Bias <img src="assets/math/inline-007.png" alt="b" width="9" align="middle"> | <img src="assets/math/inline-034.png" alt="1" width="9" align="middle"> | <img src="assets/math/inline-035.png" alt="\frac{2}{n}\sum_i e_i" width="50" align="middle"> |
+| Weight $`w`$ | $`x_i`$ | $`\frac{2}{n}\sum_i x_i e_i`$ |
+| Bias $`b`$ | $`1`$ | $`\frac{2}{n}\sum_i e_i`$ |
 
 ---
 
@@ -224,9 +298,9 @@ The same result follows by expanding <img src="assets/math/inline-031.png" alt="
 
 ### 4.1 Why a derivative tells us the direction
 
-Use a simpler illustrative function <img src="assets/math/inline-036.png" alt="F(w)=(w-3)^2" width="117" align="middle"> (distinct from our two-parameter regression loss). Its derivative is <img src="assets/math/inline-037.png" alt="F&#x27;(w)=2(w-3)" width="122" align="middle">.
+Use a simpler illustrative function $`F(w)=(w-3)^2`$ (distinct from our two-parameter regression loss). Its derivative is $`F'(w)=2(w-3)`$.
 
-| <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> | <img src="assets/math/inline-038.png" alt="F(w)" width="38" align="middle"> | <img src="assets/math/inline-039.png" alt="F&#x27;(w)" width="42" align="middle"> |
+| $`w`$ | $`F(w)`$ | $`F'(w)`$ |
 | ---: | ---: | ---: |
 | 0 | 9 | -6 |
 | 1 | 4 | -4 |
@@ -240,31 +314,41 @@ A negative derivative means increasing the parameter slightly decreases loss; a 
 
 ### 4.2 From the fundamental definition of a derivative
 
-<p align="center"><img src="assets/math/display-016.png" alt="F&#x27;(w)=\lim_{\Delta w\to0}\frac{F(w+\Delta w)-F(w)}{\Delta w}" width="349"></p>
+```math
+F'(w)=\lim_{\Delta w\to0}\frac{F(w+\Delta w)-F(w)}{\Delta w}
+```
 
-For a sufficiently small step <img src="assets/math/inline-040.png" alt="\Delta w" width="27" align="middle">, first-order Taylor expansion gives
+For a sufficiently small step $`\Delta w`$, first-order Taylor expansion gives
 
-<p align="center"><img src="assets/math/display-017.png" alt="\Delta F=F(w+\Delta w)-F(w)\approx F&#x27;(w)\Delta w." width="400"></p>
+```math
+\Delta F=F(w+\Delta w)-F(w)\approx F'(w)\Delta w.
+```
 
 Choose a step opposite the derivative:
 
-<p align="center"><img src="assets/math/display-018.png" alt="\Delta w=-\eta F&#x27;(w),\qquad \eta&gt;0." width="276"></p>
+```math
+\Delta w=-\eta F'(w),\qquad \eta>0.
+```
 
 Substituting this choice gives
 
-<p align="center"><img src="assets/math/display-019.png" alt="\Delta F\approx-\eta[F&#x27;(w)]^2\leq0." width="233"></p>
+```math
+\Delta F\approx-\eta[F'(w)]^2\leq0.
+```
 
-For a nonzero derivative and sufficiently small positive learning rate, the loss decreases. Since <img src="assets/math/inline-041.png" alt="\Delta w=w_{\text{new}}-w_{\text{old}}" width="127" align="middle">, rearrange:
+For a nonzero derivative and sufficiently small positive learning rate, the loss decreases. Since $`\Delta w=w_{\text{new}}-w_{\text{old}}`$, rearrange:
 
-<p align="center"><img src="assets/math/display-020.png" alt="\boxed{w_{\text{new}}=w_{\text{old}}-\eta F&#x27;(w_{\text{old}})}" width="258"></p>
+```math
+\boxed{w_{\text{new}}=w_{\text{old}}-\eta F'(w_{\text{old}})}
+```
 
-This is an **algorithmic choice motivated by calculus**, not an identity mechanically obtained by differentiating. The derivative points uphill; the minus sign selects the downhill direction, while <img src="assets/math/inline-042.png" alt="\eta" width="11" align="middle"> scales the step.
+This is an **algorithmic choice motivated by calculus**, not an identity mechanically obtained by differentiating. The derivative points uphill; the minus sign selects the downhill direction, while $`\eta`$ scales the step.
 
 ### 4.3 Why learning rate matters
 
-For the illustrative one-variable loss starting at <img src="assets/math/inline-043.png" alt="w=1" width="43" align="middle">, <img src="assets/math/inline-044.png" alt="F=4" width="44" align="middle"> and <img src="assets/math/inline-045.png" alt="F&#x27;=-4" width="60" align="middle">.
+For the illustrative one-variable loss starting at $`w=1`$, $`F=4`$ and $`F'=-4`$.
 
-| Learning rate | Update <img src="assets/math/inline-046.png" alt="1-\eta(-4)" width="69" align="middle"> | New loss <img src="assets/math/inline-047.png" alt="(w_{\text{new}}-3)^2" width="79" align="middle"> |
+| Learning rate | Update $`1-\eta(-4)`$ | New loss $`(w_{\text{new}}-3)^2`$ |
 | ---: | ---: | ---: |
 | 0.1 | 1.4 | 2.56 |
 | 0.5 | 3 | 0 |
@@ -276,31 +360,47 @@ A step can overshoot. The value 0.5 is ideal for this illustrative scalar quadra
 
 The first-order approximation for our actual loss is
 
-<p align="center"><img src="assets/math/display-021.png" alt="\Delta L\approx \frac{\partial L}{\partial w}\Delta w+ \frac{\partial L}{\partial b}\Delta b." width="238"></p>
+```math
+\Delta L\approx \frac{\partial L}{\partial w}\Delta w+
+\frac{\partial L}{\partial b}\Delta b.
+```
 
-Choose <img src="assets/math/inline-048.png" alt="\Delta w=-\eta\partial L/\partial w" width="118" align="middle"> and <img src="assets/math/inline-049.png" alt="\Delta b=-\eta\partial L/\partial b" width="109" align="middle">:
+Choose $`\Delta w=-\eta\partial L/\partial w`$ and $`\Delta b=-\eta\partial L/\partial b`$:
 
-<p align="center"><img src="assets/math/display-022.png" alt="\Delta L\approx-\eta\left[ \left(\frac{\partial L}{\partial w}\right)^2+ \left(\frac{\partial L}{\partial b}\right)^2\right]." width="325"></p>
+```math
+\Delta L\approx-\eta\left[
+\left(\frac{\partial L}{\partial w}\right)^2+
+\left(\frac{\partial L}{\partial b}\right)^2\right].
+```
 
 The bracket is nonnegative. This derives both update equations, with derivatives evaluated at the old parameter values:
 
-<p align="center"><img src="assets/math/display-023.png" alt="\boxed{w_{t+1}=w_t-\eta\frac{\partial L}{\partial w}(w_t,b_t)}" width="263"></p>
+```math
+\boxed{w_{t+1}=w_t-\eta\frac{\partial L}{\partial w}(w_t,b_t)}
+```
 
-<p align="center"><img src="assets/math/display-024.png" alt="\boxed{b_{t+1}=b_t-\eta\frac{\partial L}{\partial b}(w_t,b_t)}" width="248"></p>
+```math
+\boxed{b_{t+1}=b_t-\eta\frac{\partial L}{\partial b}(w_t,b_t)}
+```
 
 In vector notation:
 
-<p align="center"><img src="assets/math/display-025.png" alt="\boldsymbol{\theta}=\begin{bmatrix}w\\b\end{bmatrix},\qquad \nabla L=\begin{bmatrix}\partial L/\partial w\\\partial L/\partial b\end{bmatrix}" width="307"></p>
+```math
+\boldsymbol{\theta}=\begin{bmatrix}w\\b\end{bmatrix},\qquad
+\nabla L=\begin{bmatrix}\partial L/\partial w\\\partial L/\partial b\end{bmatrix}
+```
 
-<p align="center"><img src="assets/math/display-026.png" alt="\boxed{\boldsymbol\theta_{t+1}=\boldsymbol\theta_t-\eta\nabla L(\boldsymbol\theta_t)}" width="229"></p>
+```math
+\boxed{\boldsymbol\theta_{t+1}=\boldsymbol\theta_t-\eta\nabla L(\boldsymbol\theta_t)}
+```
 
-The negative gradient is the direction of steepest *local* decrease in Euclidean geometry; this follows from the Cauchy–Schwarz inequality applied to the directional derivative <img src="assets/math/inline-050.png" alt="\nabla L^T d" width="44" align="middle"> for unit <img src="assets/math/inline-051.png" alt="d" width="11" align="middle">. Finite steps still require a suitable learning rate.
+The negative gradient is the direction of steepest *local* decrease in Euclidean geometry; this follows from the Cauchy–Schwarz inequality applied to the directional derivative $`\nabla L^T d`$ for unit $`d`$. Finite steps still require a suitable learning rate.
 
 ### 4.5 Manual computation: initialization and first step
 
-At <img src="assets/math/inline-052.png" alt="(w,b)=(0,0)" width="95" align="middle">, all predictions are zero.
+At $`(w,b)=(0,0)`$, all predictions are zero.
 
-| <img src="assets/math/inline-020.png" alt="x" width="11" align="middle"> | <img src="assets/math/inline-018.png" alt="y" width="11" align="middle"> | <img src="assets/math/inline-053.png" alt="\hat{y}" width="11" align="middle"> | <img src="assets/math/inline-054.png" alt="e=\hat{y}-y" width="67" align="middle"> | <img src="assets/math/inline-055.png" alt="e^2" width="15" align="middle"> | <img src="assets/math/inline-056.png" alt="xe" width="19" align="middle"> |
+| $`x`$ | $`y`$ | $`\hat{y}`$ | $`e=\hat{y}-y`$ | $`e^2`$ | $`xe`$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | -2 | -4 | 0 | 4 | 16 | -8 |
 | -1 | -1 | 0 | 1 | 1 | -1 |
@@ -311,15 +411,22 @@ At <img src="assets/math/inline-052.png" alt="(w,b)=(0,0)" width="95" align="mid
 
 Therefore:
 
-<p align="center"><img src="assets/math/display-027.png" alt="L(0,0)=110/5=22,\quad \frac{\partial L}{\partial w}=2(-30)/5=-12,\quad \frac{\partial L}{\partial b}=2(-10)/5=-4." width="720"></p>
+```math
+L(0,0)=110/5=22,\quad
+\frac{\partial L}{\partial w}=2(-30)/5=-12,\quad
+\frac{\partial L}{\partial b}=2(-10)/5=-4.
+```
 
-Using <img src="assets/math/inline-057.png" alt="\eta=0.1" width="52" align="middle">:
+Using $`\eta=0.1`$:
 
-<p align="center"><img src="assets/math/display-028.png" alt="w_1=0-0.1(-12)=1.2,\qquad b_1=0-0.1(-4)=0.4." width="533"></p>
+```math
+w_1=0-0.1(-12)=1.2,\qquad
+b_1=0-0.1(-4)=0.4.
+```
 
-The updated prediction is <img src="assets/math/inline-058.png" alt="\hat{y}=1.2x+0.4" width="101" align="middle">.
+The updated prediction is $`\hat{y}=1.2x+0.4`$.
 
-| <img src="assets/math/inline-020.png" alt="x" width="11" align="middle"> | <img src="assets/math/inline-018.png" alt="y" width="11" align="middle"> | Updated prediction | Updated error | Squared error |
+| $`x`$ | $`y`$ | Updated prediction | Updated error | Squared error |
 | ---: | ---: | ---: | ---: | ---: |
 | -2 | -4 | -2.0 | 2.0 | 4.00 |
 | -1 | -1 | -0.8 | 0.2 | 0.04 |
@@ -328,13 +435,15 @@ The updated prediction is <img src="assets/math/inline-058.png" alt="\hat{y}=1.2
 | 2 | 8 | 2.8 | -5.2 | 27.04 |
 | **Sum** | | | | **45.20** |
 
-<p align="center"><img src="assets/math/display-029.png" alt="L(1.2,0.4)=45.20/5=9.04." width="290"></p>
+```math
+L(1.2,0.4)=45.20/5=9.04.
+```
 
-The relative reduction after one update is <img src="assets/math/inline-059.png" alt="(22-9.04)/22\times100=58.91\%" width="215" align="middle"> (rounded). A second gradient evaluation at the new parameters gives <img src="assets/math/inline-060.png" alt="(-7.2,-3.2)" width="85" align="middle">, so <img src="assets/math/inline-061.png" alt="(w_2,b_2)=(1.92,0.72)" width="147" align="middle"> and <img src="assets/math/inline-062.png" alt="L_2=3.9712" width="85" align="middle">. The algorithm repeats this process.
+The relative reduction after one update is $`(22-9.04)/22\times100=58.91\%`$ (rounded). A second gradient evaluation at the new parameters gives $`(-7.2,-3.2)`$, so $`(w_2,b_2)=(1.92,0.72)`$ and $`L_2=3.9712`$. The algorithm repeats this process.
 
 ![Actual data and predicted regression lines](results/prediction_progress.png)
 
-**Figure 2.** Predictions at initialization, after one update and after 60 updates with <img src="assets/math/inline-057.png" alt="\eta=0.1" width="52" align="middle">, plotted with the observed points and true data-generating relationship.
+**Figure 2.** Predictions at initialization, after one update and after 60 updates with $`\eta=0.1`$, plotted with the observed points and true data-generating relationship.
 
 ---
 
@@ -342,21 +451,37 @@ The relative reduction after one update is <img src="assets/math/inline-059.png"
 
 ### 5.1 Simplify the actual loss using the dataset
 
-Because <img src="assets/math/inline-063.png" alt="y_i=3x_i+2" width="85" align="middle">:
+Because $`y_i=3x_i+2`$:
 
-<p align="center"><img src="assets/math/display-030.png" alt="e_i=(w-3)x_i+(b-2)." width="249"></p>
+```math
+e_i=(w-3)x_i+(b-2).
+```
 
 For the fixed observations:
 
-<p align="center"><img src="assets/math/display-031.png" alt="\frac{1}{5}\sum x_i=0,\qquad \frac{1}{5}\sum x_i^2=\frac{4+1+0+1+4}{5}=2." width="508"></p>
+```math
+\frac{1}{5}\sum x_i=0,\qquad
+\frac{1}{5}\sum x_i^2=\frac{4+1+0+1+4}{5}=2.
+```
 
 Expand the squared error and average:
 
-<p align="center"><img src="assets/math/display-032.png" alt="\begin{aligned} L(w,b) &amp;=\frac{1}{5}\sum_i[(w-3)x_i+(b-2)]^2\\ &amp;=(w-3)^2\frac{1}{5}\sum_i x_i^2\\ &amp;\quad+2(w-3)(b-2)\frac{1}{5}\sum_i x_i+(b-2)^2\\ &amp;=\boxed{2(w-3)^2+(b-2)^2}. \end{aligned}" width="458"></p>
+```math
+\begin{aligned}
+L(w,b)
+&=\frac{1}{5}\sum_i[(w-3)x_i+(b-2)]^2\\
+&=(w-3)^2\frac{1}{5}\sum_i x_i^2\\
+&\quad+2(w-3)(b-2)\frac{1}{5}\sum_i x_i+(b-2)^2\\
+&=\boxed{2(w-3)^2+(b-2)^2}.
+\end{aligned}
+```
 
-This is a nonnegative strictly convex quadratic whose unique zero-loss minimum is <img src="assets/math/inline-064.png" alt="(w,b)=(3,2)" width="95" align="middle">. Its gradients simplify to
+This is a nonnegative strictly convex quadratic whose unique zero-loss minimum is $`(w,b)=(3,2)`$. Its gradients simplify to
 
-<p align="center"><img src="assets/math/display-033.png" alt="\frac{\partial L}{\partial w}=4(w-3),\qquad \frac{\partial L}{\partial b}=2(b-2)." width="359"></p>
+```math
+\frac{\partial L}{\partial w}=4(w-3),\qquad
+\frac{\partial L}{\partial b}=2(b-2).
+```
 
 This is also an independent check of the general chain-rule formulas. The iterative implementation uses the observation-level formula—not these target-dependent simplified equations.
 
@@ -364,81 +489,123 @@ This is also an independent check of the general chain-rule formulas. The iterat
 
 Substitute the simplified derivative into the update:
 
-<p align="center"><img src="assets/math/display-034.png" alt="\begin{aligned} w_{t+1}&amp;=w_t-4\eta(w_t-3),\\ w_{t+1}-3&amp;=(1-4\eta)(w_t-3). \end{aligned}" width="288"></p>
+```math
+\begin{aligned}
+w_{t+1}&=w_t-4\eta(w_t-3),\\
+w_{t+1}-3&=(1-4\eta)(w_t-3).
+\end{aligned}
+```
 
 Similarly:
 
-<p align="center"><img src="assets/math/display-035.png" alt="b_{t+1}-2=(1-2\eta)(b_t-2)." width="275"></p>
+```math
+b_{t+1}-2=(1-2\eta)(b_t-2).
+```
 
-Define parameter errors <img src="assets/math/inline-065.png" alt="a_t=w_t-3" width="80" align="middle"> and <img src="assets/math/inline-066.png" alt="c_t=b_t-2" width="74" align="middle">:
+Define parameter errors $`a_t=w_t-3`$ and $`c_t=b_t-2`$:
 
-<p align="center"><img src="assets/math/display-036.png" alt="a_{t+1}=(1-4\eta)a_t,\qquad c_{t+1}=(1-2\eta)c_t." width="402"></p>
+```math
+a_{t+1}=(1-4\eta)a_t,\qquad
+c_{t+1}=(1-2\eta)c_t.
+```
 
-After <img src="assets/math/inline-067.png" alt="t" width="8" align="middle"> iterations, starting from <img src="assets/math/inline-068.png" alt="a_0=-3,c_0=-2" width="121" align="middle">:
+After $`t`$ iterations, starting from $`a_0=-3,c_0=-2`$:
 
-<p align="center"><img src="assets/math/display-037.png" alt="\boxed{w_t=3[1-(1-4\eta)^t]}" width="228"></p>
+```math
+\boxed{w_t=3[1-(1-4\eta)^t]}
+```
 
-<p align="center"><img src="assets/math/display-038.png" alt="\boxed{b_t=2[1-(1-2\eta)^t]}" width="221"></p>
+```math
+\boxed{b_t=2[1-(1-2\eta)^t]}
+```
 
 The analytical loss trajectory follows by substituting them into the simplified loss:
 
-<p align="center"><img src="assets/math/display-039.png" alt="\boxed{L_t=18(1-4\eta)^{2t}+4(1-2\eta)^{2t}}" width="328"></p>
+```math
+\boxed{L_t=18(1-4\eta)^{2t}+4(1-2\eta)^{2t}}
+```
 
-For example, at <img src="assets/math/inline-069.png" alt="t=1,\eta=0.1" width="94" align="middle">, <img src="assets/math/inline-070.png" alt="L_1=18(0.6)^2+4(0.8)^2=6.48+2.56=9.04" width="308" align="middle">.
+For example, at $`t=1,\eta=0.1`$, $`L_1=18(0.6)^2+4(0.8)^2=6.48+2.56=9.04`$.
 
 ### 5.3 Prove convergence rather than guessing a learning rate
 
-The real sequence <img src="assets/math/inline-071.png" alt="q^t" width="14" align="middle"> approaches zero exactly when <img src="assets/math/inline-072.png" alt="\lvert q\rvert&lt;1" width="46" align="middle">. Both error components are nonzero initially, so both conditions must hold:
+The real sequence $`q^t`$ approaches zero exactly when $`\lvert q\rvert<1`$. Both error components are nonzero initially, so both conditions must hold:
 
-<p align="center"><img src="assets/math/display-040.png" alt="\lvert 1-4\eta\rvert&lt;1\quad\text{and}\quad\lvert 1-2\eta\rvert&lt;1." width="328"></p>
+```math
+\lvert 1-4\eta\rvert<1\quad\text{and}\quad\lvert 1-2\eta\rvert<1.
+```
 
 For the weight:
 
-<p align="center"><img src="assets/math/display-041.png" alt="-1&lt;1-4\eta&lt;1 \Rightarrow -2&lt;-4\eta&lt;0 \Rightarrow 0&lt;\eta&lt;0.5." width="503"></p>
+```math
+-1<1-4\eta<1
+\Rightarrow -2<-4\eta<0
+\Rightarrow 0<\eta<0.5.
+```
 
 For the bias:
 
-<p align="center"><img src="assets/math/display-042.png" alt="-1&lt;1-2\eta&lt;1\Rightarrow0&lt;\eta&lt;1." width="308"></p>
+```math
+-1<1-2\eta<1\Rightarrow0<\eta<1.
+```
 
 Intersect the intervals:
 
-<p align="center"><img src="assets/math/display-043.png" alt="\boxed{0&lt;\eta&lt;0.5}." width="141"></p>
+```math
+\boxed{0<\eta<0.5}.
+```
 
-At <img src="assets/math/inline-073.png" alt="\eta=0.5" width="52" align="middle">, <img src="assets/math/inline-074.png" alt="1-4\eta=-1" width="86" align="middle"> (weight oscillates between 0 and 6 under zero initialization), and <img src="assets/math/inline-075.png" alt="1-2\eta=0" width="75" align="middle"> (bias reaches 2 after one step). The loss is exactly 18 for every subsequent step. For <img src="assets/math/inline-076.png" alt="\eta&gt;0.5" width="52" align="middle">, the weight error multiplier has magnitude above one and grows under this initialization, even if the bias error decreases.
+At $`\eta=0.5`$, $`1-4\eta=-1`$ (weight oscillates between 0 and 6 under zero initialization), and $`1-2\eta=0`$ (bias reaches 2 after one step). The loss is exactly 18 for every subsequent step. For $`\eta>0.5`$, the weight error multiplier has magnitude above one and grows under this initialization, even if the bias error decreases.
 
 ### 5.4 Matrix formulation and the Hessian
 
 Introduce the design matrix and parameter/target vectors:
 
-<p align="center"><img src="assets/math/display-044.png" alt="A=\begin{bmatrix}-2&amp;1\\-1&amp;1\\0&amp;1\\1&amp;1\\2&amp;1\end{bmatrix},\quad \theta=\begin{bmatrix}w\\b\end{bmatrix},\quad y=\begin{bmatrix}-4\\-1\\2\\5\\8\end{bmatrix}." width="413"></p>
+```math
+A=\begin{bmatrix}-2&1\\-1&1\\0&1\\1&1\\2&1\end{bmatrix},\quad
+\theta=\begin{bmatrix}w\\b\end{bmatrix},\quad
+y=\begin{bmatrix}-4\\-1\\2\\5\\8\end{bmatrix}.
+```
 
-<p align="center"><img src="assets/math/display-045.png" alt="L(\theta)=\frac{1}{5}\&#124;A\theta-y\&#124;_2^2,\quad \nabla L=\frac{2}{5}A^T(A\theta-y)." width="433"></p>
+```math
+L(\theta)=\frac{1}{5}\|A\theta-y\|_2^2,\quad
+\nabla L=\frac{2}{5}A^T(A\theta-y).
+```
 
 The Hessian (matrix of second partial derivatives):
 
-<p align="center"><img src="assets/math/display-046.png" alt="H=\nabla^2L=\frac{2}{5}A^TA =\begin{bmatrix}4&amp;0\\0&amp;2\end{bmatrix}." width="301"></p>
+```math
+H=\nabla^2L=\frac{2}{5}A^TA
+=\begin{bmatrix}4&0\\0&2\end{bmatrix}.
+```
 
-The eigenvalues are 4 and 2, strictly positive. A fixed learning rate for this positive-definite quadratic is guaranteed to converge from any initial state if the spectral radius of <img src="assets/math/inline-077.png" alt="I-\eta H" width="53" align="middle"> is below 1. Equivalently,
+The eigenvalues are 4 and 2, strictly positive. A fixed learning rate for this positive-definite quadratic is guaranteed to converge from any initial state if the spectral radius of $`I-\eta H`$ is below 1. Equivalently,
 
-<p align="center"><img src="assets/math/display-047.png" alt="0&lt;\eta&lt;\frac{2}{\lambda_{\max}(H)}=\frac{2}{4}=0.5." width="291"></p>
+```math
+0<\eta<\frac{2}{\lambda_{\max}(H)}=\frac{2}{4}=0.5.
+```
 
 This agrees with the component-by-component recurrence proof. A special initial point already at the optimum can remain there even with a larger rate; the convergence guarantee is for arbitrary initial errors.
 
 ### 5.5 Exact loss change (beyond the first-order approximation)
 
-For this quadratic only, let <img src="assets/math/inline-078.png" alt="g_w=\partial L/\partial w" width="89" align="middle"> and <img src="assets/math/inline-079.png" alt="g_b=\partial L/\partial b" width="81" align="middle">. Taylor's second-order expansion is exact:
+For this quadratic only, let $`g_w=\partial L/\partial w`$ and $`g_b=\partial L/\partial b`$. Taylor's second-order expansion is exact:
 
-<p align="center"><img src="assets/math/display-048.png" alt="\Delta L=g_w\Delta w+g_b\Delta b+2(\Delta w)^2+(\Delta b)^2." width="397"></p>
+```math
+\Delta L=g_w\Delta w+g_b\Delta b+2(\Delta w)^2+(\Delta b)^2.
+```
 
-Substitute <img src="assets/math/inline-080.png" alt="\Delta w=-\eta g_w" width="86" align="middle">, <img src="assets/math/inline-081.png" alt="\Delta b=-\eta g_b" width="77" align="middle">:
+Substitute $`\Delta w=-\eta g_w`$, $`\Delta b=-\eta g_b`$:
 
-<p align="center"><img src="assets/math/display-049.png" alt="\Delta L=-\eta[(1-2\eta)g_w^2+(1-\eta)g_b^2]." width="343"></p>
+```math
+\Delta L=-\eta[(1-2\eta)g_w^2+(1-\eta)g_b^2].
+```
 
-The bracket is positive for any nonzero gradient when <img src="assets/math/inline-082.png" alt="0&lt;\eta&lt;0.5" width="81" align="middle">, so this dataset's loss strictly decreases until the optimum in exact arithmetic. This provides another explanation for why an excessively large step can increase loss.
+The bracket is positive for any nonzero gradient when $`0<\eta<0.5`$, so this dataset's loss strictly decreases until the optimum in exact arithmetic. This provides another explanation for why an excessively large step can increase loss.
 
 ![Actual contour path and exact stability multipliers](results/stability_analysis.png)
 
-**Figure 3.** Left: actual numerical parameter path for <img src="assets/math/inline-057.png" alt="\eta=0.1" width="52" align="middle"> on analytical loss contours. Right: magnitudes of the exact weight and bias error multipliers. The green region indicates the strict positive-rate convergence interval (endpoints excluded).
+**Figure 3.** Left: actual numerical parameter path for $`\eta=0.1`$ on analytical loss contours. Right: magnitudes of the exact weight and bias error multipliers. The green region indicates the strict positive-rate convergence interval (endpoints excluded).
 
 ---
 
@@ -450,8 +617,8 @@ The bracket is positive for any nonzero gradient when <img src="assets/math/inli
 | :--- | :--- |
 | Dataset | Fixed five-point noiseless linear dataset |
 | Objective | Mean squared error (MSE) |
-| Model | <img src="assets/math/inline-083.png" alt="\hat{y}=wx+b" width="80" align="middle"> |
-| Initialization | <img src="assets/math/inline-009.png" alt="w=b=0" width="71" align="middle"> |
+| Model | $`\hat{y}=wx+b`$ |
+| Initialization | $`w=b=0`$ |
 | Optimization | Full-batch, simultaneous gradient update |
 | Updates | 60 (epoch 0 logged before any update) |
 | Primary independent variable | Learning rate: 0.01, 0.1, 0.6 |
@@ -481,28 +648,33 @@ def calculate_gradients(w: float, b: float) -> tuple[float, float]:
 
 | Code | Mathematical interpretation |
 | :--- | :--- |
-| `w * X + b` | Elementwise model prediction <img src="assets/math/inline-084.png" alt="\hat y_i=wx_i+b" width="88" align="middle"> |
-| `predictions - Y` | Residual vector <img src="assets/math/inline-085.png" alt="e_i=\hat y_i-y_i" width="79" align="middle"> |
+| `w * X + b` | Elementwise model prediction $`\hat y_i=wx_i+b`$ |
+| `predictions - Y` | Residual vector $`e_i=\hat y_i-y_i`$ |
 | `errors**2` | Elementwise squared residuals |
-| `np.mean(errors**2)` | MSE <img src="assets/math/inline-086.png" alt="\frac{1}{n}\sum_i e_i^2" width="51" align="middle"> |
-| `2 * np.mean(X * errors)` | <img src="assets/math/inline-033.png" alt="\frac{2}{n}\sum_i x_i e_i" width="63" align="middle"> |
-| `2 * np.mean(errors)` | <img src="assets/math/inline-035.png" alt="\frac{2}{n}\sum_i e_i" width="50" align="middle"> |
+| `np.mean(errors**2)` | MSE $`\frac{1}{n}\sum_i e_i^2`$ |
+| `2 * np.mean(X * errors)` | $`\frac{2}{n}\sum_i x_i e_i`$ |
+| `2 * np.mean(errors)` | $`\frac{2}{n}\sum_i e_i`$ |
 | `float(...)` | Convert NumPy scalar to Python float for serialization |
-| `w, b = w - learning_rate * dw, b - learning_rate * db` | Simultaneous update <img src="assets/math/inline-087.png" alt="\theta_{t+1}=\theta_t-\eta\nabla L(\theta_t)" width="138" align="middle"> |
+| `w, b = w - learning_rate * dw, b - learning_rate * db` | Simultaneous update $`\theta_{t+1}=\theta_t-\eta\nabla L(\theta_t)`$ |
 
-The training loop starts at zero, records current loss and both gradients, updates both parameters from the same old state, and repeats. It stores epoch 0 and all subsequent states, rejects invalid configuration and aborts on non-finite values. The prediction model does not receive <img src="assets/math/inline-002.png" alt="(3,2)" width="36" align="middle"> as its optimum; the analytical benchmark uses that known solution independently to verify the optimizer.
+The training loop starts at zero, records current loss and both gradients, updates both parameters from the same old state, and repeats. It stores epoch 0 and all subsequent states, rejects invalid configuration and aborts on non-finite values. The prediction model does not receive $`(3,2)`$ as its optimum; the analytical benchmark uses that known solution independently to verify the optimizer.
 
 For a complete explanation of **all executable Python statements, line ranges, tests, plots, and browser functions**, see [CODE_WALKTHROUGH.md](research/CODE_WALKTHROUGH.md).
 
 ### 6.3 Numerical gradient verification
 
-For a small step <img src="assets/math/inline-088.png" alt="h=10^{-5}" width="63" align="middle">, use central finite differences:
+For a small step $`h=10^{-5}`$, use central finite differences:
 
-<p align="center"><img src="assets/math/display-050.png" alt="\frac{\partial L}{\partial w}\approx \frac{L(w+h,b)-L(w-h,b)}{2h},\quad \frac{\partial L}{\partial b}\approx \frac{L(w,b+h)-L(w,b-h)}{2h}." width="680"></p>
+```math
+\frac{\partial L}{\partial w}\approx
+\frac{L(w+h,b)-L(w-h,b)}{2h},\quad
+\frac{\partial L}{\partial b}\approx
+\frac{L(w,b+h)-L(w,b-h)}{2h}.
+```
 
-These estimate the slope by evaluating the original loss rather than differentiating its code. They offer a useful independent verification. For finite precision, excessively small <img src="assets/math/inline-089.png" alt="h" width="11" align="middle"> can introduce cancellation; a generic claim of exact equality would be incorrect.
+These estimate the slope by evaluating the original loss rather than differentiating its code. They offer a useful independent verification. For finite precision, excessively small $`h`$ can introduce cancellation; a generic claim of exact equality would be incorrect.
 
-The program checks both derivatives at four points: <img src="assets/math/inline-090.png" alt="(0,0)" width="36" align="middle">, <img src="assets/math/inline-091.png" alt="(0.7,-0.3)" width="73" align="middle">, <img src="assets/math/inline-092.png" alt="(1.2,0.4)" width="60" align="middle"> and <img src="assets/math/inline-002.png" alt="(3,2)" width="36" align="middle">.
+The program checks both derivatives at four points: $`(0,0)`$, $`(0.7,-0.3)`$, $`(1.2,0.4)`$ and $`(3,2)`$.
 
 ---
 
@@ -512,15 +684,15 @@ The following numerical values are from the included run; values in tables are r
 
 ### Primary experiment — 60 updates
 
-| Learning rate | Final <img src="assets/math/inline-006.png" alt="w" width="14" align="middle"> | Final <img src="assets/math/inline-007.png" alt="b" width="9" align="middle"> | Final MSE | Outcome |
+| Learning rate | Final $`w`$ | Final $`b`$ | Final MSE | Outcome |
 | ---: | ---: | ---: | ---: | :--- |
 | 0.01 | 2.740943 | 1.404894 | 0.488372 | Slow convergence |
 | **0.10** | **3.000000** | **1.999997** | **9.39417e-12** | Fast convergence in the primary trio |
 | 0.60 | -1.757128e9 | 1.99999978 | 6.174998e18 | Divergence |
 
-- **0.01**: Multipliers <img src="assets/math/inline-093.png" alt="(0.96,0.98)" width="76" align="middle"> shrink both errors slowly. The finite-run error remains nonzero, despite asymptotic convergence.
-- **0.10**: Multipliers <img src="assets/math/inline-094.png" alt="(0.6,0.8)" width="60" align="middle"> shrink both components quickly. After 60 updates, both parameters approach the known optimum.
-- **0.60**: Multipliers <img src="assets/math/inline-095.png" alt="(-1.4,-0.2)" width="85" align="middle"> cause the weight error to alternate sign and grow geometrically, while the bias error shrinks in exact arithmetic. The observed huge MSE is a failure of the chosen step size, not a bug in the gradient rule.
+- **0.01**: Multipliers $`(0.96,0.98)`$ shrink both errors slowly. The finite-run error remains nonzero, despite asymptotic convergence.
+- **0.10**: Multipliers $`(0.6,0.8)`$ shrink both components quickly. After 60 updates, both parameters approach the known optimum.
+- **0.60**: Multipliers $`(-1.4,-0.2)`$ cause the weight error to alternate sign and grow geometrically, while the bias error shrinks in exact arithmetic. The observed huge MSE is a failure of the chosen step size, not a bug in the gradient rule.
 
 ### Boundary experiment
 
@@ -535,7 +707,7 @@ The experiment distinguishes convergence speed from convergence itself. Rate 0.4
 
 ### Gradient check results
 
-| Evaluation point <img src="assets/math/inline-096.png" alt="(w,b)" width="38" align="middle"> | Analytic gradients <img src="assets/math/inline-097.png" alt="(g_w,g_b)" width="50" align="middle"> | Maximum absolute discrepancy (central difference) |
+| Evaluation point $`(w,b)`$ | Analytic gradients $`(g_w,g_b)`$ | Maximum absolute discrepancy (central difference) |
 | :--- | :--- | ---: |
 | (0, 0) | (-12, -4) | 2.7666e-10 |
 | (0.7, -0.3) | (-9.2, -4.6) | 2.2395e-10 |
@@ -546,9 +718,9 @@ All checks met the specified numerical tolerances; see [gradient_checks.csv](res
 
 ### Agreement with theory and honest numerical limitation
 
-All 427 recorded states agreed with the analytical recurrence under the stated tolerances. The weight and loss comparison uses relative tolerance <img src="assets/math/inline-098.png" alt="10^{-9}" width="32" align="middle"> and absolute tolerance <img src="assets/math/inline-099.png" alt="10^{-10}" width="38" align="middle">. The bias comparison allows absolute tolerance <img src="assets/math/inline-100.png" alt="10^{-6}" width="32" align="middle"> (relative tolerance <img src="assets/math/inline-098.png" alt="10^{-9}" width="32" align="middle">).
+All 427 recorded states agreed with the analytical recurrence under the stated tolerances. The weight and loss comparison uses relative tolerance $`10^{-9}`$ and absolute tolerance $`10^{-10}`$. The bias comparison allows absolute tolerance $`10^{-6}`$ (relative tolerance $`10^{-9}`$).
 
-During verification, a stricter bias comparison originally failed on the divergent 0.6 trajectory: extremely large prediction errors of opposite signs are summed to compute the mean, losing small contributions through finite-precision cancellation. At epoch 60 the observed bias was approximately 1.999999781 rather than the ideal value 2. The maximum scaled discrepancy for that run was approximately <img src="assets/math/inline-101.png" alt="1.094\times10^{-7}" width="88" align="middle">, versus much smaller discrepancies for the other rates.
+During verification, a stricter bias comparison originally failed on the divergent 0.6 trajectory: extremely large prediction errors of opposite signs are summed to compute the mean, losing small contributions through finite-precision cancellation. At epoch 60 the observed bias was approximately 1.999999781 rather than the ideal value 2. The maximum scaled discrepancy for that run was approximately $`1.094\times10^{-7}`$, versus much smaller discrepancies for the other rates.
 
 The optimizer itself was **not changed** to hide the divergence. The verification separates weight/loss tolerances from the bias tolerance, records both tolerances and numerical discrepancies, and still checks every state. The discrepancy is a numerical limitation of the 60-step experiment, not evidence against the analytic proof. For longer or extreme divergent runs, this tolerance may no longer suffice.
 
@@ -556,9 +728,9 @@ The optimizer itself was **not changed** to hide the divergence. The verificatio
 
 | Question | Conclusion and evidence |
 | :--- | :--- |
-| RQ1: learn the line? | Yes for convergent rates on these fixed observations. At 0.1 the final MSE is below <img src="assets/math/inline-099.png" alt="10^{-10}" width="38" align="middle">. |
+| RQ1: learn the line? | Yes for convergent rates on these fixed observations. At 0.1 the final MSE is below $`10^{-10}`$. |
 | RQ2: rate effects? | Confirmed by identical-start primary runs and Figure 1; slow, fast and divergent behavior. |
-| RQ3: why? | Both recurrence and Hessian/eigenvalue derivations yield strict <img src="assets/math/inline-082.png" alt="0&lt;\eta&lt;0.5" width="81" align="middle">. |
+| RQ3: why? | Both recurrence and Hessian/eigenvalue derivations yield strict $`0<\eta<0.5`$. |
 | RQ4: boundary behavior? | Additional 0.49, 0.50 and 0.51 trials match the predicted regimes. |
 | RQ5: gradients? | Manual computations, algebraic derivations and four central-difference checks agree. |
 | RQ6: iterative vs analytic? | 427 states match within declared precision tolerances; divergent bias cancellation is documented. |
@@ -570,7 +742,7 @@ The optimizer itself was **not changed** to hide the divergence. The verificatio
 - The stability bound is specific to the given design matrix and choice of mean squared error (without a factor of one-half). Changing feature scale changes curvature and can change the bound.
 - The experiment is full-batch gradient descent; it does not characterize SGD, momentum, Adam or adaptive optimizers.
 - No speed or resource claims are made from these tiny runs.
-- **Next research extension:** scale <img src="assets/math/inline-020.png" alt="x" width="11" align="middle"> or introduce a second correlated feature, compute the new Hessian, predict the new stability interval and compare learning trajectories. Record the hypothesis before modifying the code.
+- **Next research extension:** scale $`x`$ or introduce a second correlated feature, compute the new Hessian, predict the new stability interval and compare learning trajectories. Record the hypothesis before modifying the code.
 
 **Conclusion:** The study verifies that the learning-rate trade-off can be explained by the eigenvalues of the Hessian and the exact error recurrences. The Python experiments provide reproducible evidence of the mathematical mechanism, including the failure boundary.
 
@@ -636,10 +808,7 @@ The browser uses the same five observations and formulas as Python. It recalcula
 
 ```text
 math-ai-from-scratch/
-├── README.md                     # Complete report with rendered equations
-├── README_LATEX.md               # Editable GitHub-native mathematical source
-├── assets/
-│   └── math/                     # Rendered equation images and flowchart
+├── README.md                     # Complete research report and setup
 ├── requirements.txt              # Pinned direct Python dependencies
 ├── .gitignore                    # Exclude environments, private keys, scratch
 ├── .github/
