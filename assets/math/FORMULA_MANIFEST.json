@@ -1,0 +1,1994 @@
+[
+  {
+    "id": 1,
+    "mode": "inline",
+    "tex": "10^{-15}",
+    "name": "inline-001.png",
+    "lines": [
+      17
+    ],
+    "width": 38,
+    "height": 17,
+    "pixel_width": 139,
+    "pixel_height": 62
+  },
+  {
+    "id": 2,
+    "mode": "inline",
+    "tex": "(3,2)",
+    "name": "inline-002.png",
+    "lines": [
+      98,
+      659,
+      676
+    ],
+    "width": 36,
+    "height": 20,
+    "pixel_width": 132,
+    "pixel_height": 72
+  },
+  {
+    "id": 3,
+    "mode": "inline",
+    "tex": "0 <\\eta <0.5",
+    "name": "inline-003.png",
+    "lines": [
+      100
+    ],
+    "width": 81,
+    "height": 17,
+    "pixel_width": 301,
+    "pixel_height": 65
+  },
+  {
+    "id": 4,
+    "mode": "display",
+    "tex": "y=3x+2.",
+    "name": "display-001.png",
+    "lines": [
+      111
+    ],
+    "width": 121,
+    "height": 30,
+    "pixel_width": 314,
+    "pixel_height": 77
+  },
+  {
+    "id": 5,
+    "mode": "inline",
+    "tex": "x_i",
+    "name": "inline-004.png",
+    "lines": [
+      117,
+      133,
+      291
+    ],
+    "width": 16,
+    "height": 14,
+    "pixel_width": 58,
+    "pixel_height": 49
+  },
+  {
+    "id": 6,
+    "mode": "inline",
+    "tex": "y_i",
+    "name": "inline-005.png",
+    "lines": [
+      117,
+      133
+    ],
+    "width": 14,
+    "height": 14,
+    "pixel_width": 53,
+    "pixel_height": 52
+  },
+  {
+    "id": 7,
+    "mode": "display",
+    "tex": "\\hat y_i=wx_i+b",
+    "name": "display-002.png",
+    "lines": [
+      129
+    ],
+    "width": 132,
+    "height": 30,
+    "pixel_width": 344,
+    "pixel_height": 79
+  },
+  {
+    "id": 8,
+    "mode": "inline",
+    "tex": "w",
+    "name": "inline-006.png",
+    "lines": [
+      133,
+      161,
+      204,
+      254,
+      254,
+      291,
+      302,
+      686
+    ],
+    "width": 14,
+    "height": 11,
+    "pixel_width": 52,
+    "pixel_height": 40
+  },
+  {
+    "id": 9,
+    "mode": "inline",
+    "tex": "b",
+    "name": "inline-007.png",
+    "lines": [
+      133,
+      161,
+      287,
+      292,
+      686
+    ],
+    "width": 9,
+    "height": 14,
+    "pixel_width": 35,
+    "pixel_height": 55
+  },
+  {
+    "id": 10,
+    "mode": "inline",
+    "tex": "\\hat y_i",
+    "name": "inline-008.png",
+    "lines": [
+      133
+    ],
+    "width": 14,
+    "height": 18,
+    "pixel_width": 53,
+    "pixel_height": 67
+  },
+  {
+    "id": 11,
+    "mode": "inline",
+    "tex": "w=b=0",
+    "name": "inline-009.png",
+    "lines": [
+      133,
+      620
+    ],
+    "width": 71,
+    "height": 15,
+    "pixel_width": 264,
+    "pixel_height": 56
+  },
+  {
+    "id": 12,
+    "mode": "inline",
+    "tex": "x=2,y=8",
+    "name": "inline-010.png",
+    "lines": [
+      141
+    ],
+    "width": 85,
+    "height": 18,
+    "pixel_width": 315,
+    "pixel_height": 65
+  },
+  {
+    "id": 13,
+    "mode": "inline",
+    "tex": "5-8=-3",
+    "name": "inline-011.png",
+    "lines": [
+      141
+    ],
+    "width": 79,
+    "height": 15,
+    "pixel_width": 294,
+    "pixel_height": 54
+  },
+  {
+    "id": 14,
+    "mode": "inline",
+    "tex": "9",
+    "name": "inline-012.png",
+    "lines": [
+      141
+    ],
+    "width": 10,
+    "height": 15,
+    "pixel_width": 37,
+    "pixel_height": 54
+  },
+  {
+    "id": 15,
+    "mode": "display",
+    "tex": "e_i=\\hat y_i-y_i=wx_i+b-y_i",
+    "name": "display-003.png",
+    "lines": [
+      143
+    ],
+    "width": 268,
+    "height": 30,
+    "pixel_width": 699,
+    "pixel_height": 79
+  },
+  {
+    "id": 16,
+    "mode": "display",
+    "tex": "\\ell_i(w,b)=e_i^2=(wx_i+b-y_i)^2",
+    "name": "display-004.png",
+    "lines": [
+      147
+    ],
+    "width": 305,
+    "height": 35,
+    "pixel_width": 794,
+    "pixel_height": 91
+  },
+  {
+    "id": 17,
+    "mode": "display",
+    "tex": "\\boxed{L(w,b)=\\frac{1}{n}\\sum_{i=1}^{n}(wx_i+b-y_i)^2}",
+    "name": "display-005.png",
+    "lines": [
+      153
+    ],
+    "width": 324,
+    "height": 89,
+    "pixel_width": 845,
+    "pixel_height": 232
+  },
+  {
+    "id": 18,
+    "mode": "inline",
+    "tex": "n=5",
+    "name": "inline-013.png",
+    "lines": [
+      157
+    ],
+    "width": 41,
+    "height": 15,
+    "pixel_width": 152,
+    "pixel_height": 54
+  },
+  {
+    "id": 19,
+    "mode": "inline",
+    "tex": "df/dt",
+    "name": "inline-014.png",
+    "lines": [
+      161
+    ],
+    "width": 39,
+    "height": 19,
+    "pixel_width": 146,
+    "pixel_height": 72
+  },
+  {
+    "id": 20,
+    "mode": "inline",
+    "tex": "\\partial L/\\partial w",
+    "name": "inline-015.png",
+    "lines": [
+      161
+    ],
+    "width": 51,
+    "height": 19,
+    "pixel_width": 189,
+    "pixel_height": 72
+  },
+  {
+    "id": 21,
+    "mode": "inline",
+    "tex": "L",
+    "name": "inline-016.png",
+    "lines": [
+      161
+    ],
+    "width": 13,
+    "height": 14,
+    "pixel_width": 48,
+    "pixel_height": 53
+  },
+  {
+    "id": 22,
+    "mode": "display",
+    "tex": "f(x,y)=5x+3y,\\qquad\n\\frac{\\partial f}{\\partial x}=5(1)+3(0)=5.",
+    "name": "display-006.png",
+    "lines": [
+      165
+    ],
+    "width": 451,
+    "height": 58,
+    "pixel_width": 1174,
+    "pixel_height": 151
+  },
+  {
+    "id": 23,
+    "mode": "inline",
+    "tex": "f(x,y)=(x+y)^2=x^2+2xy+y^2",
+    "name": "inline-017.png",
+    "lines": [
+      170
+    ],
+    "width": 239,
+    "height": 20,
+    "pixel_width": 887,
+    "pixel_height": 75
+  },
+  {
+    "id": 24,
+    "mode": "inline",
+    "tex": "y",
+    "name": "inline-018.png",
+    "lines": [
+      170,
+      402,
+      428
+    ],
+    "width": 11,
+    "height": 14,
+    "pixel_width": 40,
+    "pixel_height": 52
+  },
+  {
+    "id": 25,
+    "mode": "inline",
+    "tex": "\\partial f/\\partial x=2x+2y",
+    "name": "inline-019.png",
+    "lines": [
+      170
+    ],
+    "width": 121,
+    "height": 19,
+    "pixel_width": 448,
+    "pixel_height": 72
+  },
+  {
+    "id": 26,
+    "mode": "inline",
+    "tex": "x",
+    "name": "inline-020.png",
+    "lines": [
+      170,
+      402,
+      428,
+      744
+    ],
+    "width": 11,
+    "height": 10,
+    "pixel_width": 42,
+    "pixel_height": 40
+  },
+  {
+    "id": 27,
+    "mode": "inline",
+    "tex": "f(t)=[g(t)]^2",
+    "name": "inline-021.png",
+    "lines": [
+      174
+    ],
+    "width": 92,
+    "height": 20,
+    "pixel_width": 339,
+    "pixel_height": 75
+  },
+  {
+    "id": 28,
+    "mode": "display",
+    "tex": "\\frac{df}{dt}=2g(t)\\frac{dg}{dt}.",
+    "name": "display-007.png",
+    "lines": [
+      176
+    ],
+    "width": 146,
+    "height": 57,
+    "pixel_width": 381,
+    "pixel_height": 150
+  },
+  {
+    "id": 29,
+    "mode": "inline",
+    "tex": "f(t)=(3t+5)^2",
+    "name": "inline-022.png",
+    "lines": [
+      180
+    ],
+    "width": 110,
+    "height": 20,
+    "pixel_width": 407,
+    "pixel_height": 75
+  },
+  {
+    "id": 30,
+    "mode": "inline",
+    "tex": "f'(t)=2(3t+5)\\cdot3=6(3t+5)",
+    "name": "inline-023.png",
+    "lines": [
+      180
+    ],
+    "width": 217,
+    "height": 19,
+    "pixel_width": 803,
+    "pixel_height": 72
+  },
+  {
+    "id": 31,
+    "mode": "inline",
+    "tex": "u=wx+b-y",
+    "name": "inline-024.png",
+    "lines": [
+      182
+    ],
+    "width": 108,
+    "height": 18,
+    "pixel_width": 399,
+    "pixel_height": 67
+  },
+  {
+    "id": 32,
+    "mode": "inline",
+    "tex": "\\ell=u^2",
+    "name": "inline-025.png",
+    "lines": [
+      182
+    ],
+    "width": 45,
+    "height": 16,
+    "pixel_width": 168,
+    "pixel_height": 61
+  },
+  {
+    "id": 33,
+    "mode": "inline",
+    "tex": "d\\ell/du=2u=2(wx+b-y)",
+    "name": "inline-026.png",
+    "lines": [
+      202
+    ],
+    "width": 196,
+    "height": 19,
+    "pixel_width": 725,
+    "pixel_height": 72
+  },
+  {
+    "id": 34,
+    "mode": "inline",
+    "tex": "x,b,y",
+    "name": "inline-027.png",
+    "lines": [
+      204
+    ],
+    "width": 41,
+    "height": 18,
+    "pixel_width": 151,
+    "pixel_height": 67
+  },
+  {
+    "id": 35,
+    "mode": "display",
+    "tex": "\\begin{aligned}\n\\frac{\\partial u}{\\partial w}\n&=\\frac{\\partial(wx)}{\\partial w}\n+\\frac{\\partial b}{\\partial w}\n-\\frac{\\partial y}{\\partial w}\\\\\n&=w\\underbrace{\\frac{\\partial x}{\\partial w}}_{0}\n+x\\underbrace{\\frac{\\partial w}{\\partial w}}_{1}+0-0\\\\\n&=x.\n\\end{aligned}",
+    "name": "display-008.png",
+    "lines": [
+      206
+    ],
+    "width": 286,
+    "height": 170,
+    "pixel_width": 745,
+    "pixel_height": 443
+  },
+  {
+    "id": 36,
+    "mode": "display",
+    "tex": "\\frac{\\partial \\ell}{\\partial w}\n=\\frac{d\\ell}{du}\\frac{\\partial u}{\\partial w}\n=2(wx+b-y)x.",
+    "name": "display-009.png",
+    "lines": [
+      220
+    ],
+    "width": 320,
+    "height": 58,
+    "pixel_width": 833,
+    "pixel_height": 151
+  },
+  {
+    "id": 37,
+    "mode": "inline",
+    "tex": "n",
+    "name": "inline-028.png",
+    "lines": [
+      226
+    ],
+    "width": 12,
+    "height": 11,
+    "pixel_width": 45,
+    "pixel_height": 40
+  },
+  {
+    "id": 38,
+    "mode": "display",
+    "tex": "\\boxed{\n\\frac{\\partial L}{\\partial w}\n=\\frac{2}{n}\\sum_{i=1}^{n}x_i(wx_i+b-y_i)\n}",
+    "name": "display-010.png",
+    "lines": [
+      228
+    ],
+    "width": 304,
+    "height": 89,
+    "pixel_width": 791,
+    "pixel_height": 232
+  },
+  {
+    "id": 39,
+    "mode": "display",
+    "tex": "\\begin{aligned}\n\\ell&=[wx+(b-y)]^2\\\\\n&=w^2x^2+2wx(b-y)+(b-y)^2.\n\\end{aligned}",
+    "name": "display-011.png",
+    "lines": [
+      237
+    ],
+    "width": 342,
+    "height": 68,
+    "pixel_width": 891,
+    "pixel_height": 178
+  },
+  {
+    "id": 40,
+    "mode": "display",
+    "tex": "\\begin{aligned}\n\\frac{\\partial\\ell}{\\partial w}\n&=2wx^2+2x(b-y)+0\\\\\n&=2x(wx+b-y).\n\\end{aligned}",
+    "name": "display-012.png",
+    "lines": [
+      246
+    ],
+    "width": 280,
+    "height": 90,
+    "pixel_width": 730,
+    "pixel_height": 234
+  },
+  {
+    "id": 41,
+    "mode": "inline",
+    "tex": "(b-y)^2",
+    "name": "inline-029.png",
+    "lines": [
+      254
+    ],
+    "width": 54,
+    "height": 20,
+    "pixel_width": 201,
+    "pixel_height": 75
+  },
+  {
+    "id": 42,
+    "mode": "inline",
+    "tex": "w,x,y",
+    "name": "inline-030.png",
+    "lines": [
+      258
+    ],
+    "width": 46,
+    "height": 14,
+    "pixel_width": 170,
+    "pixel_height": 52
+  },
+  {
+    "id": 43,
+    "mode": "display",
+    "tex": "\\begin{aligned}\n\\frac{\\partial u}{\\partial b}\n&=\\frac{\\partial(wx)}{\\partial b}\n+\\frac{\\partial b}{\\partial b}\n-\\frac{\\partial y}{\\partial b}\\\\\n&=0+1-0=1.\n\\end{aligned}",
+    "name": "display-013.png",
+    "lines": [
+      260
+    ],
+    "width": 245,
+    "height": 87,
+    "pixel_width": 638,
+    "pixel_height": 226
+  },
+  {
+    "id": 44,
+    "mode": "display",
+    "tex": "\\frac{\\partial \\ell}{\\partial b}\n=\\frac{d\\ell}{du}\\frac{\\partial u}{\\partial b}\n=2(wx+b-y)(1).",
+    "name": "display-014.png",
+    "lines": [
+      272
+    ],
+    "width": 325,
+    "height": 58,
+    "pixel_width": 846,
+    "pixel_height": 151
+  },
+  {
+    "id": 45,
+    "mode": "display",
+    "tex": "\\boxed{\n\\frac{\\partial L}{\\partial b}\n=\\frac{2}{n}\\sum_{i=1}^{n}(wx_i+b-y_i)\n}",
+    "name": "display-015.png",
+    "lines": [
+      280
+    ],
+    "width": 279,
+    "height": 89,
+    "pixel_width": 727,
+    "pixel_height": 232
+  },
+  {
+    "id": 46,
+    "mode": "inline",
+    "tex": "\\ell=[b+(wx-y)]^2=b^2+2b(wx-y)+(wx-y)^2",
+    "name": "inline-031.png",
+    "lines": [
+      287
+    ],
+    "width": 349,
+    "height": 20,
+    "pixel_width": 1292,
+    "pixel_height": 75
+  },
+  {
+    "id": 47,
+    "mode": "inline",
+    "tex": "2b+2(wx-y)+0",
+    "name": "inline-032.png",
+    "lines": [
+      287
+    ],
+    "width": 133,
+    "height": 20,
+    "pixel_width": 491,
+    "pixel_height": 72
+  },
+  {
+    "id": 48,
+    "mode": "inline",
+    "tex": "\\frac{2}{n}\\sum_i x_i e_i",
+    "name": "inline-033.png",
+    "lines": [
+      291,
+      654
+    ],
+    "width": 63,
+    "height": 23,
+    "pixel_width": 235,
+    "pixel_height": 84
+  },
+  {
+    "id": 49,
+    "mode": "inline",
+    "tex": "1",
+    "name": "inline-034.png",
+    "lines": [
+      292
+    ],
+    "width": 9,
+    "height": 15,
+    "pixel_width": 32,
+    "pixel_height": 52
+  },
+  {
+    "id": 50,
+    "mode": "inline",
+    "tex": "\\frac{2}{n}\\sum_i e_i",
+    "name": "inline-035.png",
+    "lines": [
+      292,
+      655
+    ],
+    "width": 50,
+    "height": 23,
+    "pixel_width": 184,
+    "pixel_height": 84
+  },
+  {
+    "id": 51,
+    "mode": "inline",
+    "tex": "F(w)=(w-3)^2",
+    "name": "inline-036.png",
+    "lines": [
+      300
+    ],
+    "width": 117,
+    "height": 20,
+    "pixel_width": 435,
+    "pixel_height": 75
+  },
+  {
+    "id": 52,
+    "mode": "inline",
+    "tex": "F'(w)=2(w-3)",
+    "name": "inline-037.png",
+    "lines": [
+      300
+    ],
+    "width": 122,
+    "height": 19,
+    "pixel_width": 453,
+    "pixel_height": 72
+  },
+  {
+    "id": 53,
+    "mode": "inline",
+    "tex": "F(w)",
+    "name": "inline-038.png",
+    "lines": [
+      302
+    ],
+    "width": 38,
+    "height": 20,
+    "pixel_width": 140,
+    "pixel_height": 72
+  },
+  {
+    "id": 54,
+    "mode": "inline",
+    "tex": "F'(w)",
+    "name": "inline-039.png",
+    "lines": [
+      302
+    ],
+    "width": 42,
+    "height": 20,
+    "pixel_width": 154,
+    "pixel_height": 72
+  },
+  {
+    "id": 55,
+    "mode": "display",
+    "tex": "F'(w)=\\lim_{\\Delta w\\to0}\\frac{F(w+\\Delta w)-F(w)}{\\Delta w}",
+    "name": "display-016.png",
+    "lines": [
+      316
+    ],
+    "width": 349,
+    "height": 58,
+    "pixel_width": 910,
+    "pixel_height": 151
+  },
+  {
+    "id": 56,
+    "mode": "inline",
+    "tex": "\\Delta w",
+    "name": "inline-040.png",
+    "lines": [
+      320
+    ],
+    "width": 27,
+    "height": 15,
+    "pixel_width": 100,
+    "pixel_height": 56
+  },
+  {
+    "id": 57,
+    "mode": "display",
+    "tex": "\\Delta F=F(w+\\Delta w)-F(w)\\approx F'(w)\\Delta w.",
+    "name": "display-017.png",
+    "lines": [
+      322
+    ],
+    "width": 400,
+    "height": 33,
+    "pixel_width": 1041,
+    "pixel_height": 87
+  },
+  {
+    "id": 58,
+    "mode": "display",
+    "tex": "\\Delta w=-\\eta F'(w),\\qquad \\eta>0.",
+    "name": "display-018.png",
+    "lines": [
+      328
+    ],
+    "width": 276,
+    "height": 33,
+    "pixel_width": 719,
+    "pixel_height": 87
+  },
+  {
+    "id": 59,
+    "mode": "display",
+    "tex": "\\Delta F\\approx-\\eta[F'(w)]^2\\leq0.",
+    "name": "display-019.png",
+    "lines": [
+      334
+    ],
+    "width": 233,
+    "height": 35,
+    "pixel_width": 606,
+    "pixel_height": 90
+  },
+  {
+    "id": 60,
+    "mode": "inline",
+    "tex": "\\Delta w=w_{\\text{new}}-w_{\\text{old}}",
+    "name": "inline-041.png",
+    "lines": [
+      338
+    ],
+    "width": 127,
+    "height": 18,
+    "pixel_width": 469,
+    "pixel_height": 65
+  },
+  {
+    "id": 61,
+    "mode": "display",
+    "tex": "\\boxed{w_{\\text{new}}=w_{\\text{old}}-\\eta F'(w_{\\text{old}})}",
+    "name": "display-020.png",
+    "lines": [
+      340
+    ],
+    "width": 258,
+    "height": 46,
+    "pixel_width": 672,
+    "pixel_height": 121
+  },
+  {
+    "id": 62,
+    "mode": "inline",
+    "tex": "\\eta",
+    "name": "inline-042.png",
+    "lines": [
+      344
+    ],
+    "width": 11,
+    "height": 14,
+    "pixel_width": 40,
+    "pixel_height": 52
+  },
+  {
+    "id": 63,
+    "mode": "inline",
+    "tex": "w=1",
+    "name": "inline-043.png",
+    "lines": [
+      348
+    ],
+    "width": 43,
+    "height": 14,
+    "pixel_width": 159,
+    "pixel_height": 53
+  },
+  {
+    "id": 64,
+    "mode": "inline",
+    "tex": "F=4",
+    "name": "inline-044.png",
+    "lines": [
+      348
+    ],
+    "width": 44,
+    "height": 14,
+    "pixel_width": 163,
+    "pixel_height": 53
+  },
+  {
+    "id": 65,
+    "mode": "inline",
+    "tex": "F'=-4",
+    "name": "inline-045.png",
+    "lines": [
+      348
+    ],
+    "width": 60,
+    "height": 15,
+    "pixel_width": 224,
+    "pixel_height": 57
+  },
+  {
+    "id": 66,
+    "mode": "inline",
+    "tex": "1-\\eta(-4)",
+    "name": "inline-046.png",
+    "lines": [
+      350
+    ],
+    "width": 69,
+    "height": 19,
+    "pixel_width": 256,
+    "pixel_height": 72
+  },
+  {
+    "id": 67,
+    "mode": "inline",
+    "tex": "(w_{\\text{new}}-3)^2",
+    "name": "inline-047.png",
+    "lines": [
+      350
+    ],
+    "width": 79,
+    "height": 20,
+    "pixel_width": 292,
+    "pixel_height": 75
+  },
+  {
+    "id": 68,
+    "mode": "display",
+    "tex": "\\Delta L\\approx \\frac{\\partial L}{\\partial w}\\Delta w+\n\\frac{\\partial L}{\\partial b}\\Delta b.",
+    "name": "display-021.png",
+    "lines": [
+      362
+    ],
+    "width": 238,
+    "height": 58,
+    "pixel_width": 621,
+    "pixel_height": 151
+  },
+  {
+    "id": 69,
+    "mode": "inline",
+    "tex": "\\Delta w=-\\eta\\partial L/\\partial w",
+    "name": "inline-048.png",
+    "lines": [
+      367
+    ],
+    "width": 118,
+    "height": 19,
+    "pixel_width": 437,
+    "pixel_height": 72
+  },
+  {
+    "id": 70,
+    "mode": "inline",
+    "tex": "\\Delta b=-\\eta\\partial L/\\partial b",
+    "name": "inline-049.png",
+    "lines": [
+      367
+    ],
+    "width": 109,
+    "height": 19,
+    "pixel_width": 403,
+    "pixel_height": 72
+  },
+  {
+    "id": 71,
+    "mode": "display",
+    "tex": "\\Delta L\\approx-\\eta\\left[\n\\left(\\frac{\\partial L}{\\partial w}\\right)^2+\n\\left(\\frac{\\partial L}{\\partial b}\\right)^2\\right].",
+    "name": "display-022.png",
+    "lines": [
+      369
+    ],
+    "width": 325,
+    "height": 78,
+    "pixel_width": 846,
+    "pixel_height": 204
+  },
+  {
+    "id": 72,
+    "mode": "display",
+    "tex": "\\boxed{w_{t+1}=w_t-\\eta\\frac{\\partial L}{\\partial w}(w_t,b_t)}",
+    "name": "display-023.png",
+    "lines": [
+      377
+    ],
+    "width": 263,
+    "height": 70,
+    "pixel_width": 685,
+    "pixel_height": 182
+  },
+  {
+    "id": 73,
+    "mode": "display",
+    "tex": "\\boxed{b_{t+1}=b_t-\\eta\\frac{\\partial L}{\\partial b}(w_t,b_t)}",
+    "name": "display-024.png",
+    "lines": [
+      381
+    ],
+    "width": 248,
+    "height": 70,
+    "pixel_width": 647,
+    "pixel_height": 182
+  },
+  {
+    "id": 74,
+    "mode": "display",
+    "tex": "\\boldsymbol{\\theta}=\\begin{bmatrix}w\\\\b\\end{bmatrix},\\qquad\n\\nabla L=\\begin{bmatrix}\\partial L/\\partial w\\\\\\partial L/\\partial b\\end{bmatrix}",
+    "name": "display-025.png",
+    "lines": [
+      387
+    ],
+    "width": 307,
+    "height": 64,
+    "pixel_width": 800,
+    "pixel_height": 168
+  },
+  {
+    "id": 75,
+    "mode": "display",
+    "tex": "\\boxed{\\boldsymbol\\theta_{t+1}=\\boldsymbol\\theta_t-\\eta\\nabla L(\\boldsymbol\\theta_t)}",
+    "name": "display-026.png",
+    "lines": [
+      392
+    ],
+    "width": 229,
+    "height": 46,
+    "pixel_width": 597,
+    "pixel_height": 119
+  },
+  {
+    "id": 76,
+    "mode": "inline",
+    "tex": "\\nabla L^T d",
+    "name": "inline-050.png",
+    "lines": [
+      396
+    ],
+    "width": 44,
+    "height": 17,
+    "pixel_width": 164,
+    "pixel_height": 63
+  },
+  {
+    "id": 77,
+    "mode": "inline",
+    "tex": "d",
+    "name": "inline-051.png",
+    "lines": [
+      396
+    ],
+    "width": 11,
+    "height": 15,
+    "pixel_width": 41,
+    "pixel_height": 55
+  },
+  {
+    "id": 78,
+    "mode": "inline",
+    "tex": "(w,b)=(0,0)",
+    "name": "inline-052.png",
+    "lines": [
+      400
+    ],
+    "width": 95,
+    "height": 19,
+    "pixel_width": 351,
+    "pixel_height": 72
+  },
+  {
+    "id": 79,
+    "mode": "inline",
+    "tex": "\\hat{y}",
+    "name": "inline-053.png",
+    "lines": [
+      402
+    ],
+    "width": 11,
+    "height": 18,
+    "pixel_width": 40,
+    "pixel_height": 67
+  },
+  {
+    "id": 80,
+    "mode": "inline",
+    "tex": "e=\\hat{y}-y",
+    "name": "inline-054.png",
+    "lines": [
+      402
+    ],
+    "width": 67,
+    "height": 18,
+    "pixel_width": 249,
+    "pixel_height": 67
+  },
+  {
+    "id": 81,
+    "mode": "inline",
+    "tex": "e^2",
+    "name": "inline-055.png",
+    "lines": [
+      402
+    ],
+    "width": 15,
+    "height": 16,
+    "pixel_width": 57,
+    "pixel_height": 61
+  },
+  {
+    "id": 82,
+    "mode": "inline",
+    "tex": "xe",
+    "name": "inline-056.png",
+    "lines": [
+      402
+    ],
+    "width": 19,
+    "height": 11,
+    "pixel_width": 70,
+    "pixel_height": 40
+  },
+  {
+    "id": 83,
+    "mode": "display",
+    "tex": "L(0,0)=110/5=22,\\quad\n\\frac{\\partial L}{\\partial w}=2(-30)/5=-12,\\quad\n\\frac{\\partial L}{\\partial b}=2(-10)/5=-4.",
+    "name": "display-027.png",
+    "lines": [
+      413
+    ],
+    "width": 720,
+    "height": 58,
+    "pixel_width": 1889,
+    "pixel_height": 151
+  },
+  {
+    "id": 84,
+    "mode": "inline",
+    "tex": "\\eta=0.1",
+    "name": "inline-057.png",
+    "lines": [
+      419,
+      445,
+      607
+    ],
+    "width": 52,
+    "height": 18,
+    "pixel_width": 192,
+    "pixel_height": 65
+  },
+  {
+    "id": 85,
+    "mode": "display",
+    "tex": "w_1=0-0.1(-12)=1.2,\\qquad\nb_1=0-0.1(-4)=0.4.",
+    "name": "display-028.png",
+    "lines": [
+      421
+    ],
+    "width": 533,
+    "height": 32,
+    "pixel_width": 1388,
+    "pixel_height": 84
+  },
+  {
+    "id": 86,
+    "mode": "inline",
+    "tex": "\\hat{y}=1.2x+0.4",
+    "name": "inline-058.png",
+    "lines": [
+      426
+    ],
+    "width": 101,
+    "height": 18,
+    "pixel_width": 375,
+    "pixel_height": 67
+  },
+  {
+    "id": 87,
+    "mode": "display",
+    "tex": "L(1.2,0.4)=45.20/5=9.04.",
+    "name": "display-029.png",
+    "lines": [
+      437
+    ],
+    "width": 290,
+    "height": 32,
+    "pixel_width": 754,
+    "pixel_height": 84
+  },
+  {
+    "id": 88,
+    "mode": "inline",
+    "tex": "(22-9.04)/22\\times100=58.91\\%",
+    "name": "inline-059.png",
+    "lines": [
+      441
+    ],
+    "width": 215,
+    "height": 19,
+    "pixel_width": 795,
+    "pixel_height": 72
+  },
+  {
+    "id": 89,
+    "mode": "inline",
+    "tex": "(-7.2,-3.2)",
+    "name": "inline-060.png",
+    "lines": [
+      441
+    ],
+    "width": 85,
+    "height": 19,
+    "pixel_width": 316,
+    "pixel_height": 72
+  },
+  {
+    "id": 90,
+    "mode": "inline",
+    "tex": "(w_2,b_2)=(1.92,0.72)",
+    "name": "inline-061.png",
+    "lines": [
+      441
+    ],
+    "width": 147,
+    "height": 19,
+    "pixel_width": 546,
+    "pixel_height": 72
+  },
+  {
+    "id": 91,
+    "mode": "inline",
+    "tex": "L_2=3.9712",
+    "name": "inline-062.png",
+    "lines": [
+      441
+    ],
+    "width": 85,
+    "height": 17,
+    "pixel_width": 313,
+    "pixel_height": 62
+  },
+  {
+    "id": 92,
+    "mode": "inline",
+    "tex": "y_i=3x_i+2",
+    "name": "inline-063.png",
+    "lines": [
+      453
+    ],
+    "width": 85,
+    "height": 18,
+    "pixel_width": 314,
+    "pixel_height": 65
+  },
+  {
+    "id": 93,
+    "mode": "display",
+    "tex": "e_i=(w-3)x_i+(b-2).",
+    "name": "display-030.png",
+    "lines": [
+      455
+    ],
+    "width": 249,
+    "height": 32,
+    "pixel_width": 649,
+    "pixel_height": 84
+  },
+  {
+    "id": 94,
+    "mode": "display",
+    "tex": "\\frac{1}{5}\\sum x_i=0,\\qquad\n\\frac{1}{5}\\sum x_i^2=\\frac{4+1+0+1+4}{5}=2.",
+    "name": "display-031.png",
+    "lines": [
+      461
+    ],
+    "width": 508,
+    "height": 57,
+    "pixel_width": 1322,
+    "pixel_height": 149
+  },
+  {
+    "id": 95,
+    "mode": "display",
+    "tex": "\\begin{aligned}\nL(w,b)\n&=\\frac{1}{5}\\sum_i[(w-3)x_i+(b-2)]^2\\\\\n&=(w-3)^2\\frac{1}{5}\\sum_i x_i^2\\\\\n&\\quad+2(w-3)(b-2)\\frac{1}{5}\\sum_i x_i+(b-2)^2\\\\\n&=\\boxed{2(w-3)^2+(b-2)^2}.\n\\end{aligned}",
+    "name": "display-032.png",
+    "lines": [
+      468
+    ],
+    "width": 458,
+    "height": 249,
+    "pixel_width": 1194,
+    "pixel_height": 648
+  },
+  {
+    "id": 96,
+    "mode": "inline",
+    "tex": "(w,b)=(3,2)",
+    "name": "inline-064.png",
+    "lines": [
+      478
+    ],
+    "width": 95,
+    "height": 19,
+    "pixel_width": 351,
+    "pixel_height": 72
+  },
+  {
+    "id": 97,
+    "mode": "display",
+    "tex": "\\frac{\\partial L}{\\partial w}=4(w-3),\\qquad\n\\frac{\\partial L}{\\partial b}=2(b-2).",
+    "name": "display-033.png",
+    "lines": [
+      480
+    ],
+    "width": 359,
+    "height": 58,
+    "pixel_width": 934,
+    "pixel_height": 151
+  },
+  {
+    "id": 98,
+    "mode": "display",
+    "tex": "\\begin{aligned}\nw_{t+1}&=w_t-4\\eta(w_t-3),\\\\\nw_{t+1}-3&=(1-4\\eta)(w_t-3).\n\\end{aligned}",
+    "name": "display-034.png",
+    "lines": [
+      491
+    ],
+    "width": 288,
+    "height": 66,
+    "pixel_width": 751,
+    "pixel_height": 171
+  },
+  {
+    "id": 99,
+    "mode": "display",
+    "tex": "b_{t+1}-2=(1-2\\eta)(b_t-2).",
+    "name": "display-035.png",
+    "lines": [
+      500
+    ],
+    "width": 275,
+    "height": 32,
+    "pixel_width": 716,
+    "pixel_height": 84
+  },
+  {
+    "id": 100,
+    "mode": "inline",
+    "tex": "a_t=w_t-3",
+    "name": "inline-065.png",
+    "lines": [
+      504
+    ],
+    "width": 80,
+    "height": 17,
+    "pixel_width": 297,
+    "pixel_height": 62
+  },
+  {
+    "id": 101,
+    "mode": "inline",
+    "tex": "c_t=b_t-2",
+    "name": "inline-066.png",
+    "lines": [
+      504
+    ],
+    "width": 74,
+    "height": 17,
+    "pixel_width": 275,
+    "pixel_height": 64
+  },
+  {
+    "id": 102,
+    "mode": "display",
+    "tex": "a_{t+1}=(1-4\\eta)a_t,\\qquad\nc_{t+1}=(1-2\\eta)c_t.",
+    "name": "display-036.png",
+    "lines": [
+      506
+    ],
+    "width": 402,
+    "height": 32,
+    "pixel_width": 1048,
+    "pixel_height": 84
+  },
+  {
+    "id": 103,
+    "mode": "inline",
+    "tex": "t",
+    "name": "inline-067.png",
+    "lines": [
+      511
+    ],
+    "width": 8,
+    "height": 13,
+    "pixel_width": 31,
+    "pixel_height": 51
+  },
+  {
+    "id": 104,
+    "mode": "inline",
+    "tex": "a_0=-3,c_0=-2",
+    "name": "inline-068.png",
+    "lines": [
+      511
+    ],
+    "width": 121,
+    "height": 17,
+    "pixel_width": 447,
+    "pixel_height": 64
+  },
+  {
+    "id": 105,
+    "mode": "display",
+    "tex": "\\boxed{w_t=3[1-(1-4\\eta)^t]}",
+    "name": "display-037.png",
+    "lines": [
+      513
+    ],
+    "width": 228,
+    "height": 47,
+    "pixel_width": 593,
+    "pixel_height": 123
+  },
+  {
+    "id": 106,
+    "mode": "display",
+    "tex": "\\boxed{b_t=2[1-(1-2\\eta)^t]}",
+    "name": "display-038.png",
+    "lines": [
+      517
+    ],
+    "width": 221,
+    "height": 47,
+    "pixel_width": 576,
+    "pixel_height": 123
+  },
+  {
+    "id": 107,
+    "mode": "display",
+    "tex": "\\boxed{L_t=18(1-4\\eta)^{2t}+4(1-2\\eta)^{2t}}",
+    "name": "display-039.png",
+    "lines": [
+      523
+    ],
+    "width": 328,
+    "height": 48,
+    "pixel_width": 855,
+    "pixel_height": 125
+  },
+  {
+    "id": 108,
+    "mode": "inline",
+    "tex": "t=1,\\eta=0.1",
+    "name": "inline-069.png",
+    "lines": [
+      527
+    ],
+    "width": 94,
+    "height": 18,
+    "pixel_width": 347,
+    "pixel_height": 65
+  },
+  {
+    "id": 109,
+    "mode": "inline",
+    "tex": "L_1=18(0.6)^2+4(0.8)^2=6.48+2.56=9.04",
+    "name": "inline-070.png",
+    "lines": [
+      527
+    ],
+    "width": 308,
+    "height": 20,
+    "pixel_width": 1141,
+    "pixel_height": 75
+  },
+  {
+    "id": 110,
+    "mode": "inline",
+    "tex": "q^t",
+    "name": "inline-071.png",
+    "lines": [
+      531
+    ],
+    "width": 14,
+    "height": 19,
+    "pixel_width": 53,
+    "pixel_height": 71
+  },
+  {
+    "id": 111,
+    "mode": "inline",
+    "tex": "\\lvert q\\rvert<1",
+    "name": "inline-072.png",
+    "lines": [
+      531
+    ],
+    "width": 46,
+    "height": 19,
+    "pixel_width": 170,
+    "pixel_height": 72
+  },
+  {
+    "id": 112,
+    "mode": "display",
+    "tex": "\\lvert 1-4\\eta\\rvert<1\\quad\\text{and}\\quad\\lvert 1-2\\eta\\rvert<1.",
+    "name": "display-040.png",
+    "lines": [
+      533
+    ],
+    "width": 328,
+    "height": 32,
+    "pixel_width": 853,
+    "pixel_height": 84
+  },
+  {
+    "id": 113,
+    "mode": "display",
+    "tex": "-1<1-4\\eta<1\n\\Rightarrow -2<-4\\eta<0\n\\Rightarrow 0<\\eta<0.5.",
+    "name": "display-041.png",
+    "lines": [
+      539
+    ],
+    "width": 503,
+    "height": 30,
+    "pixel_width": 1309,
+    "pixel_height": 78
+  },
+  {
+    "id": 114,
+    "mode": "display",
+    "tex": "-1<1-2\\eta<1\\Rightarrow0<\\eta<1.",
+    "name": "display-042.png",
+    "lines": [
+      547
+    ],
+    "width": 308,
+    "height": 30,
+    "pixel_width": 802,
+    "pixel_height": 77
+  },
+  {
+    "id": 115,
+    "mode": "display",
+    "tex": "\\boxed{0<\\eta<0.5}.",
+    "name": "display-043.png",
+    "lines": [
+      553
+    ],
+    "width": 141,
+    "height": 42,
+    "pixel_width": 368,
+    "pixel_height": 109
+  },
+  {
+    "id": 116,
+    "mode": "inline",
+    "tex": "\\eta=0.5",
+    "name": "inline-073.png",
+    "lines": [
+      557
+    ],
+    "width": 52,
+    "height": 17,
+    "pixel_width": 194,
+    "pixel_height": 65
+  },
+  {
+    "id": 117,
+    "mode": "inline",
+    "tex": "1-4\\eta=-1",
+    "name": "inline-074.png",
+    "lines": [
+      557
+    ],
+    "width": 86,
+    "height": 18,
+    "pixel_width": 320,
+    "pixel_height": 66
+  },
+  {
+    "id": 118,
+    "mode": "inline",
+    "tex": "1-2\\eta=0",
+    "name": "inline-075.png",
+    "lines": [
+      557
+    ],
+    "width": 75,
+    "height": 18,
+    "pixel_width": 276,
+    "pixel_height": 65
+  },
+  {
+    "id": 119,
+    "mode": "inline",
+    "tex": "\\eta>0.5",
+    "name": "inline-076.png",
+    "lines": [
+      557
+    ],
+    "width": 52,
+    "height": 17,
+    "pixel_width": 194,
+    "pixel_height": 65
+  },
+  {
+    "id": 120,
+    "mode": "display",
+    "tex": "A=\\begin{bmatrix}-2&1\\\\-1&1\\\\0&1\\\\1&1\\\\2&1\\end{bmatrix},\\quad\n\\theta=\\begin{bmatrix}w\\\\b\\end{bmatrix},\\quad\ny=\\begin{bmatrix}-4\\\\-1\\\\2\\\\5\\\\8\\end{bmatrix}.",
+    "name": "display-044.png",
+    "lines": [
+      563
+    ],
+    "width": 413,
+    "height": 148,
+    "pixel_width": 1075,
+    "pixel_height": 384
+  },
+  {
+    "id": 121,
+    "mode": "display",
+    "tex": "L(\\theta)=\\frac{1}{5}\\|A\\theta-y\\|_2^2,\\quad\n\\nabla L=\\frac{2}{5}A^T(A\\theta-y).",
+    "name": "display-045.png",
+    "lines": [
+      569
+    ],
+    "width": 433,
+    "height": 57,
+    "pixel_width": 1127,
+    "pixel_height": 148
+  },
+  {
+    "id": 122,
+    "mode": "display",
+    "tex": "H=\\nabla^2L=\\frac{2}{5}A^TA\n=\\begin{bmatrix}4&0\\\\0&2\\end{bmatrix}.",
+    "name": "display-046.png",
+    "lines": [
+      576
+    ],
+    "width": 301,
+    "height": 64,
+    "pixel_width": 785,
+    "pixel_height": 168
+  },
+  {
+    "id": 123,
+    "mode": "inline",
+    "tex": "I-\\eta H",
+    "name": "inline-077.png",
+    "lines": [
+      581
+    ],
+    "width": 53,
+    "height": 18,
+    "pixel_width": 197,
+    "pixel_height": 66
+  },
+  {
+    "id": 124,
+    "mode": "display",
+    "tex": "0<\\eta<\\frac{2}{\\lambda_{\\max}(H)}=\\frac{2}{4}=0.5.",
+    "name": "display-047.png",
+    "lines": [
+      583
+    ],
+    "width": 291,
+    "height": 62,
+    "pixel_width": 757,
+    "pixel_height": 161
+  },
+  {
+    "id": 125,
+    "mode": "inline",
+    "tex": "g_w=\\partial L/\\partial w",
+    "name": "inline-078.png",
+    "lines": [
+      591
+    ],
+    "width": 89,
+    "height": 19,
+    "pixel_width": 331,
+    "pixel_height": 72
+  },
+  {
+    "id": 126,
+    "mode": "inline",
+    "tex": "g_b=\\partial L/\\partial b",
+    "name": "inline-079.png",
+    "lines": [
+      591
+    ],
+    "width": 81,
+    "height": 19,
+    "pixel_width": 301,
+    "pixel_height": 72
+  },
+  {
+    "id": 127,
+    "mode": "display",
+    "tex": "\\Delta L=g_w\\Delta w+g_b\\Delta b+2(\\Delta w)^2+(\\Delta b)^2.",
+    "name": "display-048.png",
+    "lines": [
+      593
+    ],
+    "width": 397,
+    "height": 35,
+    "pixel_width": 1033,
+    "pixel_height": 90
+  },
+  {
+    "id": 128,
+    "mode": "inline",
+    "tex": "\\Delta w=-\\eta g_w",
+    "name": "inline-080.png",
+    "lines": [
+      597
+    ],
+    "width": 86,
+    "height": 18,
+    "pixel_width": 317,
+    "pixel_height": 68
+  },
+  {
+    "id": 129,
+    "mode": "inline",
+    "tex": "\\Delta b=-\\eta g_b",
+    "name": "inline-081.png",
+    "lines": [
+      597
+    ],
+    "width": 77,
+    "height": 18,
+    "pixel_width": 286,
+    "pixel_height": 68
+  },
+  {
+    "id": 130,
+    "mode": "display",
+    "tex": "\\Delta L=-\\eta[(1-2\\eta)g_w^2+(1-\\eta)g_b^2].",
+    "name": "display-049.png",
+    "lines": [
+      599
+    ],
+    "width": 343,
+    "height": 35,
+    "pixel_width": 892,
+    "pixel_height": 91
+  },
+  {
+    "id": 131,
+    "mode": "inline",
+    "tex": "0<\\eta<0.5",
+    "name": "inline-082.png",
+    "lines": [
+      603,
+      732
+    ],
+    "width": 81,
+    "height": 17,
+    "pixel_width": 301,
+    "pixel_height": 65
+  },
+  {
+    "id": 132,
+    "mode": "inline",
+    "tex": "\\hat{y}=wx+b",
+    "name": "inline-083.png",
+    "lines": [
+      619
+    ],
+    "width": 80,
+    "height": 18,
+    "pixel_width": 295,
+    "pixel_height": 67
+  },
+  {
+    "id": 133,
+    "mode": "inline",
+    "tex": "\\hat y_i=wx_i+b",
+    "name": "inline-084.png",
+    "lines": [
+      650
+    ],
+    "width": 88,
+    "height": 18,
+    "pixel_width": 326,
+    "pixel_height": 67
+  },
+  {
+    "id": 134,
+    "mode": "inline",
+    "tex": "e_i=\\hat y_i-y_i",
+    "name": "inline-085.png",
+    "lines": [
+      651
+    ],
+    "width": 79,
+    "height": 18,
+    "pixel_width": 294,
+    "pixel_height": 67
+  },
+  {
+    "id": 135,
+    "mode": "inline",
+    "tex": "\\frac{1}{n}\\sum_i e_i^2",
+    "name": "inline-086.png",
+    "lines": [
+      653
+    ],
+    "width": 51,
+    "height": 23,
+    "pixel_width": 190,
+    "pixel_height": 84
+  },
+  {
+    "id": 136,
+    "mode": "inline",
+    "tex": "\\theta_{t+1}=\\theta_t-\\eta\\nabla L(\\theta_t)",
+    "name": "inline-087.png",
+    "lines": [
+      657
+    ],
+    "width": 138,
+    "height": 19,
+    "pixel_width": 512,
+    "pixel_height": 72
+  },
+  {
+    "id": 137,
+    "mode": "inline",
+    "tex": "h=10^{-5}",
+    "name": "inline-088.png",
+    "lines": [
+      665
+    ],
+    "width": 63,
+    "height": 17,
+    "pixel_width": 233,
+    "pixel_height": 62
+  },
+  {
+    "id": 138,
+    "mode": "display",
+    "tex": "\\frac{\\partial L}{\\partial w}\\approx\n\\frac{L(w+h,b)-L(w-h,b)}{2h},\\quad\n\\frac{\\partial L}{\\partial b}\\approx\n\\frac{L(w,b+h)-L(w,b-h)}{2h}.",
+    "name": "display-050.png",
+    "lines": [
+      667
+    ],
+    "width": 680,
+    "height": 58,
+    "pixel_width": 1770,
+    "pixel_height": 152
+  },
+  {
+    "id": 139,
+    "mode": "inline",
+    "tex": "h",
+    "name": "inline-089.png",
+    "lines": [
+      674
+    ],
+    "width": 11,
+    "height": 15,
+    "pixel_width": 41,
+    "pixel_height": 55
+  },
+  {
+    "id": 140,
+    "mode": "inline",
+    "tex": "(0,0)",
+    "name": "inline-090.png",
+    "lines": [
+      676
+    ],
+    "width": 36,
+    "height": 20,
+    "pixel_width": 132,
+    "pixel_height": 72
+  },
+  {
+    "id": 141,
+    "mode": "inline",
+    "tex": "(0.7,-0.3)",
+    "name": "inline-091.png",
+    "lines": [
+      676
+    ],
+    "width": 73,
+    "height": 19,
+    "pixel_width": 270,
+    "pixel_height": 72
+  },
+  {
+    "id": 142,
+    "mode": "inline",
+    "tex": "(1.2,0.4)",
+    "name": "inline-092.png",
+    "lines": [
+      676
+    ],
+    "width": 60,
+    "height": 19,
+    "pixel_width": 223,
+    "pixel_height": 72
+  },
+  {
+    "id": 143,
+    "mode": "inline",
+    "tex": "(0.96,0.98)",
+    "name": "inline-093.png",
+    "lines": [
+      692
+    ],
+    "width": 76,
+    "height": 19,
+    "pixel_width": 282,
+    "pixel_height": 72
+  },
+  {
+    "id": 144,
+    "mode": "inline",
+    "tex": "(0.6,0.8)",
+    "name": "inline-094.png",
+    "lines": [
+      693
+    ],
+    "width": 60,
+    "height": 19,
+    "pixel_width": 223,
+    "pixel_height": 72
+  },
+  {
+    "id": 145,
+    "mode": "inline",
+    "tex": "(-1.4,-0.2)",
+    "name": "inline-095.png",
+    "lines": [
+      694
+    ],
+    "width": 85,
+    "height": 19,
+    "pixel_width": 316,
+    "pixel_height": 72
+  },
+  {
+    "id": 146,
+    "mode": "inline",
+    "tex": "(w,b)",
+    "name": "inline-096.png",
+    "lines": [
+      709
+    ],
+    "width": 38,
+    "height": 19,
+    "pixel_width": 142,
+    "pixel_height": 72
+  },
+  {
+    "id": 147,
+    "mode": "inline",
+    "tex": "(g_w,g_b)",
+    "name": "inline-097.png",
+    "lines": [
+      709
+    ],
+    "width": 50,
+    "height": 20,
+    "pixel_width": 184,
+    "pixel_height": 72
+  },
+  {
+    "id": 148,
+    "mode": "inline",
+    "tex": "10^{-9}",
+    "name": "inline-098.png",
+    "lines": [
+      720,
+      720
+    ],
+    "width": 32,
+    "height": 17,
+    "pixel_width": 119,
+    "pixel_height": 62
+  },
+  {
+    "id": 149,
+    "mode": "inline",
+    "tex": "10^{-10}",
+    "name": "inline-099.png",
+    "lines": [
+      720,
+      730
+    ],
+    "width": 38,
+    "height": 17,
+    "pixel_width": 140,
+    "pixel_height": 62
+  },
+  {
+    "id": 150,
+    "mode": "inline",
+    "tex": "10^{-6}",
+    "name": "inline-100.png",
+    "lines": [
+      720
+    ],
+    "width": 32,
+    "height": 17,
+    "pixel_width": 119,
+    "pixel_height": 62
+  },
+  {
+    "id": 151,
+    "mode": "inline",
+    "tex": "1.094\\times10^{-7}",
+    "name": "inline-101.png",
+    "lines": [
+      722
+    ],
+    "width": 88,
+    "height": 17,
+    "pixel_width": 326,
+    "pixel_height": 62
+  }
+]

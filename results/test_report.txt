@@ -1,0 +1,17 @@
+test_boundary_oscillates (test_gradient_descent.GradientDescentTests.test_boundary_oscillates) ... ok
+test_central_difference (test_gradient_descent.GradientDescentTests.test_central_difference) ... ok
+test_closed_form_all_rates_and_epochs (test_gradient_descent.GradientDescentTests.test_closed_form_all_rates_and_epochs) ... ok
+test_dataset (test_gradient_descent.GradientDescentTests.test_dataset) ... ok
+test_exact_optimum (test_gradient_descent.GradientDescentTests.test_exact_optimum) ... ok
+test_first_update (test_gradient_descent.GradientDescentTests.test_first_update) ... ok
+test_hessian_and_limit (test_gradient_descent.GradientDescentTests.test_hessian_and_limit) ... ok
+test_initial_gradients (test_gradient_descent.GradientDescentTests.test_initial_gradients) ... ok
+test_initial_loss (test_gradient_descent.GradientDescentTests.test_initial_loss) ... ok
+test_invalid_configuration (test_gradient_descent.GradientDescentTests.test_invalid_configuration) ... ok
+test_sixty_updates_and_primary_regimes (test_gradient_descent.GradientDescentTests.test_sixty_updates_and_primary_regimes) ... ok
+test_zero_updates (test_gradient_descent.GradientDescentTests.test_zero_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.087s
+
+OK
