@@ -69,7 +69,7 @@ This is a template for **your** record. Do not claim the included reference exec
 Choose one rate not in the reference run, such as 0.30. Before executing, compute the weight multiplier (1 − 4η), bias multiplier (1 − 2η), expected regime and predicted qualitative behavior. Then run:
 
 ```python
-from experiments.gradient_descent import gradient_descent, closed_form
+from experiments.exp01_gradient_descent.gradient_descent import gradient_descent, closed_form
 
 rate = 0.30
 history = gradient_descent(rate, 60)

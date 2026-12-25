@@ -2,7 +2,7 @@
 
 Read this with the [research report](../README.md). Source files are the executable implementation; line numbers below refer to this release. Comments, blank lines and docstrings explain or separate statements but do not update model parameters.
 
-## 1. `experiments/gradient_descent.py` — every executable block
+## 1. `experiments/exp01_gradient_descent/gradient_descent.py` — every executable block
 
 | Lines | Code / statement | Purpose and mathematical connection |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ repeat exactly 60 times:
 
 The code evaluates and records each state before the following update, so it computes the final state's gradient as evidence even though no 61st update is made. NumPy arrays use elementwise multiplication for `X * errors`, not an outer product; taking their mean is equivalent to dot product divided by n.
 
-## 2. `experiments/visualize.py` — derived figures
+## 2. `experiments/exp01_gradient_descent/visualize.py` — derived figures
 
 - Imports Path for typed output location, pyplot for charting and NumPy for vector construction.
 - Color constants ensure consistent use of teal (convergent reference), blue (slower trial), red (divergence) and orange (parameter path / bias multiplier). `FLOOR` is 1e-15 for logarithmic display; it does not modify stored losses.
@@ -68,7 +68,7 @@ The code evaluates and records each state before the following update, so it com
 - For prediction progress, choose states 0, 1 (if available), and last of 0.1. Construct an x grid, plot observed points and the known data-generating line, then compute each predicted line from that state's w and b. No fabricated predictions. The figure can show overlapping final/true lines because convergence is close.
 - For stability analysis, build a grid of w and b, compute analytical L=2(w−3)²+(b−2)² at every grid cell, draw labeled contours, overlay the actual 0.1 path, and mark start and optimum. The second panel evaluates |1−4η| and |1−2η| across a rate grid. Shade the convergent interval, draw the unit line and rate 0.5 boundary, label and save. Shading represents the open interval; endpoint markers are explained by the proof.
 
-## 3. `tests/test_gradient_descent.py` — verification design
+## 3. `experiments/exp01_gradient_descent/tests/test_gradient_descent.py` — verification design
 
 The test module imports the numerical public API, unittest and NumPy. Each method checks one contract without mutating shared data.
 
@@ -89,7 +89,7 @@ The test module imports the numerical public API, unittest and NumPy. Each metho
 
 `if __name__ == "__main__": unittest.main()` supports direct execution; discovery is recommended from the project root.
 
-## 4. `docs/index.html` — full browser implementation
+## 4. `docs/exp01_gradient_descent/index.html` — full browser implementation
 
 The self-contained page contains three source layers: semantic HTML (section structure, controls, output fields and data tables), CSS (responsive grids, typography, colors, focus styles and small transitions), and JavaScript (mathematics, coordinate mapping, controls and state).
 
@@ -122,7 +122,7 @@ No data are fetched: the JS code independently calculates all curves and tables.
 
 HTML ranges declare their min, max, step and defaults. Labels are associated with inputs; buttons can be accessed by keyboard. The training chart uses a genuine iterative calculation, not the independent closed form. Exact recurrence is shown separately. A browser is responsible for rendering the visuals, while the CSS layout adapts to smaller screens.
 
-## 5. `tests/browser_logic_test.js`
+## 5. `experiments/exp01_gradient_descent/tests/browser_logic_test.js`
 
 Optional Node.js check with no third-party imports. Node's assert verifies numeric/UI outputs; fs and path read the single HTML file; vm evaluates its inline script in a mock document context. The mock extracts actual element IDs/defaults, attaches event listeners, stores attributes and HTML, supplies preset buttons and simulates interval/pause. Assertions exercise manual sliders, optimum/reset, scalar derivative and overshoot, first gradient update, +10, simulated playback, reset, 0.5 oscillations, 0.6 divergence, 60-step cap, convergent trial, seven result records and finite generated chart coordinates. It explicitly does not verify real browser layout or animation rendering.
 

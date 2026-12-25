@@ -1,6 +1,6 @@
 /*
  * Optional dependency-free JS logic smoke test (Node.js 18+).
- * Run from repository root: node tests/browser_logic_test.js
+ * Run from repository root: node experiments/exp01_gradient_descent/tests/browser_logic_test.js
  * Uses a lightweight DOM mock. This is not a real browser/layout test.
  */
 "use strict";
@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const source = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "../../../docs/exp01_gradient_descent/index.html"), "utf8");
 const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1, "One self-contained script");
 
@@ -47,7 +47,7 @@ const context = {
   setInterval: callback => {assert.equal(timer,null);timer=callback;return 1;},
   clearInterval: () => {timer=null;},
 };
-vm.runInNewContext(scripts[0][1],context,{filename:"docs/index.html"});
+vm.runInNewContext(scripts[0][1],context,{filename:"docs/exp01_gradient_descent/index.html"});
 const click = id => get(id).trigger("click");
 const text = id => get(id).textContent;
 const input = (id,value) => {get(id).value=String(value);get(id).trigger("input");};
@@ -86,14 +86,16 @@ click("trainStep");assert.equal(text("trainW"),"0");assert.equal(text("trainLoss
 preset(0.6);
 for(let i=0;i<6;i++) click("trainTen");
 assert.equal(text("epochLabel"),"Epoch 60 of 60");
-assert.ok(text("trainLoss").startsWith("6.175e+18"));
+assert.equal(text("trainLoss"), "6.175 × 10¹⁸");
+assert.ok(vm.runInNewContext("history.at(-1).loss", context) > 1e18);
 assert.equal(get("trainStep").disabled,true);
 assert.equal(get("trainPlay").disabled,true);
 input("trainEta",0.1);
 assert.equal(text("epochLabel"),"Epoch 0 of 60");
 assert.equal(get("trainStep").disabled,false);
 for(let i=0;i<6;i++) click("trainTen");
-assert.ok(Number(text("trainLoss"))<1e-10);
+assert.equal(text("trainLoss"), "9.394 × 10⁻¹²");
+assert.ok(vm.runInNewContext("history.at(-1).loss", context) < 1e-10);
 
 // All generated SVGs and comparison records exist, with no nonfinite coordinates.
 for(const id of ["manualChart","tangentChart","trainingChart","historyChart","comparisonChart","stabilityChart"]){
@@ -102,6 +104,16 @@ for(const id of ["manualChart","tangentChart","trainingChart","historyChart","co
   assert.ok(!/NaN|Infinity/.test(get(id).innerHTML),id+" finite coordinates");
 }
 assert.equal((get("comparisonRows").innerHTML.match(/<tr>/g)||[]).length,7);
+// The rendered table must preserve precision in textbook scientific notation.
+const comparison = get("comparisonRows").innerHTML;
+for (const expected of ["4.88372 × 10⁻¹", "9.39417 × 10⁻¹²", "7.88861 × 10⁻³²",
+                        "1.34221 × 10⁻¹", "1.80000 × 10¹", "1.99193 × 10³", "6.17500 × 10¹⁸", "−1.757 × 10⁹"]) {
+  assert.ok(comparison.includes(expected), "Expected textbook notation: " + expected);
+}
+assert.ok(!/\d[eE][+\-]\d+/.test(comparison), "No raw exponential notation in comparison table");
+assert.equal(vm.runInNewContext("scientific(0, 5)", context), "0");
+assert.equal(vm.runInNewContext("scientific(-1.234e-12, 3)", context), "−1.234 × 10⁻¹²");
+assert.equal(vm.runInNewContext("fmt(9.04, 6)", context), "9.04");
 assert.ok(!/<script[^>]+src=|<link[^>]+href=/.test(source),"No external CSS/JS dependencies");
 console.log("PASS: manual controls, scalar steps, training updates, playback handlers, reset, boundary/divergence, seven comparison rows, and finite SVG chart coordinates.");
 console.log("Scope: DOM-mock logic test only; actual browser rendering still requires local verification.");

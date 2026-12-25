@@ -16,7 +16,7 @@
 
 ## Remaining verification
 
-A real headless Chromium check was attempted but the Chromium executable was not installed in the execution environment. The lab is a self-contained HTML document with no external dependency, and the JavaScript logic check passed; the actual visual layout, native range inputs and animation fidelity in a real browser still need to be tested by opening `docs/index.html` locally. This is not a claim that a real browser smoke test passed.
+A real headless Chromium check was attempted but the Chromium executable was not installed in the execution environment. The lab is a self-contained HTML document with no external dependency, and the JavaScript logic check passed; the actual visual layout, native range inputs and animation fidelity in a real browser still need to be tested by opening `docs/exp01_gradient_descent/index.html` locally. This is not a claim that a real browser smoke test passed.
 
 Windows PowerShell steps are provided but were not executed on Windows. GitHub Actions and Pages are configured in source only; deployment and Git authentication have not been performed. No remote repository was created, changed, or published.
 
@@ -26,7 +26,7 @@ Windows PowerShell steps are provided but were not executed on Windows. GitHub A
 - Create a virtual environment and install requirements.
 - Run the Python unit tests and default experiment successfully.
 - Inspect the regenerated plots and the CSV summary.
-- Open docs/index.html in Chrome or Edge; adjust w and b, reset and set optimum.
+- Open docs/exp01_gradient_descent/index.html in Chrome or Edge; adjust w and b, reset and set optimum.
 - In the scalar lab choose eta 0.5 and 2 from w=1; check losses 0 and 36.
 - In training select eta 0.10, click Next; check w=1.2, b=0.4, loss=9.04. Test +10, Play, Pause, Reset. Select 0.50, verify w cycles 0,6,0. Select 0.60, advance 60 and inspect divergence. Compare seven rows and curves.
 - Resize the browser and verify all controls remain accessible.

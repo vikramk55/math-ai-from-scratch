@@ -1,6 +1,6 @@
 """Experiment 01: full-batch gradient descent on a fixed synthetic dataset.
 
-Run from the repository root: python -m experiments.gradient_descent
+Run from the repository root: python -m experiments.exp01_gradient_descent.gradient_descent
 No optimizer, regression estimator, automatic differentiation, or ML training
 library is used. NumPy supplies array arithmetic; Matplotlib supplies plots.
 """
@@ -23,7 +23,7 @@ Y = np.array([-4, -1, 2, 5, 8], dtype=np.float64)
 PRIMARY_RATES = (0.01, 0.1, 0.6)
 BOUNDARY_RATES = (0.25, 0.49, 0.5, 0.51)
 DEFAULT_EPOCHS = 60
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 
 
 @dataclass(frozen=True)
