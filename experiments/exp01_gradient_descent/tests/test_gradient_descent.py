@@ -1,10 +1,10 @@
-"""Deterministic tests; run python -m unittest discover -s tests -v."""
+"""Deterministic tests; run python -m unittest discover -s experiments/exp01_gradient_descent/tests -v."""
 
 import unittest
 
 import numpy as np
 
-from experiments.gradient_descent import (
+from experiments.exp01_gradient_descent.gradient_descent import (
     X, Y, calculate_gradients, closed_form, convergence_limit,
     gradient_descent, hessian, loss_function, numerical_gradients, theory_regime,
 )
