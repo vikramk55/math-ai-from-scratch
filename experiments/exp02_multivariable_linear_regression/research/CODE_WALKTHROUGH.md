@@ -86,7 +86,7 @@ theta = theta - eta * gradient(a, y, theta)
 `analytical_trajectory` computes the reference solution via least squares, the Hessian eigenvectors and eigenvalues, and the predicted sequence using eigenmode multipliers. It does not call `descent`.
 
 ```math
-\mathbf e_t=Q\operatorname{diag}((1-\eta\lambda_j)^t)Q^T\mathbf e_0.
+\mathbf{e}_t = Q\,\mathrm{diag}\!\left((1-\eta\lambda_j)^t\right)Q^T\mathbf{e}_0.
 ```
 
 The implementation checks every state using the infinity-norm error divided by the greater of one and the reference vector's infinity norm. This is useful for diverging iterates because their magnitude grows. Absolute errors are also recorded.
