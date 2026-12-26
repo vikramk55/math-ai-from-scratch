@@ -1,4 +1,4 @@
-name: Verify experiment
+name: Verify experiments
 on:
   push:
     branches: [main]
@@ -19,6 +19,8 @@ jobs:
       - run: python -m unittest discover -s experiments -t . -v
       - run: node experiments/exp01_gradient_descent/tests/browser_logic_test.js
       - run: python -m experiments.exp01_gradient_descent.gradient_descent --output-dir ci-results/exp01_gradient_descent
+      - run: node experiments/exp02_multivariable_linear_regression/tests/browser_logic_test.js
+      - run: python -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir ci-results/exp02_multivariable_linear_regression
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-evidence

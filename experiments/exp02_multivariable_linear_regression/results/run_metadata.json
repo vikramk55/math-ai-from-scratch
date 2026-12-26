@@ -1,0 +1,16 @@
+{
+  "updates": 120,
+  "runs": 8,
+  "states": 968,
+  "gradient_checks": 40,
+  "tolerance": 1e-06,
+  "numpy_version": "2.3.5",
+  "reference_parameters": [
+    1.5,
+    2.0,
+    -0.8,
+    5.0
+  ],
+  "loss_convention": "mean squared error, no factor of 1/2",
+  "seed": null
+}

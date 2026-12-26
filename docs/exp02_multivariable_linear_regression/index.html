@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment 02 · Multivariable linear regression</title>
+<style>
+:root{color-scheme:light;--ink:#152d3c;--muted:#516777;--accent:#087e83;--line:#dce5ea;--bg:#f1f5f8;--panel:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}main{max-width:1200px;margin:auto;padding:26px 24px 45px}a{color:#086b72}header{padding:24px 0 18px}h1{font-size:clamp(29px,4vw,45px);line-height:1.1;margin:12px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}p{margin:8px 0}small,.muted{color:var(--muted)}.tag{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:21px;margin:14px 0;box-shadow:0 3px 10px #18374b08}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.grid>.card{margin:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric{padding:14px;background:white;border:1px solid var(--line);border-radius:12px}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:23px;font-variant-numeric:tabular-nums}.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;flex:1;min-width:180px}select,input,button{font:inherit;border-radius:8px;border:1px solid #b9ccd3;background:#fff;color:var(--ink);padding:9px 12px}button{cursor:pointer;font-weight:600}button.primary{background:#087e83;border-color:#087e83;color:#fff}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7dbde7;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.formula{text-align:center;font:20px/1.7 Cambria,"Times New Roman",serif;overflow:auto;margin:14px 0}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;padding:0 3px}.frac span:first-child{border-bottom:1px solid;padding:0 4px 2px}.frac span:last-child{padding-top:2px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#eaf1f3;color:#304d5c}th:first-child,td:first-child{text-align:left}.good{color:#086b65;font-weight:700}.warn{color:#946000;font-weight:700}.bad{color:#b32640;font-weight:700}svg{width:100%;height:auto;display:block}svg text{font:11px system-ui;fill:#4a6274}.note{border-left:3px solid #0d8b8b;background:#eef8f7;padding:10px 14px;margin-top:12px}.matrix{display:inline-grid;grid-template-columns:repeat(4,auto);gap:5px 13px;border-left:2px solid;border-right:2px solid;padding:5px 12px;vertical-align:middle;font:16px Cambria,serif;text-align:right}.formula sup,.formula sub{font-size:70%}footer{margin:24px 0;color:var(--muted);font-size:13px}@media(max-width:760px){main{padding:16px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:20px}.card{padding:16px}}
+</style></head>
+<body><main>
+<a href="../index.html">← Research laboratory</a>
+<header><div class="tag">Experiment 02 · Matrix algebra</div><h1>Multivariable linear regression</h1><p>Explore how matrix geometry controls the convergence of gradient descent. Change representation and learning rate, then inspect the loss, coefficient estimates and exact Hessian spectrum.</p></header>
+<section class="card"><h2>Configure the experiment</h2>
+<div class="controls">
+<label>Feature geometry and representation<select id="case"><option value="0">Orthogonal · raw</option><option value="1">Orthogonal · standardized</option><option value="2">Correlated · raw</option><option value="3" selected>Correlated · standardized</option><option value="4">Correlated · whitened</option></select></label>
+<label>Learning rate<select id="rate"><option value="optimal">Best constant rate</option><option value="below">90% of stability limit</option><option value="boundary">Exact stability limit</option><option value="above">105% of stability limit</option><option value="custom">Custom rate</option></select></label>
+<label>Custom η (positive)<input type="number" id="eta" min="0.00000001" step="any" value="0.5" disabled></label>
+</div><div class="actions"><button class="primary" id="play">Play</button><button id="step">Step +1</button><button id="ten">Step +10</button><button id="reset">Reset</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+<div class="note">Each representation fits the same model within its geometry. The starting parameters are all zero. The loss is mean squared error, with no factor of ½. Training stops at 120 updates.</div></section>
+<div class="metrics"><div class="metric"><span>Updates</span><strong id="count">0</strong></div><div class="metric"><span>Current MSE</span><strong id="loss">—</strong></div><div class="metric"><span>Condition number κ</span><strong id="condition">—</strong></div><div class="metric"><span>Stability limit</span><strong id="limit">—</strong></div></div>
+<div class="grid">
+<section class="card"><h2>Loss trajectory</h2><p class="muted">Logarithmic vertical axis; numerical values below 10⁻³⁰ are plotted at that floor.</p><svg id="lossChart" viewBox="0 0 520 268" role="img" aria-label="MSE versus gradient updates"></svg></section>
+<section class="card"><h2>Hessian spectrum</h2><p class="muted">Four eigenvalues, including the intercept direction. Unequal eigenvalues create unequal curvature.</p><svg id="spectrumChart" viewBox="0 0 520 268" role="img" aria-label="Hessian eigenvalues on log scale"></svg></section>
+</div>
+<section class="card"><h2>Original-scale parameter recovery</h2><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>True</th><th>Estimated</th><th>Absolute error</th></tr></thead><tbody id="params"></tbody></table></div></section>
+<div class="grid">
+<section class="card"><h2>The mathematics behind the update</h2><div class="formula">L(θ) = <span class="frac"><span>1</span><span>n</span></span> ‖Aθ − y‖²</div><div class="formula">∇L(θ) = <span class="frac"><span>2</span><span>n</span></span> A<sup>T</sup>(Aθ − y)</div><div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − η∇L(θ<sub>t</sub>)</div><div class="formula">H = <span class="frac"><span>2</span><span>n</span></span>A<sup>T</sup>A, &nbsp; κ(H) = <span class="frac"><span>λ<sub>max</sub></span><span>λ<sub>min</sub></span></span></div><div class="formula">0 &lt; η &lt; <span class="frac"><span>2</span><span>λ<sub>max</sub></span></span></div><p>Every eigen-direction evolves by multiplication with 1 − ηλ. Whitening makes the feature covariance an identity matrix for this full-rank dataset.</p></section>
+<section class="card"><h2>Actual Hessian matrix</h2><div id="hessian" class="formula"></div><p id="rates"></p><h3>Original data and predictions</h3><div class="tablewrap"><table><thead><tr><th>x₁</th><th>x₂</th><th>x₃</th><th>y</th><th>ŷ</th></tr></thead><tbody id="data"></tbody></table></div></section>
+</div>
+<section class="card"><h2>Recorded browser results (120 updates)</h2><p class="muted">Computed independently in JavaScript on opening this page. The five best-constant-rate runs compare geometry; three additional correlated standardized runs isolate the stability boundary.</p><div class="tablewrap"><table><thead><tr><th>Geometry / representation</th><th>Rate</th><th>κ(H)</th><th>Final MSE</th><th>First ≤ 10⁻⁶</th><th>Theory</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+<footer>This is a deterministic, noiseless verification of established least-squares mathematics, not evidence of a novel optimizer or real-world model performance. Python reference results may differ at floating-point precision. No server, internet connection or external JavaScript library is required.</footer>
+</main>
+<script>
+"use strict";
+const CASES = [["orthogonal","raw"],["orthogonal","standardized"],["correlated","raw"],["correlated","standardized"],["correlated","whitened"]];
+const TRUE=[1.5,2,-.8,5], N=8, MAX=120;
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const transpose=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const mv=(a,v)=>a.map(r=>dot(r,v));
+const mm=(a,b)=>{const t=transpose(b);return a.map(r=>t.map(c=>dot(r,c)))};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+function dataset(geo){
+ const rho=geo==="orthogonal"?0:.95;
+ const x=Array.from({length:N},(_,i)=>{const u=i<4?-1:1,v=i%4<2?-1:1,z=i%2?1:-1;return [u,10*v,.1*(rho*u+Math.sqrt(1-rho*rho)*z)]});
+ return {x,y:x.map(r=>dot([1,...r],TRUE))};
+}
+// Jacobi rotations for real symmetric matrices; columns of q are eigenvectors.
+function eigh(input){
+ const a=input.map(r=>r.slice()), n=a.length, q=eye(n);
+ for(let iter=0;iter<100;iter++){
+  let p=0,r=1,max=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(a[i][j])>max){max=Math.abs(a[i][j]);p=i;r=j}
+  if(max<1e-14)break;
+  const angle=.5*Math.atan2(2*a[p][r],a[r][r]-a[p][p]),c=Math.cos(angle),s=Math.sin(angle);
+  const app=a[p][p],arr=a[r][r],apr=a[p][r];
+  for(let k=0;k<n;k++)if(k!==p&&k!==r){const kp=a[k][p],kr=a[k][r];a[k][p]=a[p][k]=c*kp-s*kr;a[k][r]=a[r][k]=s*kp+c*kr}
+  a[p][p]=c*c*app-2*s*c*apr+s*s*arr;a[r][r]=s*s*app+2*s*c*apr+c*c*arr;a[p][r]=a[r][p]=0;
+  for(let k=0;k<n;k++){const kp=q[k][p],kr=q[k][r];q[k][p]=c*kp-s*kr;q[k][r]=s*kp+c*kr}
+ }
+ const order=Array.from({length:n},(_,i)=>i).sort((i,j)=>a[i][i]-a[j][j]);
+ return {values:order.map(i=>a[i][i]),q:q.map(row=>order.map(i=>row[i]))};
+}
+function makeCase(index){
+ const [geo,rep]=CASES[index],{x,y}=dataset(geo),cols=transpose(x);
+ const mean=rep==="raw"?[0,0,0]:cols.map(c=>c.reduce((a,b)=>a+b,0)/N);
+ const scale=rep==="raw"?[1,1,1]:cols.map((c,j)=>Math.sqrt(c.reduce((s,v)=>s+(v-mean[j])**2,0)/N));
+ const z=x.map(r=>r.map((v,j)=>(v-mean[j])/scale[j]));
+ let w=eye(3);
+ if(rep==="whitened"){
+  const cov=mm(transpose(z),z).map(r=>r.map(v=>v/N)),{values,q}=eigh(cov);
+  w=mm(q.map(r=>r.map((v,j)=>v/Math.sqrt(values[j]))),transpose(q));
+ }
+ const a=mm(z,w).map(r=>[1,...r]),h=mm(transpose(a),a).map(r=>r.map(v=>2*v/N));
+ const eig=eigh(h).values,lo=eig[0],hi=eig[3],bound=2/hi,opt=2/(lo+hi);
+ return {geo,rep,x,y,a,h,eig,bound,opt,k:hi/lo,mean,scale,w};
+}
+function mse(d,t){return mv(d.a,t).reduce((s,v,i)=>s+(v-d.y[i])**2,0)/N}
+function update(d,t,eta){const r=mv(d.a,t).map((v,i)=>v-d.y[i]);return t.map((v,j)=>v-eta*2*dot(transpose(d.a)[j],r)/N)}
+function raw(d,t){const beta=mv(d.w,t.slice(1)).map((v,j)=>v/d.scale[j]);return [t[0]-dot(d.mean,beta),...beta]}
+function chosenRate(d,mode,custom){return {optimal:d.opt,below:.9*d.bound,boundary:d.bound,above:1.05*d.bound,custom:Number(custom)}[mode]}
+function theory(d,eta){return Math.abs(eta/d.bound-1)<1e-12?"Boundary: oscillatory":eta<d.bound?"Convergent":"Divergent"}
+function fmt(v,digits=6){
+ if(!Number.isFinite(v))return "Nonfinite";
+ if(v===0)return "0";
+ if(Math.abs(v)>=1e5||Math.abs(v)<1e-4){
+  const [m,e]=v.toExponential(digits-1).split("e");
+  const supers={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  return Number(m).toString().replace("-","−")+" × 10"+String(Number(e)).split("").map(c=>supers[c]).join("");
+ }
+ return Number(v.toPrecision(digits)).toString().replace("-","−");
+}
+function simulate(index,mode){
+ const d=makeCase(index),eta=chosenRate(d,mode),initial=[0,0,0,0];let t=initial,first=null;
+ for(let i=1;i<=MAX;i++){t=update(d,t,eta);if(first===null&&mse(d,t)<=1e-6)first=i}
+ return {d,mode,eta,final:mse(d,t),first,classification:theory(d,eta),t:raw(d,t)};
+}
+const comparisons=()=>[...CASES.map((_,i)=>simulate(i,"optimal")),...["below","boundary","above"].map(m=>simulate(3,m))];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const el=id=>document.getElementById(id);
+let model,eta,theta,history,timer=null;
+function pause(){if(timer!==null){clearInterval(timer);timer=null}el("play").textContent="Play"}
+function reset(){
+ pause();model=makeCase(Number(el("case").value));const mode=el("rate").value;
+ el("eta").disabled=mode!=="custom";eta=chosenRate(model,mode,el("eta").value);
+ if(mode!=="custom")el("eta").value=String(eta);
+ theta=[0,0,0,0];history=[mse(model,theta)];render();
+}
+function advance(count){
+ if(!(eta>0&&Number.isFinite(eta))){pause();el("status").textContent="Enter a positive finite learning rate.";return}
+ for(let i=0;i<count&&history.length<=MAX;i++){
+  const candidate=update(model,theta,eta),l=mse(model,candidate);
+  if(!Number.isFinite(l)||!candidate.every(Number.isFinite)){pause();el("status").textContent="Numerical overflow. Reset with a smaller learning rate.";return}
+  theta=candidate;history.push(l);
+ }
+ if(history.length>MAX)pause();render();
+}
+function plotLoss(){
+ const vals=history.map(v=>Math.log10(Math.max(v,1e-30))),lo=Math.floor(Math.min(...vals,0)),hi=Math.max(lo+1,Math.ceil(Math.max(...vals,0)));
+ const xp=i=>53+i/MAX*441,yp=v=>223-(v-lo)/(hi-lo)*188;
+ let html="";
+ for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4,y=yp(v);html+='<line x1="53" x2="494" y1="'+y+'" y2="'+y+'" stroke="#dce5ea"/><text x="46" y="'+(y+4)+'" text-anchor="end">'+esc(fmt(10**v,3))+'</text>'}
+ for(const i of [0,30,60,90,120])html+='<text x="'+xp(i)+'" y="242" text-anchor="middle">'+i+'</text>';
+ html+='<text x="273" y="263" text-anchor="middle">Gradient updates</text><polyline fill="none" stroke="#087e83" stroke-width="2.6" points="'+vals.map((v,i)=>xp(i)+","+yp(v)).join(" ")+'"/><circle cx="'+xp(vals.length-1)+'" cy="'+yp(vals.at(-1))+'" r="4" fill="#087e83"/>';
+ el("lossChart").innerHTML=html;
+}
+function plotSpectrum(){
+ const v=model.eig.map(Math.log10),lo=Math.floor(Math.min(...v))-1,hi=Math.max(lo+1,Math.ceil(Math.max(...v))+1),yp=n=>220-(n-lo)/(hi-lo)*180;
+ let html="";
+ for(let j=0;j<=4;j++){const n=lo+(hi-lo)*j/4,y=yp(n);html+='<line x1="52" x2="495" y1="'+y+'" y2="'+y+'" stroke="#dce5ea"/><text x="46" y="'+(y+4)+'" text-anchor="end">'+esc(fmt(10**n,3))+'</text>'}
+ v.forEach((n,i)=>{const x=104+i*112;html+='<rect x="'+(x-24)+'" y="'+yp(n)+'" width="48" height="'+(220-yp(n))+'" rx="4" fill="#519b9d"/><text x="'+x+'" y="'+(yp(n)-6)+'" text-anchor="middle">'+esc(fmt(model.eig[i],4))+'</text><text x="'+x+'" y="241" text-anchor="middle">λ'+["₁","₂","₃","₄"][i]+'</text>'});
+ el("spectrumChart").innerHTML=html;
+}
+function render(){
+ const params=raw(model,theta);el("count").textContent=history.length-1;el("loss").textContent=fmt(history.at(-1));el("condition").textContent=fmt(model.k);el("limit").textContent=fmt(model.bound);
+ el("status").textContent=(!(eta>0&&Number.isFinite(eta))?"Enter a positive finite learning rate.":theory(model,eta)+" · η = "+fmt(eta)+(history.length>MAX?" · 120 updates complete":""));
+ el("params").innerHTML=TRUE.map((v,i)=>'<tr><td>'+["b","w₁","w₂","w₃"][i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(params[i])+'</td><td>'+fmt(Math.abs(v-params[i]))+'</td></tr>').join("");
+ el("hessian").innerHTML='H = <span class="matrix">'+model.h.flat().map(v=>'<span>'+fmt(Math.abs(v)<1e-14?0:v,4)+'</span>').join("")+'</span>';
+ el("rates").textContent="Best constant η = "+fmt(model.opt)+"; stability limit = "+fmt(model.bound)+".";
+ el("data").innerHTML=model.x.map((r,i)=>'<tr>'+[...r,model.y[i],dot([1,...r],params)].map(v=>'<td>'+fmt(v)+'</td>').join("")+'</tr>').join("");
+ plotLoss();plotSpectrum();
+}
+function mount(){
+ el("comparison").innerHTML=comparisons().map(({d,mode,eta,final,first,classification})=>'<tr><td>'+d.geo+' / '+d.rep+' ('+mode+')</td><td>'+fmt(eta)+'</td><td>'+fmt(d.k)+'</td><td>'+fmt(final)+'</td><td>'+(first??"—")+'</td><td class="'+(classification==="Convergent"?"good":classification==="Divergent"?"bad":"warn")+'">'+classification+'</td></tr>').join("");
+ for(const id of ["case","rate","eta"])el(id).addEventListener("change",reset);
+ el("reset").addEventListener("click",reset);el("step").addEventListener("click",()=>advance(1));el("ten").addEventListener("click",()=>advance(10));
+ el("play").addEventListener("click",()=>{if(timer!==null){pause();return}if(history.length>MAX)reset();el("play").textContent="Pause";timer=setInterval(()=>advance(1),85)});
+ reset();
+}
+if(typeof document!=="undefined")mount();
+if(typeof module!=="undefined")module.exports={CASES,makeCase,mse,update,raw,fmt,simulate,comparisons,eigh,mm,transpose,chosenRate,theory};
+</script></body></html>

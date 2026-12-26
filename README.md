@@ -9,7 +9,7 @@ The project investigates established mathematical foundations as a basis for lat
 | Experiment | Mathematical focus | Practical investigation | Status |
 | :--- | :--- | :--- | :--- |
 | [01 — Gradient descent and stability](experiments/exp01_gradient_descent/README.md) | Partial differentiation, Hessian, eigenvalues | Full-batch gradient descent from scratch; exact convergence boundary, numerical gradient checks | Reference implementation complete |
-| 02 — Multivariable linear regression | Matrix algebra | Least squares, feature scaling, conditioning and multivariate optimization | Planned |
+| [02 — Multivariable linear regression](experiments/exp02_multivariable_linear_regression/README.md) | Matrix algebra, SVD, Hessian conditioning | Least squares, standardization, whitening and spectral stability | Reference implementation complete |
 | 03 — Logistic regression | Probability and calculus | Likelihood, sigmoid, cross-entropy and classification | Planned |
 | 04 — Neural network backpropagation | Chain rule | Vectorized forward and backward propagation | Planned |
 | 05 — Gradient checking | Numerical differentiation | Finite differences, error analysis and optimization validation | Planned |
@@ -26,7 +26,15 @@ The study establishes the exact stability boundary for its specified two-paramet
 
 ![Measured learning-rate comparison](experiments/exp01_gradient_descent/results/learning_rate_comparison.png)
 
-## Reproduce the current experiment
+## Continue with Experiment 02
+
+[**Read the full mathematical report →**](experiments/exp02_multivariable_linear_regression/README.md) · [Source code](experiments/exp02_multivariable_linear_regression/multivariable_linear_regression.py) · [Experiment evidence](experiments/exp02_multivariable_linear_regression/results/) · [Code walkthrough](experiments/exp02_multivariable_linear_regression/research/CODE_WALKTHROUGH.md)
+
+The study investigates feature scaling, correlation and whitening using controlled full-rank least-squares designs and a separate rank-deficient diagnostic. Its reference evidence contains 18 Python tests, eight runs, 968 numerical states, 40 finite-difference checks, and independent solver comparisons.
+
+![Measured conditioning comparison](experiments/exp02_multivariable_linear_regression/results/conditioning_comparison.png)
+
+## Reproduce the experiments
 
 Clone this repository using the HTTPS URL from its **Code** menu, or download and extract its ZIP. Open a terminal in the repository root (the folder containing this README and `requirements.txt`). Python 3.12 is recommended. No GPU, API key, ML framework or backend server is needed. The dependency versions are pinned in [requirements.txt](requirements.txt).
 
@@ -39,6 +47,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s experiments -t . -v
 .\.venv\Scripts\python.exe -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
+.\.venv\Scripts\python.exe -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
 Start-Process .\docs\index.html
 ```
 
@@ -49,37 +58,46 @@ python3 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python -m unittest discover -s experiments -t . -v
 ./.venv/bin/python -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
+./.venv/bin/python -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
 ```
 
-Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. For Experiment 01, verify `Ran 12 tests`, `OK`, and `Analytical trajectory checks and numerical gradient checks: PASS`. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. The [full experiment report](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility) contains the expected results and verification checklist.
+Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With both reference experiments present, expect `Ran 30 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. For either experiment, the individual report describes expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility) and [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility).
 
 ## Interactive research laboratory
 
-Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html) runs entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
+Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html) and [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
 
 ## Repository layout
 
 ```text
 math-ai-from-scratch/
-├── README.md                         # Research index and quick start
-├── requirements.txt                  # Shared numerical dependencies
+├── README.md
+├── requirements.txt
 ├── .gitignore
-├── .github/workflows/verify.yml       # Automated verification
+├── .github/workflows/verify.yml
 ├── experiments/
 │   ├── __init__.py
-│   └── exp01_gradient_descent/
-│       ├── README.md                 # Full report and derivations
-│       ├── __init__.py
-│       ├── gradient_descent.py
+│   ├── exp01_gradient_descent/
+│   │   ├── README.md
+│   │   ├── gradient_descent.py
+│   │   ├── visualize.py
+│   │   ├── tests/
+│   │   ├── results/
+│   │   └── research/
+│   └── exp02_multivariable_linear_regression/
+│       ├── README.md
+│       ├── multivariable_linear_regression.py
 │       ├── visualize.py
 │       ├── tests/
 │       ├── results/
 │       └── research/
 └── docs/
     ├── .nojekyll
-    ├── index.html                    # Research lab hub
-    └── exp01_gradient_descent/
-        └── index.html                # Original interactive lab
+    ├── index.html
+    ├── exp01_gradient_descent/
+    │   └── index.html
+    └── exp02_multivariable_linear_regression/
+        └── index.html
 ```
 
 Future experiment folders are created when their implementations are ready. The root README remains the navigation entry point, not a duplicate of the experiment reports. Optional equation assets, if retained, reside with their experiment.
