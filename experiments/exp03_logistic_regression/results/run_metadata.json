@@ -1,0 +1,18 @@
+{
+  "updates": 200,
+  "runs": 7,
+  "states": 1407,
+  "gradient_checks": 24,
+  "hessian_checks": 72,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "threshold": 0.5,
+  "ridge": 0.1,
+  "overlap_known_theta": [
+    0.0,
+    0.6931471805599453,
+    1.0986122886681098
+  ],
+  "seed": null,
+  "objective": "mean binary cross entropy plus half ridge times squared weight norm"
+}

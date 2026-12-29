@@ -4,13 +4,24 @@ A research-oriented collection of first-principles mathematical machine learning
 
 The project investigates established mathematical foundations as a basis for later research in optimization, deep learning, and language models. It does not claim novel algorithms or generalization from small synthetic experiments.
 
+## Public interactive research laboratories
+
+Explore the completed experiments directly in a browser, without installation, accounts, keys or a backend service.
+
+- [Mathematical AI Research Laboratory](https://vikramk55.github.io/math-ai-from-scratch/)
+- [Experiment 01 — Gradient descent and stability](https://vikramk55.github.io/math-ai-from-scratch/exp01_gradient_descent/)
+- [Experiment 02 — Multivariable linear regression](https://vikramk55.github.io/math-ai-from-scratch/exp02_multivariable_linear_regression/)
+- [Experiment 03 — Logistic regression](https://vikramk55.github.io/math-ai-from-scratch/exp03_logistic_regression/)
+
+The hosted labs run independent JavaScript calculations. Detailed mathematical reports, Python implementation and measured reference results are available in the experiment directories below. New laboratories become available after the corresponding verified changes are merged and GitHub Pages publishes the updated docs.
+
 ## Research studies
 
 | Experiment | Mathematical focus | Practical investigation | Status |
 | :--- | :--- | :--- | :--- |
 | [01 — Gradient descent and stability](experiments/exp01_gradient_descent/README.md) | Partial differentiation, Hessian, eigenvalues | Full-batch gradient descent from scratch; exact convergence boundary, numerical gradient checks | Reference implementation complete |
 | [02 — Multivariable linear regression](experiments/exp02_multivariable_linear_regression/README.md) | Matrix algebra, SVD, Hessian conditioning | Least squares, standardization, whitening and spectral stability | Reference implementation complete |
-| 03 — Logistic regression | Probability and calculus | Likelihood, sigmoid, cross-entropy and classification | Planned |
+| [03 — Logistic regression](experiments/exp03_logistic_regression/README.md) | Probability, calculus, convexity and likelihood | Stable binary cross-entropy, learning-rate bounds, separation and regularization | Reference implementation complete |
 | 04 — Neural network backpropagation | Chain rule | Vectorized forward and backward propagation | Planned |
 | 05 — Gradient checking | Numerical differentiation | Finite differences, error analysis and optimization validation | Planned |
 | 06 — SVD and dimensionality reduction | Eigenvalues, singular value decomposition | Low-rank approximation, PCA and compression trade-offs | Planned |
@@ -34,6 +45,14 @@ The study investigates feature scaling, correlation and whitening using controll
 
 ![Measured conditioning comparison](experiments/exp02_multivariable_linear_regression/results/conditioning_comparison.png)
 
+## Continue with Experiment 03
+
+[**Read the full mathematical report →**](experiments/exp03_logistic_regression/README.md) · [Source code](experiments/exp03_logistic_regression/logistic_regression.py) · [Experiment evidence](experiments/exp03_logistic_regression/results/) · [Code walkthrough](experiments/exp03_logistic_regression/research/CODE_WALKTHROUGH.md)
+
+The study derives the Bernoulli likelihood, sigmoid, binary cross-entropy, gradients and Hessian. It investigates a sufficient global learning-rate bound, complete separation, ridge regularization and classification thresholds. Reference evidence includes 25 Python tests, seven controlled runs, 1,407 states, 24 gradient checks and 72 Hessian checks.
+
+![Measured logistic-regression learning-rate comparison](experiments/exp03_logistic_regression/results/learning_rate_comparison.png)
+
 ## Reproduce the experiments
 
 Clone this repository using the HTTPS URL from its **Code** menu, or download and extract its ZIP. Open a terminal in the repository root (the folder containing this README and `requirements.txt`). Python 3.12 is recommended. No GPU, API key, ML framework or backend server is needed. The dependency versions are pinned in [requirements.txt](requirements.txt).
@@ -48,6 +67,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s experiments -t . -v
 .\.venv\Scripts\python.exe -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
 .\.venv\Scripts\python.exe -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
+.\.venv\Scripts\python.exe -m experiments.exp03_logistic_regression.logistic_regression --output-dir local_runs/exp03_logistic_regression/verification
 Start-Process .\docs\index.html
 ```
 
@@ -59,13 +79,14 @@ python3 -m venv .venv
 ./.venv/bin/python -m unittest discover -s experiments -t . -v
 ./.venv/bin/python -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
 ./.venv/bin/python -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
+./.venv/bin/python -m experiments.exp03_logistic_regression.logistic_regression --output-dir local_runs/exp03_logistic_regression/verification
 ```
 
-Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With both reference experiments present, expect `Ran 30 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. For either experiment, the individual report describes expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility) and [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility).
+Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With all three reference experiments present, expect `Ran 55 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. Experiment 03 should report `Numerical derivatives, reference solutions and sufficient descent guarantee: PASS`. The individual experiment reports describe expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility), [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility) and [Experiment 03](experiments/exp03_logistic_regression/README.md#8-verification-and-reproducibility).
 
-## Interactive research laboratory
+## Running the research laboratory locally
 
-Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html) and [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
+Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html), [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html) and [logistic regression lab](docs/exp03_logistic_regression/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
 
 ## Repository layout
 
@@ -84,9 +105,16 @@ math-ai-from-scratch/
 │   │   ├── tests/
 │   │   ├── results/
 │   │   └── research/
-│   └── exp02_multivariable_linear_regression/
+│   ├── exp02_multivariable_linear_regression/
+│   │   ├── README.md
+│   │   ├── multivariable_linear_regression.py
+│   │   ├── visualize.py
+│   │   ├── tests/
+│   │   ├── results/
+│   │   └── research/
+│   └── exp03_logistic_regression/
 │       ├── README.md
-│       ├── multivariable_linear_regression.py
+│       ├── logistic_regression.py
 │       ├── visualize.py
 │       ├── tests/
 │       ├── results/
@@ -96,7 +124,9 @@ math-ai-from-scratch/
     ├── index.html
     ├── exp01_gradient_descent/
     │   └── index.html
-    └── exp02_multivariable_linear_regression/
+    ├── exp02_multivariable_linear_regression/
+    │   └── index.html
+    └── exp03_logistic_regression/
         └── index.html
 ```
 

@@ -1,0 +1,53 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const html=fs.readFileSync(path.resolve(__dirname,"../../../docs/exp03_logistic_regression/index.html"),"utf8");
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length,1);
+const elements=new Map();
+function el(id){
+ if(!elements.has(id))elements.set(id,{value:({geometry:"overlap",rate:"1",ridge:"0",threshold:"0.5"})[id]||"",innerHTML:"",textContent:"",className:"",listeners:{},addEventListener(k,f){this.listeners[k]=f}});
+ return elements.get(id);
+}
+let tick=null;
+const ctx={module:{exports:{}},document:{getElementById:el},setInterval:f=>{tick=f;return 1},clearInterval:()=>{tick=null}};
+vm.runInNewContext(scripts[0][1],ctx);
+const x=ctx.module.exports,near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),a+" != "+b);
+const rows=x.comparisons();
+assert.equal(rows.length,7);
+const expected=[.5197953548669395,.5196560469220954,.5196560469220954,.5567503368086809,.5725276243786377,.005036047880765542,.31176731392220464];
+const norms=[1.2555404163103363,1.299000375184977,1.2990003751850048,1.088817596554062,.8331016374709819,5.288614574466629,1.633506170155846];
+// Six stable runs should agree tightly. The aggressive run is sensitive to
+// floating-point perturbations; verify qualitative behavior, not its final iterate.
+rows.forEach((r,i)=>{if(i!==3){near(r.objective,expected[i],1e-8);near(r.norm,norms[i],1e-8);assert.equal(r.increases,0)}});
+assert.ok(Number.isFinite(rows[3].objective));
+assert.ok(rows[3].increases>0);
+assert.ok(rows[3].tailMean>expected[2]+.01);
+assert.equal(x.sigmoid(-1000),0);assert.equal(x.sigmoid(1000),1);
+near(x.softplus(1000),1000);near(x.softplus(-1000),0);
+const d=x.dataset("overlap"),g=x.gradient(d,[0,0,0],0);
+[0,-1/6,-1/4].forEach((v,i)=>near(g[i],v));
+near(x.bound(d,0),48/7);near(x.bound(d,.1),5.1063829787234045);
+const h=x.hessian(d,[0,0,0],0);near(h[1][2],1/24);
+const p=x.probabilities(d,[0,Math.log(2),Math.log(3)]);
+assert.equal(x.metrics(d,p,.5).tp,9);assert.equal(x.metrics(d,p,.2).tp,11);assert.equal(x.metrics(d,p,.8).tp,6);
+assert.equal(x.fmt(9.39417e-12),"9.39417 × 10⁻¹²");
+assert.equal(x.fmt(-1.757e9),"−1.757 × 10⁹");
+assert.equal((el("comparison").innerHTML.match(/<tr>/g)||[]).length,7);
+assert.doesNotMatch(el("comparison").innerHTML,/\d[eE][+-]\d/);
+el("step").listeners.click();assert.equal(el("count").textContent,"1");
+el("ten").listeners.click();assert.equal(el("count").textContent,"11");
+el("play").listeners.click();assert.ok(tick);tick();assert.equal(el("count").textContent,"12");
+el("play").listeners.click();assert.equal(tick,null);
+el("finish").listeners.click();assert.equal(el("count").textContent,"200");
+const loss=el("objective").textContent;
+el("threshold").value=".8";el("threshold").listeners.input();
+assert.equal(el("objective").textContent,loss);assert.equal(el("count").textContent,"200");
+assert.match(el("classification").innerHTML,/True positives<\/td><td>6/);
+el("geometry").value="separable";el("geometry").listeners.change();
+assert.equal(el("count").textContent,"0");
+el("ridge").value=".1";el("ridge").listeners.change();el("finish").listeners.click();assert.equal(el("accuracy").textContent,"100%");
+for(const id of ["decision","lossChart","normChart"])assert.doesNotMatch(el(id).innerHTML,/NaN|Infinity/);
+el("reset").listeners.click();assert.equal(el("count").textContent,"0");
+assert.equal(x.boundaryPoints([0,0,0],.5).length,0);
+assert.equal(x.boundaryPoints([0,0,1],.5).length,2);
+console.log("Browser logic, numerical parity, thresholds, controls, chart coordinates and textbook notation: PASS");
