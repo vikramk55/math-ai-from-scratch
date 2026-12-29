@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment 03 · Logistic regression</title>
+<style>
+:root{color-scheme:light;--ink:#173246;--muted:#536c7a;--accent:#087d80;--line:#dce6eb;--bg:#f1f5f8;--panel:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}main{max-width:1260px;margin:auto;padding:26px 24px 45px}a{color:#086b72}header{padding:24px 0 20px}h1{font-size:clamp(30px,4.5vw,46px);line-height:1.12;margin:10px 0}h2{font-size:20px;margin:0 0 9px}h3{font-size:15px;margin:0 0 6px}p{margin:8px 0}small,.muted{color:var(--muted)}.tag{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.card{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:21px;margin:14px 0;box-shadow:0 3px 12px #18374b08}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.grid>.card{margin:0;min-width:0}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}.metric{padding:15px;background:white;border:1px solid var(--line);border-radius:12px;min-width:0}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;min-width:0}select,input,button{font:inherit;border-radius:8px;border:1px solid #b9ccd3;background:#fff;color:var(--ink);padding:9px 12px;min-width:0}input[type=range]{accent-color:var(--accent);width:100%;padding:7px 0}button{cursor:pointer;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7dbde7;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 4px}.formula{text-align:center;font:20px/1.75 Cambria,"Times New Roman",serif;overflow:auto;margin:12px 0}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;padding:0 3px}.frac span:first-child{border-bottom:1px solid;padding:0 4px 2px}.frac span:last-child{padding-top:2px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#eaf1f3;color:#304d5c}th:first-child,td:first-child{text-align:left}.good{color:#086b65;font-weight:700}.warn{color:#946000;font-weight:700}.bad{color:#b32640;font-weight:700}svg{width:100%;height:auto;display:block}svg text{font:11px system-ui;fill:#4a6274}.note{border-left:3px solid #0d8b8b;background:#eef8f7;padding:10px 14px;margin-top:12px}.warnnote{border-color:#c1842d;background:#fff7e7}.matrix{display:inline-grid;grid-template-columns:repeat(3,auto);gap:5px 15px;border-left:2px solid;border-right:2px solid;padding:5px 12px;vertical-align:middle;font:16px Cambria,serif;text-align:right}.formula sup,.formula sub{font-size:70%}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;background:var(--accent)}footer{margin:24px 0;color:var(--muted);font-size:13px}@media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){main{padding:16px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.controls{grid-template-columns:1fr}.formula{font-size:18px}}
+</style></head>
+<body><main>
+<a href="../index.html">← Research laboratory</a>
+<header><div class="tag">Experiment 03 · Probability and calculus</div><h1>Logistic regression</h1><p>Explore binary probability, likelihood, convex optimization and the effect of regularization. Train the model in your browser, change the classification threshold and compare the controlled experiments.</p></header>
+<section class="card"><h2>Configure the experiment</h2>
+<div class="controls">
+<label>Dataset <select id="geometry"><option value="overlap">Overlapping labels · 24 points</option><option value="separable">Separable labels · 4 points</option></select></label>
+<label>Learning rate η <select id="rate"><option value="0.1">0.1 · Slow</option><option value="1" selected>1 · Baseline</option><option value="6">6 · Near overlap safe limit</option><option value="20">20 · Aggressive</option></select></label>
+<label>Ridge penalty λ <select id="ridge"><option value="0">0 · Unregularized</option><option value="0.1">0.1 · Weights only</option></select></label>
+<label>Classification threshold <span id="thresholdLabel">0.50</span><input id="threshold" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label>
+</div>
+<div class="actions"><button class="primary" id="play">Play</button><button id="step">Step +1</button><button id="ten">Step +10</button><button id="finish">Run to 200</button><button id="reset">Reset</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p><div id="guidance" class="note"></div>
+</section>
+<div class="metrics">
+<div class="metric"><span>Updates</span><strong id="count">0</strong></div>
+<div class="metric"><span>Binary cross-entropy</span><strong id="bce">—</strong></div>
+<div class="metric"><span>Penalized objective</span><strong id="objective">—</strong></div>
+<div class="metric"><span>Accuracy (training)</span><strong id="accuracy">—</strong></div>
+<div class="metric"><span>Weight norm</span><strong id="norm">—</strong></div>
+</div>
+<div class="grid">
+<section class="card"><h2>Probability and decision boundary</h2><p class="muted">Each group is labeled with its actual positive count. Shading is the predicted probability; the dark line marks the selected threshold.</p><svg id="decision" viewBox="0 0 520 345" role="img" aria-label="Probability heatmap and decision boundary"></svg><p id="boundaryText" class="muted"></p></section>
+<section class="card"><h2>Loss trajectory</h2><div class="legend"><span><i></i>Objective</span><span><i style="background:#c78122"></i>Unpenalized BCE</span></div><p class="muted">Logarithmic vertical axis; display floor 10⁻¹⁶.</p><svg id="lossChart" viewBox="0 0 520 300" role="img" aria-label="Loss versus gradient updates"></svg><p id="curvatureText" class="muted"></p></section>
+</div>
+<div class="grid" style="margin-top:16px">
+<section class="card"><h2>Parameter estimates and curvature</h2><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Current value</th><th>Gradient</th></tr></thead><tbody id="parameters"></tbody></table></div><div id="hessian" class="formula"></div><p id="gradientNorm"></p><p class="muted">Hessian of the current objective. It changes with the model probabilities.</p></section>
+<section class="card"><h2>Classification metrics</h2><div class="tablewrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody id="classification"></tbody></table></div><p class="muted">Changing the threshold changes predicted labels, not the model probabilities, coefficients or loss. Undefined precision and F1 are reported as zero.</p></section>
+</div>
+<section class="card"><h2>Observed groups and predictions</h2><div class="tablewrap"><table><thead><tr><th>x₁</th><th>x₂</th><th>Positive count</th><th>Observed fraction</th><th>Predicted probability</th><th>Class</th></tr></thead><tbody id="groups"></tbody></table></div></section>
+<div class="grid">
+<section class="card"><h2>Weight norm over training</h2><p class="muted">On separable data, unregularized weights grow even after perfect classification.</p><svg id="normChart" viewBox="0 0 520 265" role="img" aria-label="Weight norm versus updates"></svg></section>
+<section class="card"><h2>Mathematics behind the model</h2>
+<div class="formula">p = σ(z) = <span class="frac"><span>1</span><span>1 + e<sup>−z</sup></span></span>, &nbsp; z = Aθ</div>
+<div class="formula">J(θ) = L(θ) + <span class="frac"><span>λ</span><span>2</span></span> ‖w‖²</div>
+<div class="formula">∇J = <span class="frac"><span>1</span><span>n</span></span>A<sup>T</sup>(p − y) + λPθ</div>
+<div class="formula">H = <span class="frac"><span>1</span><span>n</span></span>A<sup>T</sup>RA + λP</div>
+<div class="formula">R<sub>ii</sub> = p<sub>i</sub>(1 − p<sub>i</sub>)</div>
+<div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − η∇J</div>
+<p>The sufficient learning-rate bound comes from the maximum possible curvature, not a fixed quadratic Hessian. Above it, descent is no longer guaranteed.</p>
+</section>
+</div>
+<section class="card"><h2>Recorded browser results (200 updates)</h2><p class="muted">Seven independent runs computed from the same deterministic datasets upon opening this page. Accuracy uses threshold 0.5; BCE excludes the penalty.</p><div class="tablewrap"><table><thead><tr><th>Run</th><th>η</th><th>λ</th><th>BCE</th><th>Objective</th><th>Weight norm</th><th>Accuracy</th><th>Increases</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+<footer>Deterministic synthetic educational evidence, not an evaluation on unseen data or evidence of algorithmic novelty. JavaScript calculations run locally in your browser. Numerical last digits can differ from Python; no data, server, API key or external scripts are required.</footer>
+</main>
+<script>
+"use strict";
+const MAX=200, GROUPS=[[-1,-1,1,7],[-1,1,3,5],[1,-1,2,5],[1,1,6,7]];
+const RUNS=[["Overlap · slow","overlap",.1,0],["Overlap · baseline","overlap",1,0],["Overlap · safe","overlap",6,0],["Overlap · aggressive","overlap",20,0],["Overlap · ridge","overlap",1,.1],["Separable · unregularized","separable",1,0],["Separable · ridge","separable",1,.1]];
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>Math.hypot(...a);
+const sigmoid=z=>{const e=Math.exp(-Math.abs(z));return z>=0?1/(1+e):e/(1+e)};
+const softplus=z=>Math.max(0,z)+Math.log1p(Math.exp(-Math.abs(z)));
+function dataset(geometry){
+ const groups=geometry==="overlap"?GROUPS:[[-1,-1,0,1],[-1,1,1,1],[1,-1,0,1],[1,1,1,1]];
+ const a=[],y=[];for(const [x1,x2,k,n] of groups)for(let i=0;i<n;i++){a.push([1,x1,x2]);y.push(+(i<k))}
+ return {geometry,groups,a,y,n:y.length};
+}
+function probabilities(d,t){return d.a.map(r=>sigmoid(dot(r,t)))}
+function bce(d,t){return d.a.reduce((s,r,i)=>s+softplus((1-2*d.y[i])*dot(r,t)),0)/d.n}
+function objective(d,t,ridge){return bce(d,t)+ridge*(t[1]**2+t[2]**2)/2}
+function gradient(d,t,ridge){const r=d.a.map((a,i)=>d.y[i]===1?-sigmoid(-dot(a,t)):sigmoid(dot(a,t)));return t.map((v,j)=>d.a.reduce((s,a,i)=>s+a[j]*r[i],0)/d.n+(j===0?0:ridge*v))}
+function hessian(d,t,ridge){const w=d.a.map(a=>sigmoid(dot(a,t))*sigmoid(-dot(a,t)));return t.map((_,j)=>t.map((_,k)=>d.a.reduce((s,a,i)=>s+a[j]*a[k]*w[i],0)/d.n+(j===k&&j>0?ridge:0)))}
+function bound(d,ridge){return 2/((d.geometry==="overlap"?7/24:1/4)+ridge)} // exact maximum of H(0) for these two symmetric designs
+function update(d,t,eta,ridge){const g=gradient(d,t,ridge);return t.map((v,j)=>v-eta*g[j])}
+function metrics(d,p,threshold){
+ let tp=0,tn=0,fp=0,fn=0;for(let i=0;i<p.length;i++){const pred=p[i]>=threshold;if(pred&&d.y[i])tp++;else if(!pred&&!d.y[i])tn++;else if(pred)fp++;else fn++}
+ const precision=tp+fp?tp/(tp+fp):0,recall=tp+fn?tp/(tp+fn):0;
+ return {tp,tn,fp,fn,accuracy:(tp+tn)/d.n,precision,recall,f1:precision+recall?2*precision*recall/(precision+recall):0,brier:p.reduce((s,v,i)=>s+(v-d.y[i])**2,0)/d.n};
+}
+function record(d,t,ridge){return {bce:bce(d,t),objective:objective(d,t,ridge),norm:norm(t.slice(1))}}
+function simulate(name,geometry,eta,ridge){
+ const d=dataset(geometry);let t=[0,0,0],prev=objective(d,t,ridge),increases=0,tail=[];
+ for(let i=0;i<MAX;i++){t=update(d,t,eta,ridge);const v=objective(d,t,ridge);if(v-prev>1e-12)increases++;prev=v;if(i>=MAX-20)tail.push(v)}
+ return {name,geometry,eta,ridge,t,increases,tailMean:tail.reduce((a,b)=>a+b,0)/tail.length,...record(d,t,ridge),...metrics(d,probabilities(d,t),.5)};
+}
+const comparisons=()=>RUNS.map(r=>simulate(...r));
+function fmt(v,digits=6){
+ if(!Number.isFinite(v))return "Nonfinite";if(v===0)return "0";
+ if(Math.abs(v)>=1e5||Math.abs(v)<1e-4){const [m,e]=v.toExponential(digits-1).split("e"),s={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};return Number(m).toString().replace("-","−")+" × 10"+String(Number(e)).split("").map(c=>s[c]).join("")}
+ return Number(v.toPrecision(digits)).toString().replace("-","−");
+}
+const el=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let d,theta,eta,ridge,history,timer=null;
+function pause(){if(timer!==null){clearInterval(timer);timer=null}el("play").textContent="Play"}
+function reset(){pause();d=dataset(el("geometry").value);eta=Number(el("rate").value);ridge=Number(el("ridge").value);theta=[0,0,0];history=[record(d,theta,ridge)];render()}
+function advance(n){for(let i=0;i<n&&history.length<=MAX;i++){const next=update(d,theta,eta,ridge);if(!next.every(Number.isFinite)){pause();el("status").textContent="Nonfinite update; reset.";return}theta=next;history.push(record(d,theta,ridge))}
+ if(history.length>MAX)pause();render();
+}
+function textAt(x,y,t,extra=""){return '<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(t)+'</text>'}
+function line(x1,y1,x2,y2,color="#dce6eb",width=1){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>'}
+function poly(points,color){return '<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" points="'+points.map(p=>p.join(",")).join(" ")+'"/>'}
+function plotHistory(id,keys,colors,log){
+ const bottom=id==="lossChart"?250:218,top=28,xleft=70,xright=497, transform=v=>log?Math.log10(Math.max(v,1e-16)):v;
+ const all=keys.flatMap(key=>history.map(r=>transform(r[key])));
+ let lo=log?Math.floor(Math.min(...all)):0,hi=log?Math.ceil(Math.max(...all)):Math.max(1,Math.ceil(Math.max(...all)));
+ if(hi<=lo)hi=lo+1;
+ const xp=i=>xleft+(xright-xleft)*i/MAX,yp=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+ let html="";
+ for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4,y=yp(v);html+=line(xleft,y,xright,y)+textAt(xleft-8,y+4,fmt(log?10**v:v,3),'text-anchor="end"')}
+ for(const i of [0,50,100,150,200])html+=textAt(xp(i),bottom+20,i,'text-anchor="middle"');
+ html+=textAt((xleft+xright)/2,bottom+42,"Gradient updates",'text-anchor="middle"');
+ for(let j=0;j<keys.length;j++){const values=history.map(r=>transform(r[keys[j]]));html+=poly(values.map((v,i)=>[xp(i),yp(v)]),colors[j]);html+='<circle cx="'+xp(values.length-1)+'" cy="'+yp(values.at(-1))+'" r="4" fill="'+colors[j]+'"/>'}
+ el(id).innerHTML=html;
+}
+function boundaryPoints(t,threshold){
+ const [b,w1,w2]=t,c=Math.log(threshold/(1-threshold))-b,points=[];
+ const add=(x,y)=>{if(x>=-1.500001&&x<=1.500001&&y>=-1.500001&&y<=1.500001&&!points.some(p=>Math.hypot(p[0]-x,p[1]-y)<1e-8))points.push([x,y])};
+ if(Math.abs(w2)>1e-12)for(const x of [-1.5,1.5])add(x,(c-w1*x)/w2);
+ if(Math.abs(w1)>1e-12)for(const y of [-1.5,1.5])add((c-w2*y)/w1,y);
+ return points.slice(0,2);
+}
+function plotDecision(threshold){
+ const xp=x=>62+(x+1.5)*124,yp=y=>292-(y+1.5)*89,dx=3/24,dy=3/24;
+ let html="";
+ for(let i=0;i<24;i++)for(let j=0;j<24;j++){
+  const x=-1.5+i*dx,y=-1.5+j*dy,p=sigmoid(dot([1,x+dx/2,y+dy/2],theta));
+  const r=Math.round(47+184*p),g=Math.round(126+48*(1-Math.abs(p-.5)*2)),b=Math.round(177-106*p);
+  html+='<rect x="'+xp(x)+'" y="'+yp(y+dy)+'" width="'+(124*dx+.2)+'" height="'+(89*dy+.2)+'" fill="rgb('+r+','+g+','+b+')" opacity=".75"/>';
+ }
+ const pts=boundaryPoints(theta,threshold);
+ if(pts.length===2)html+=line(xp(pts[0][0]),yp(pts[0][1]),xp(pts[1][0]),yp(pts[1][1]),"#172b40",3);
+ for(const [x,y,k,n] of d.groups){
+  html+='<circle cx="'+xp(x)+'" cy="'+yp(y)+'" r="7" fill="white" stroke="#172b40" stroke-width="1.5"/>';
+  html+='<rect x="'+(xp(x)-29)+'" y="'+(yp(y)-28)+'" width="58" height="17" rx="4" fill="white" opacity=".92"/>'+textAt(xp(x),yp(y)-16,k+"/"+n,"text-anchor=\"middle\"");
+ }
+ for(const v of [-1,0,1]){html+=textAt(xp(v),311,v,'text-anchor="middle"');html+=textAt(47,yp(v)+4,v,'text-anchor="end"')}
+ html+=textAt(248,331,"Feature 1",'text-anchor="middle"')+textAt(30,160,"Feature 2",'transform="rotate(-90 30 160)" text-anchor="middle"');
+ html+='<rect x="452" y="38" width="13" height="13" fill="#2f7eb1" opacity=".75"/>'+textAt(471,49,"0")+'<rect x="452" y="58" width="13" height="13" fill="#e77e47" opacity=".75"/>'+textAt(471,69,"1");
+ el("decision").innerHTML=html;
+ el("boundaryText").textContent=pts.length===2?"Decision line shown at threshold "+fmt(threshold,2)+".":"No unique boundary crossing in the plotted area at the current parameters.";
+}
+function render(){
+ const th=Number(el("threshold").value),r=history.at(-1),m=metrics(d,probabilities(d,theta),th),g=gradient(d,theta,ridge),h=hessian(d,theta,ridge),limit=bound(d,ridge);
+ el("thresholdLabel").textContent=th.toFixed(2);el("count").textContent=String(history.length-1);el("bce").textContent=fmt(r.bce);el("objective").textContent=fmt(r.objective);el("accuracy").textContent=fmt(100*m.accuracy,4)+"%";el("norm").textContent=fmt(r.norm);
+ const safe=eta<limit;el("status").textContent="η = "+fmt(eta)+" · Sufficient limit: "+fmt(limit)+" · "+(safe?"Within guaranteed descent interval":"Outside guaranteed interval")+(history.length>MAX?" · 200 updates complete":"");
+ el("guidance").className="note"+(!safe?" warnnote":"");
+ el("guidance").textContent=d.geometry==="separable"&&ridge===0?"Separable + unregularized: classification can become perfect while weights keep growing; there is no finite optimum.":d.geometry==="separable"?"Separable + ridge: a finite optimum trades probability confidence for smaller weights.":!safe?"Above the sufficient bound, objective descent is not guaranteed. Watch the actual measured curve.":"Overlapping labels: identical features have contradictory labels; a finite optimum matches empirical proportions without ridge.";
+ el("parameters").innerHTML=theta.map((v,i)=>'<tr><td>'+["b","w₁","w₂"][i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(g[i])+'</td></tr>').join("");
+ el("hessian").innerHTML='H = <span class="matrix">'+h.flat().map(v=>'<span>'+fmt(Math.abs(v)<1e-14?0:v,4)+'</span>').join("")+'</span>';
+ el("gradientNorm").textContent="Gradient norm: "+fmt(norm(g));el("curvatureText").textContent="Global sufficient interval: 0 < η < "+fmt(limit)+".";
+ el("classification").innerHTML=[["True positives",m.tp],["True negatives",m.tn],["False positives",m.fp],["False negatives",m.fn],["Precision",fmt(m.precision)],["Recall",fmt(m.recall)],["F1",fmt(m.f1)],["Brier score",fmt(m.brier)]].map(([key,v])=>'<tr><td>'+key+'</td><td>'+v+'</td></tr>').join("");
+ el("groups").innerHTML=d.groups.map(([x1,x2,k,n])=>{const p=sigmoid(dot([1,x1,x2],theta));return '<tr>'+[x1,x2,k+"/"+n,fmt(k/n),fmt(p),+(p>=th)].map(v=>'<td>'+v+'</td>').join("")+'</tr>'}).join("");
+ plotDecision(th);plotHistory("lossChart",["objective","bce"],["#087d80","#c78122"],true);plotHistory("normChart",["norm"],["#3566a8"],false);
+}
+function mount(){
+ el("comparison").innerHTML=comparisons().map(r=>'<tr><td>'+r.name+'</td><td>'+fmt(r.eta)+'</td><td>'+fmt(r.ridge)+'</td><td>'+fmt(r.bce)+'</td><td>'+fmt(r.objective)+'</td><td>'+fmt(r.norm)+'</td><td>'+fmt(r.accuracy*100,4)+'%</td><td class="'+(r.increases?"warn":"good")+'">'+r.increases+'</td></tr>').join("");
+ for(const id of ["geometry","rate","ridge"])el(id).addEventListener("change",reset);
+ el("threshold").addEventListener("input",render);
+ for(const [id,n] of [["step",1],["ten",10],["finish",MAX]])el(id).addEventListener("click",()=>advance(n));
+ el("reset").addEventListener("click",reset);
+ el("play").addEventListener("click",()=>{if(timer!==null){pause();return}if(history.length>MAX)reset();el("play").textContent="Pause";timer=setInterval(()=>advance(1),75)});
+ reset();
+}
+if(typeof document!=="undefined")mount();
+if(typeof module!=="undefined")module.exports={dataset,sigmoid,softplus,bce,objective,gradient,hessian,bound,metrics,update,probabilities,simulate,comparisons,fmt,boundaryPoints};
+</script></body></html>
