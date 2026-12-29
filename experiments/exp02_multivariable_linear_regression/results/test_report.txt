@@ -1,0 +1,77 @@
+Experiment 02 reference verification (Linux)
+Python 3.12.16
+NumPy 2.3.5 Matplotlib 3.10.8
+v24.24.0
+
+test_boundary (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_boundary) ... ok
+test_dataset (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_dataset) ... ok
+test_evidence (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_evidence) ... ok
+test_exact_trajectories (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_exact_trajectories) ... ok
+test_feature_correlation (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_feature_correlation) ... ok
+test_gradient_check_all (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_gradient_check_all) ... ok
+test_hessian (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_hessian) ... ok
+test_initial_gradient (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_initial_gradient) ... ok
+test_initial_loss (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_initial_loss) ... ok
+test_invalid_inputs (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_invalid_inputs) ... ok
+test_one_update (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_one_update) ... ok
+test_rank_deficiency (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_rank_deficiency) ... ok
+test_raw_condition (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_raw_condition) ... ok
+test_solvers_original_basis (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_solvers_original_basis) ... ok
+test_standardized_condition (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_standardized_condition) ... ok
+test_transform_intercept (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_transform_intercept) ... ok
+test_whitening (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_whitening) ... ok
+test_zero_updates (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_zero_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.115s
+
+OK
+
+Combined test discovery:
+test_boundary_oscillates (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_boundary_oscillates) ... ok
+test_central_difference (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_central_difference) ... ok
+test_closed_form_all_rates_and_epochs (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_closed_form_all_rates_and_epochs) ... ok
+test_dataset (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_dataset) ... ok
+test_exact_optimum (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_exact_optimum) ... ok
+test_first_update (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_first_update) ... ok
+test_hessian_and_limit (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_hessian_and_limit) ... ok
+test_initial_gradients (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_initial_gradients) ... ok
+test_initial_loss (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_initial_loss) ... ok
+test_invalid_configuration (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_invalid_configuration) ... ok
+test_sixty_updates_and_primary_regimes (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_sixty_updates_and_primary_regimes) ... ok
+test_zero_updates (experiments.exp01_gradient_descent.tests.test_gradient_descent.GradientDescentTests.test_zero_updates) ... ok
+test_boundary (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_boundary) ... ok
+test_dataset (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_dataset) ... ok
+test_evidence (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_evidence) ... ok
+test_exact_trajectories (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_exact_trajectories) ... ok
+test_feature_correlation (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_feature_correlation) ... ok
+test_gradient_check_all (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_gradient_check_all) ... ok
+test_hessian (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_hessian) ... ok
+test_initial_gradient (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_initial_gradient) ... ok
+test_initial_loss (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_initial_loss) ... ok
+test_invalid_inputs (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_invalid_inputs) ... ok
+test_one_update (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_one_update) ... ok
+test_rank_deficiency (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_rank_deficiency) ... ok
+test_raw_condition (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_raw_condition) ... ok
+test_solvers_original_basis (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_solvers_original_basis) ... ok
+test_standardized_condition (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_standardized_condition) ... ok
+test_transform_intercept (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_transform_intercept) ... ok
+test_whitening (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_whitening) ... ok
+test_zero_updates (experiments.exp02_multivariable_linear_regression.tests.test_multivariable_linear_regression.RegressionTests.test_zero_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.103s
+
+OK
+
+PASS: manual controls, scalar steps, training updates, playback handlers, reset, boundary/divergence, seven comparison rows, and finite SVG chart coordinates.
+Scope: DOM-mock logic test only; actual browser rendering still requires local verification.
+Browser logic, numerical parity, controls, chart coordinates and textbook notation: PASS
+
+Completed 8 runs, 968 recorded states and 40 gradient checks.
+Analytical trajectories, numerical gradients and independent solvers: PASS
+Evidence: local_runs/exp02_multivariable_linear_regression/verification
+
+Completed 8 runs, 4008 recorded states and 40 gradient checks.
+Analytical trajectories, numerical gradients and independent solvers: PASS
+Evidence: local_runs/exp02_multivariable_linear_regression/extended
