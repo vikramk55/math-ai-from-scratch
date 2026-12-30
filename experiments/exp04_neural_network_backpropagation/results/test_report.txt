@@ -1,0 +1,31 @@
+test_activation_derivatives (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_activation_derivatives) ... ok
+test_all_gradient_components (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_all_gradient_components) ... ok
+test_bias_broadcast_reduction (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_bias_broadcast_reduction) ... ok
+test_constructive_xor (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_constructive_xor) ... ok
+test_evidence_counts (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_evidence_counts) ... ok
+test_first_step_improves_loss (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_first_step_improves_loss) ... ok
+test_flat_roundtrip (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_flat_roundtrip) ... ok
+test_forward_shapes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_forward_shapes) ... ok
+test_gradient_shapes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_gradient_shapes) ... ok
+test_identity_collapses_to_affine (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_identity_collapses_to_affine) ... ok
+test_identity_linear_control (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_identity_linear_control) ... ok
+test_identity_xor_loss_floor (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_identity_xor_loss_floor) ... ok
+test_invalid_inputs (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_invalid_inputs) ... ok
+test_linear_labels (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_linear_labels) ... ok
+test_logit_loss_extremes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_logit_loss_extremes) ... ok
+test_loss_at_zero (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_loss_at_zero) ... ok
+test_parameter_shapes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_parameter_shapes) ... ok
+test_saturated_derivatives_nonnegative (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_saturated_derivatives_nonnegative) ... ok
+test_saturation_reduces_initial_derivative (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_saturation_reduces_initial_derivative) ... ok
+test_scalar_forward_all_probes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_scalar_forward_all_probes) ... ok
+test_sigmoid_extremes (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_sigmoid_extremes) ... ok
+test_sigmoid_learns_xor (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_sigmoid_learns_xor) ... ok
+test_simultaneous_update (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_simultaneous_update) ... ok
+test_tanh_learns_xor (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_tanh_learns_xor) ... ok
+test_xor_labels (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_xor_labels) ... ok
+test_zero_initialization_stationary (experiments.exp04_neural_network_backpropagation.tests.test_neural_network_backpropagation.BackpropagationTests.test_zero_initialization_stationary) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.648s
+
+OK

@@ -1,0 +1,13 @@
+dataset,activation,updates,max_abs_error,passed
+xor,tanh,0,2.220446049250313e-16,True
+xor,tanh,3,1.6653345369377348e-16,True
+xor,sigmoid,0,5.551115123125783e-17,True
+xor,sigmoid,3,1.1102230246251565e-16,True
+xor,identity,0,1.1102230246251565e-16,True
+xor,identity,3,1.1102230246251565e-16,True
+linear,tanh,0,2.220446049250313e-16,True
+linear,tanh,3,1.1102230246251565e-16,True
+linear,sigmoid,0,5.551115123125783e-17,True
+linear,sigmoid,3,5.551115123125783e-17,True
+linear,identity,0,1.1102230246251565e-16,True
+linear,identity,3,2.220446049250313e-16,True
