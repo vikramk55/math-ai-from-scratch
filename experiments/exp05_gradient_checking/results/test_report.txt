@@ -1,0 +1,39 @@
+test_all_correct_audits (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_all_correct_audits) ... ok
+test_all_injected_faults_detected (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_all_injected_faults_detected) ... ok
+test_central_formula (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_central_formula) ... ok
+test_central_order (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_central_order) ... ok
+test_collapsed_multivariable_step (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_collapsed_multivariable_step) ... ok
+test_coordinate_counts (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_coordinate_counts) ... ok
+test_correct_directions (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_correct_directions) ... ok
+test_descent_and_ascent (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_descent_and_ascent) ... ok
+test_descent_remainder_order (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_descent_remainder_order) ... ok
+test_direction_blind_spot (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_direction_blind_spot) ... ok
+test_direction_unit_norms (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_direction_unit_norms) ... ok
+test_directional_eval_count (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_directional_eval_count) ... ok
+test_encoded_float32_reference (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_encoded_float32_reference) ... ok
+test_error_metrics_shape_and_values (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_error_metrics_shape_and_values) ... ok
+test_faults_do_not_mutate_exact (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_faults_do_not_mutate_exact) ... ok
+test_finite_difference_evaluation_count (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_finite_difference_evaluation_count) ... ok
+test_float32_step_collapse (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_float32_step_collapse) ... ok
+test_float64_richardson_step_collapse (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_float64_richardson_step_collapse) ... ok
+test_forward_formula (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_forward_formula) ... ok
+test_forward_order (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_forward_order) ... ok
+test_generated_evidence (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_generated_evidence) ... ok
+test_independent_finite_difference (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_independent_finite_difference) ... ok
+test_invalid_scalar_config (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_invalid_scalar_config) ... ok
+test_kink_false_reassurance (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_kink_false_reassurance) ... ok
+test_mixed_tolerance_near_zero (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_mixed_tolerance_near_zero) ... ok
+test_model_sweep_counts (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_model_sweep_counts) ... ok
+test_objective_dimensions (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_objective_dimensions) ... ok
+test_probe_is_copy (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_probe_is_copy) ... ok
+test_quadratic_exact_in_real_arithmetic (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_quadratic_exact_in_real_arithmetic) ... ok
+test_richardson_formula (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_richardson_formula) ... ok
+test_richardson_order (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_richardson_order) ... ok
+test_scalar_sweep_count (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_scalar_sweep_count) ... ok
+test_smaller_step_can_be_worse (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_smaller_step_can_be_worse) ... ok
+test_validation_rejects_nonfinite (experiments.exp05_gradient_checking.tests.test_gradient_checking.GradientCheckingTests.test_validation_rejects_nonfinite) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.414s
+
+OK
