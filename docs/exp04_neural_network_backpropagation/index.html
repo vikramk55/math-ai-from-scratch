@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 04 — Neural network backpropagation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142b42;font:15px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 18px 48px}a{color:#056962}h1{font-size:clamp(27px,3.8vw,40px);line-height:1.15;letter-spacing:-.025em;margin:10px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 6px}p{margin:8px 0 12px;color:#45596c}header{margin-bottom:20px}.panel{background:white;border:1px solid #dce5ed;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #19344c07}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:4px;font-weight:650;font-size:13px}select,input,button{font:inherit;border:1px solid #b9c9d2;padding:8px 12px;border-radius:7px;background:white;color:#15344c}input{width:105px}button{cursor:pointer;font-weight:600}button.primary{background:#08665f;color:white;border-color:#08665f}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4c85ad;outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}.metric{background:#edf4f5;padding:12px;border-radius:8px}.metric span{display:block;color:#536779;font-size:12px}.metric b{font-size:21px;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid #e0e7ec;text-align:right;white-space:nowrap}th{background:#eaf1f4}th:first-child,td:first-child{text-align:left}sup{line-height:0}svg{width:100%;height:auto;display:block}small,.note{font-size:12px;color:#516579}.math{font:18px/1.65 Georgia,serif;text-align:center;background:#f7f9fa;border-radius:8px;padding:10px;overflow:auto}.good{color:#05635d;font-weight:700}.warn{color:#9a5819;font-weight:700}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.dot{display:inline-block;width:11px;height:11px;margin-right:4px;border-radius:50%;border:1px solid #203340}.class0{background:#db7972}.class1{background:#4a8cbd}#status{min-height:24px;font-weight:600;color:#365774}footer{padding-top:16px;border-top:1px solid #dce5ed} @media(max-width:600px){.panel{padding:14px}.controls button{flex:1}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><a href="../index.html">← Research laboratory</a><h1>Neural network backpropagation</h1><p>Experiment 04 · Chain rule, vectorized gradients and the capacity to learn XOR.</p></header>
+<section class="panel"><h2>Experiment controls</h2>
+<div class="controls">
+<label>Dataset<select id="dataset"><option value="xor">XOR (nonlinear)</option><option value="linear">Linear control</option></select></label>
+<label>Hidden activation<select id="activation"><option value="tanh">tanh</option><option value="sigmoid">Sigmoid</option><option value="identity">Identity</option></select></label>
+<label>Initialization<select id="init"><option value="fixed">Fixed</option><option value="zero">All zero</option><option value="saturated">Scaled ×10 (hidden)</option></select></label>
+<label>Learning rate η<input id="eta" type="number" min="0.001" max="2" step="0.05" value="1"></label>
+<button id="step" class="primary">+1 update</button><button id="ten">+10</button><button id="run">Run to 500</button><button id="play">Play</button><button id="reset">Reset</button>
+</div><p id="status" role="status" aria-live="polite"></p>
+<div class="metrics">
+<div class="metric"><span>Updates</span><b id="epoch"></b></div>
+<div class="metric"><span>Mean cross-entropy</span><b id="loss"></b></div>
+<div class="metric"><span>Training accuracy</span><b id="accuracy"></b></div>
+<div class="metric"><span>Hidden gradient norm</span><b id="hidden"></b></div>
+<div class="metric"><span>Output gradient norm</span><b id="output"></b></div>
+<div class="metric"><span>Mean hidden derivative</span><b id="derivative"></b></div>
+</div>
+</section>
+<div class="grid">
+<section class="panel"><h2>Network architecture</h2><svg id="architecture" viewBox="0 0 410 235" role="img" aria-label="Two inputs, four hidden units and one output"></svg><p class="note">Edges show current weight signs and relative magnitudes. Biases are shown in the parameter table. Output sigmoid converts the logit into a probability.</p><div class="math">Z<sub>1</sub> = XW<sub>1</sub> + b<sub>1</sub><br>H = f(Z<sub>1</sub>)<br>z<sub>2</sub> = HW<sub>2</sub> + b<sub>2</sub><br>p = σ(z<sub>2</sub>)</div></section>
+<section class="panel"><h2>Learned probability surface</h2><svg id="surface" viewBox="0 0 410 320" role="img" aria-label="Probability heatmap with four training points"></svg><div class="legend"><span><i class="dot class0"></i>Class 0</span><span><i class="dot class1"></i>Class 1</span><span>Fill: P(y = 1), red → blue</span></div><p class="note">Only the four marked points are training data. Shading elsewhere is model behavior, not measured generalization.</p></section>
+</div>
+<div class="grid"><section class="panel"><h2>Loss over updates</h2><svg id="lossChart" viewBox="0 0 410 220" role="img" aria-label="Loss curve"></svg></section><section class="panel"><h2>Gradient flow</h2><svg id="gradChart" viewBox="0 0 410 220" role="img" aria-label="Hidden and output gradient norms"></svg><div class="legend"><span style="color:#007a78">Hidden layer</span><span style="color:#a26129">Output layer</span></div></section></div>
+<section class="panel"><h2>Forward propagation — predictions</h2><div class="scroll"><table><thead><tr><th>Input (x₁, x₂)</th><th>Target</th><th>Logit</th><th>Probability</th><th>Predicted class</th></tr></thead><tbody id="predictions"></tbody></table></div><h3>First observation: hidden preactivations and activations</h3><div class="scroll"><table><thead><tr><th>Neuron</th><th>z₁</th><th>h</th><th>f′(z₁)</th><th>δ₁ (mean-loss contribution)</th></tr></thead><tbody id="neurons"></tbody></table></div></section>
+<section class="panel"><h2>Backpropagation — current gradients</h2><div class="math">D<sub>2</sub> = (p − y) / n<br>D<sub>1</sub> = (D<sub>2</sub>W<sub>2</sub><sup>T</sup>) ⊙ f′(Z<sub>1</sub>)<br>∇<sub>W₁</sub>L = X<sup>T</sup>D<sub>1</sub> &nbsp; · &nbsp; ∇<sub>W₂</sub>L = H<sup>T</sup>D<sub>2</sub><br>θ<sub>new</sub> = θ<sub>old</sub> − η∇L</div><div class="scroll"><table><thead><tr><th>Parameter (1-based indices)</th><th>Current value</th><th>Gradient</th><th>Next value</th></tr></thead><tbody id="params"></tbody></table></div></section>
+<section class="panel"><h2>Reference browser results (500 updates)</h2><p>Seven independently computed deterministic runs, using the same fixed initial values as the Python study.</p><div class="scroll"><table><thead><tr><th>Run</th><th>η</th><th>Initial loss</th><th>Final loss</th><th>Accuracy</th><th>First perfect update</th><th>Initial mean f′</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="note">A near-zero logit (within 10⁻¹² below zero) is classified as 1. The reference comparison is unaffected by the interactive controls.</p></section>
+<section class="panel"><h2>Suggested investigations</h2><ol><li>Start with fixed tanh on XOR. Advance one update at a time and inspect the gradient table.</li><li>Change to identity and run to 500. The loss remains near ln(2); stacked linear transformations still form an affine model.</li><li>Use zero initialization and verify the hidden and output gradients remain zero on balanced XOR.</li><li>Compare sigmoid and scaled tanh against fixed tanh. Saturation reduces the measured initial derivative; it does not necessarily prevent learning.</li><li>Select the linear dataset and identity activation to verify the positive control.</li></ol><p>These are controlled educational experiments, not a benchmark of modern deep networks or a claim of algorithmic novelty.</p></section>
+<footer><small>Offline laboratory · NumPy reference and independently executed JavaScript · No external libraries or API keys.</small></footer>
+</main>
+<script>
+"use strict";
+const X=[[-1,-1],[-1,1],[1,-1],[1,1]];
+const runs=[
+ ["XOR · tanh","xor","tanh","fixed",1],["XOR · tanh, slow","xor","tanh","fixed",.05],
+ ["XOR · sigmoid","xor","sigmoid","fixed",1],["XOR · identity","xor","identity","fixed",1],
+ ["XOR · zero","xor","tanh","zero",1],["XOR · scaled tanh","xor","tanh","saturated",1],
+ ["Linear · identity","linear","identity","fixed",1]];
+const $=id=>document.getElementById(id);
+const labels=Array.from({length:17},(_,i)=>i<8?"W₁["+ (Math.floor(i/4)+1)+","+(i%4+1)+"]":i<12?"b₁["+(i-7)+"]":i<16?"W₂["+(i-11)+",1]":"b₂");
+function targets(data){return X.map(([a,b])=>data==="xor"?Number(a*b<0):Number(a>0))}
+function init(kind){const t=[.19,-.32,-.64,-.68,.44,.58,.15,.32,.04,.44,.32,-.5,.5,-.65,.32,-.45,.1];return kind==="zero"?t.map(()=>0):t.map((v,i)=>kind==="saturated"&&i<12?v*10:v)}
+function sig(z){const e=Math.exp(-Math.abs(z));return z>=0?1/(1+e):e/(1+e)}
+function act(z,k){return k==="tanh"?Math.tanh(z):k==="sigmoid"?sig(z):z}
+function der(z,k){if(k==="identity")return 1;if(k==="sigmoid")return sig(z)*sig(-z);const e=Math.exp(-2*Math.abs(z));return 4*e/(1+e)**2}
+function softplus(z){return Math.max(z,0)+Math.log1p(Math.exp(-Math.abs(z)))}
+function infer(row,t,k){const z=Array.from({length:4},(_,j)=>row[0]*t[j]+row[1]*t[j+4]+t[j+8]);const h=z.map(v=>act(v,k));const q=h.reduce((s,v,j)=>s+v*t[j+12],t[16]);return {z,h,q,p:sig(q)}}
+function evaluate(t,data,k){
+ const y=targets(data), g=Array(17).fill(0), preds=[];let loss=0,correct=0,slope=0;
+ X.forEach((row,i)=>{const f=infer(row,t,k),d2=(y[i]===1?-sig(-f.q):f.p)/X.length;
+  const d1=f.z.map((v,j)=>d2*t[j+12]*der(v,k));
+  for(let j=0;j<4;j++){g[j]+=row[0]*d1[j];g[j+4]+=row[1]*d1[j];g[j+8]+=d1[j];g[j+12]+=f.h[j]*d2;slope+=der(f.z[j],k)}
+  g[16]+=d2;loss+=softplus((1-2*y[i])*f.q)/X.length;
+  const pred=Number(f.q>=-1e-12);correct+=Number(pred===y[i]);preds.push({...f,d1,pred,y:y[i]});
+ });
+ return {loss,accuracy:correct/X.length,g,preds,hidden:Math.hypot(...g.slice(0,12)),output:Math.hypot(...g.slice(12)),derivative:slope/16};
+}
+function next(t,g,eta){return t.map((v,i)=>v-eta*g[i])}
+function simulate(data,k,kind,eta,epochs=500){let t=init(kind),first=null,initial;for(let i=0;i<=epochs;i++){let s=evaluate(t,data,k);if(i===0)initial=s;if(first===null&&s.accuracy===1)first=i;if(i===epochs)return {t,s,initial,first};t=next(t,s.g,eta)}}
+function fmt(v){if(!Number.isFinite(v))return "Non-finite";if(v===0)return "0";const a=Math.abs(v);if(a>=.0001&&a<10000)return Number(v.toPrecision(6)).toString();const [m,e]=v.toExponential(5).split("e");return Number(m).toString()+" × 10<sup>"+Number(e).toString().replace("-","−")+"</sup>"}
+function plain(v){if(v===0)return "0";if(Math.abs(v)>=.001&&Math.abs(v)<10000)return Number(v.toPrecision(3)).toString();const [m,e]=v.toExponential(2).split("e");const supers="⁰¹²³⁴⁵⁶⁷⁸⁹";return Number(m)+" × 10"+String(Number(e)).split("").map(c=>c==="-"?"⁻":supers[Number(c)]).join("")}
+function svgText(x,y,s,extra=""){return '<text x="'+x+'" y="'+y+'" font-size="11" fill="#45596c" '+extra+'>'+s+'</text>'}
+function color(p){return "rgb("+[Math.round(224-161*p),Math.round(124+11*p),Math.round(113+86*p)].join(",")+")"}
+function architecture(t){const a=[[50,70],[50,165]],h=[[205,35],[205,90],[205,145],[205,200]],o=[355,117];let svg="";
+ const edge=(p,q,v)=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(v>=0?"#16847b":"#be7354")+'" stroke-opacity=".8" stroke-width="'+Math.min(5,.5+Math.abs(v))+'"/>';
+ a.forEach((p,i)=>h.forEach((q,j)=>svg+=edge(p,q,t[4*i+j])));h.forEach((p,j)=>svg+=edge(p,o,t[12+j]));
+ const node=(p,label)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="#f1f6f7" stroke="#456c83" stroke-width="1.5"/>'+svgText(p[0],p[1]+4,label,'text-anchor="middle"');
+ a.forEach((p,i)=>svg+=node(p,"x"+(i+1)));h.forEach((p,i)=>svg+=node(p,"h"+(i+1)));svg+=node(o,"p");return svg;
+}
+function surface(t,data,k){let svg="";const n=32,left=51,top=12,size=277,delta=size/n;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){let p=infer([-1.6+(j+.5)*3.2/n,1.6-(i+.5)*3.2/n],t,k).p;svg+='<rect x="'+(left+j*delta)+'" y="'+(top+i*delta)+'" width="'+(delta+.2)+'" height="'+(delta+.2)+'" fill="'+color(p)+'"/>'}
+ const y=targets(data);X.forEach(([a,b],i)=>{const px=left+(a+1.6)*size/3.2,py=top+(1.6-b)*size/3.2;svg+='<circle cx="'+px+'" cy="'+py+'" r="7" fill="'+color(y[i])+'" stroke="#fff" stroke-width="2"/><circle cx="'+px+'" cy="'+py+'" r="8" fill="none" stroke="#223648"/>'});
+ svg+='<rect x="'+left+'" y="'+top+'" width="'+size+'" height="'+size+'" fill="none" stroke="#43566b"/>';
+ for(const v of [-1,0,1]){svg+=svgText(left+(v+1.6)*size/3.2,305,v,'text-anchor="middle"');svg+=svgText(42,top+(1.6-v)*size/3.2+4,v,'text-anchor="end"')}svg+=svgText(347,305,"x₁")+svgText(20,20,"x₂");return svg;
+}
+function chart(history,keys,colors){const left=48,top=12,w=344,h=170,limit=Math.max(1,...history.map(s=>s.epoch)),max=Math.max(1e-8,...history.flatMap(s=>keys.map(k=>s[k])));let svg="";
+ for(let i=0;i<=4;i++){const y=top+h*i/4;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(left+w)+'" y2="'+y+'" stroke="#e0e8ec"/>'+svgText(left-5,y+4,plain(max*(1-i/4)),'text-anchor="end"')}
+ for(let i=0;i<=4;i++)svg+=svgText(left+w*i/4,top+h+17,Math.round(limit*i/4),'text-anchor="middle"');
+ keys.forEach((key,i)=>{const pts=history.map(s=>(left+w*s.epoch/limit)+","+(top+h*(1-s[key]/max))).join(" ");svg+='<polyline points="'+pts+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.4"/>';if(history.length===1)svg+='<circle cx="'+left+'" cy="'+(top+h*(1-history[0][key]/max))+'" r="3" fill="'+colors[i]+'"/>'});return svg+svgText(220,216,"Updates",'text-anchor="middle"');
+}
+let cfg,t,epoch,history,timer=null;
+function stop(){if(timer!==null){clearInterval(timer);timer=null}$("play").textContent="Play"}
+function readConfig(){return {data:$("dataset").value,k:$("activation").value,kind:$("init").value,eta:Number($("eta").value)}}
+function valid(c){return Number.isFinite(c.eta)&&c.eta>=.001&&c.eta<=2}
+function row(values){return "<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>"}
+function render(){const s=evaluate(t,cfg.data,cfg.k);$("epoch").textContent=epoch;$("loss").innerHTML=fmt(s.loss);$("accuracy").textContent=(100*s.accuracy)+"%";$("hidden").innerHTML=fmt(s.hidden);$("output").innerHTML=fmt(s.output);$("derivative").innerHTML=fmt(s.derivative);
+ $("architecture").innerHTML=architecture(t);$("surface").innerHTML=surface(t,cfg.data,cfg.k);$("lossChart").innerHTML=chart(history,["loss"],["#007a78"]);$("gradChart").innerHTML=chart(history,["hidden","output"],["#007a78","#a26129"]);
+ $("predictions").innerHTML=s.preds.map((f,i)=>row(["("+X[i].join(", ")+")",f.y,fmt(f.q),fmt(f.p),'<span class="'+(f.pred===f.y?"good":"warn")+'">'+f.pred+"</span>"])).join("");
+ const f=s.preds[0];$("neurons").innerHTML=f.z.map((z,j)=>row([j+1,fmt(z),fmt(f.h[j]),fmt(der(z,cfg.k)),fmt(f.d1[j])])).join("");
+ $("params").innerHTML=t.map((v,i)=>row([labels[i],fmt(v),fmt(s.g[i]),fmt(v-cfg.eta*s.g[i])])).join("");
+ $("status").textContent=epoch===500?"Completed 500 updates.":s.hidden===0&&s.output===0?"Stationary state: both gradients are zero.":"Ready · all displayed gradients use the current weights.";
+}
+function reset(){stop();const c=readConfig();if(!valid(c)){$("status").textContent="Enter a learning rate from 0.001 to 2.";return}cfg=c;t=init(c.kind);epoch=0;history=[{epoch,...evaluate(t,c.data,c.k)}];render()}
+function advance(count){if(!valid(readConfig())){stop();$("status").textContent="Enter a learning rate from 0.001 to 2.";return}for(let i=0;i<count&&epoch<500;i++){const s=evaluate(t,cfg.data,cfg.k);const candidate=next(t,s.g,cfg.eta);if(!candidate.every(Number.isFinite)){stop();$("status").textContent="Stopped: non-finite parameter.";return}const value=evaluate(candidate,cfg.data,cfg.k);if(![value.loss,value.hidden,value.output,value.derivative].every(Number.isFinite)){stop();$("status").textContent="Stopped: non-finite numerical state.";return}t=candidate;epoch++;history.push({epoch,...value})}if(epoch>=500)stop();render()}
+function comparison(){ $("comparison").innerHTML=runs.map(([label,d,k,i,eta])=>{let r=simulate(d,k,i,eta);return row([label,eta,fmt(r.initial.loss),fmt(r.s.loss),100*r.s.accuracy+"%",r.first===null?"—":r.first,fmt(r.initial.derivative)])}).join("")}
+function setup(){["dataset","activation","init","eta"].forEach(id=>$(id).addEventListener("change",reset));$("step").addEventListener("click",()=>advance(1));$("ten").addEventListener("click",()=>advance(10));$("run").addEventListener("click",()=>advance(500));$("reset").addEventListener("click",reset);$("play").addEventListener("click",()=>{if(timer!==null){stop();return}if(epoch<500){timer=setInterval(()=>advance(4),120);$("play").textContent="Pause"}});reset();comparison()}
+setup();
+</script></body></html>

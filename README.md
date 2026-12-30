@@ -12,6 +12,7 @@ Explore the completed experiments directly in a browser, without installation, a
 - [Experiment 01 — Gradient descent and stability](https://vikramk55.github.io/math-ai-from-scratch/exp01_gradient_descent/)
 - [Experiment 02 — Multivariable linear regression](https://vikramk55.github.io/math-ai-from-scratch/exp02_multivariable_linear_regression/)
 - [Experiment 03 — Logistic regression](https://vikramk55.github.io/math-ai-from-scratch/exp03_logistic_regression/)
+- [Experiment 04 — Neural network backpropagation](https://vikramk55.github.io/math-ai-from-scratch/exp04_neural_network_backpropagation/)
 
 The hosted labs run independent JavaScript calculations. Detailed mathematical reports, Python implementation and measured reference results are available in the experiment directories below. New laboratories become available after the corresponding verified changes are merged and GitHub Pages publishes the updated docs.
 
@@ -22,7 +23,7 @@ The hosted labs run independent JavaScript calculations. Detailed mathematical r
 | [01 — Gradient descent and stability](experiments/exp01_gradient_descent/README.md) | Partial differentiation, Hessian, eigenvalues | Full-batch gradient descent from scratch; exact convergence boundary, numerical gradient checks | Reference implementation complete |
 | [02 — Multivariable linear regression](experiments/exp02_multivariable_linear_regression/README.md) | Matrix algebra, SVD, Hessian conditioning | Least squares, standardization, whitening and spectral stability | Reference implementation complete |
 | [03 — Logistic regression](experiments/exp03_logistic_regression/README.md) | Probability, calculus, convexity and likelihood | Stable binary cross-entropy, learning-rate bounds, separation and regularization | Reference implementation complete |
-| 04 — Neural network backpropagation | Chain rule | Vectorized forward and backward propagation | Planned |
+| [04 — Neural network backpropagation](experiments/exp04_neural_network_backpropagation/README.md) | Multivariable chain rule, matrix derivatives | Vectorized forward and backward propagation, XOR, initialization and gradient flow | Reference implementation complete |
 | 05 — Gradient checking | Numerical differentiation | Finite differences, error analysis and optimization validation | Planned |
 | 06 — SVD and dimensionality reduction | Eigenvalues, singular value decomposition | Low-rank approximation, PCA and compression trade-offs | Planned |
 | 07 — Comparative research report | Experimental analysis | Cross-study findings, limitations and follow-up hypotheses | Planned |
@@ -53,6 +54,14 @@ The study derives the Bernoulli likelihood, sigmoid, binary cross-entropy, gradi
 
 ![Measured logistic-regression learning-rate comparison](experiments/exp03_logistic_regression/results/learning_rate_comparison.png)
 
+## Continue with Experiment 04
+
+[**Read the full mathematical report →**](experiments/exp04_neural_network_backpropagation/README.md) · [Source code](experiments/exp04_neural_network_backpropagation/neural_network_backpropagation.py) · [Experiment evidence](experiments/exp04_neural_network_backpropagation/results/) · [Code walkthrough](experiments/exp04_neural_network_backpropagation/research/CODE_WALKTHROUGH.md)
+
+The study derives the multivariable chain rule and matrix gradients for a two-layer sigmoid-output neural network. Seven controlled runs investigate nonlinear XOR capacity, zero initialization, activation saturation, gradient flow and a linear positive control. Reference evidence includes 26 Python tests, 3,507 states, 204 finite-difference gradient checks, and 12 independent scalar forward checks.
+
+![Measured neural-network learning curves](experiments/exp04_neural_network_backpropagation/results/learning_curves.png)
+
 ## Reproduce the experiments
 
 Clone this repository using the HTTPS URL from its **Code** menu, or download and extract its ZIP. Open a terminal in the repository root (the folder containing this README and `requirements.txt`). Python 3.12 is recommended. No GPU, API key, ML framework or backend server is needed. The dependency versions are pinned in [requirements.txt](requirements.txt).
@@ -68,6 +77,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
 .\.venv\Scripts\python.exe -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
 .\.venv\Scripts\python.exe -m experiments.exp03_logistic_regression.logistic_regression --output-dir local_runs/exp03_logistic_regression/verification
+.\.venv\Scripts\python.exe -m experiments.exp04_neural_network_backpropagation.neural_network_backpropagation --output-dir local_runs/exp04_neural_network_backpropagation/verification
 Start-Process .\docs\index.html
 ```
 
@@ -80,13 +90,14 @@ python3 -m venv .venv
 ./.venv/bin/python -m experiments.exp01_gradient_descent.gradient_descent --output-dir local_runs/exp01_gradient_descent/verification
 ./.venv/bin/python -m experiments.exp02_multivariable_linear_regression.multivariable_linear_regression --output-dir local_runs/exp02_multivariable_linear_regression/verification
 ./.venv/bin/python -m experiments.exp03_logistic_regression.logistic_regression --output-dir local_runs/exp03_logistic_regression/verification
+./.venv/bin/python -m experiments.exp04_neural_network_backpropagation.neural_network_backpropagation --output-dir local_runs/exp04_neural_network_backpropagation/verification
 ```
 
-Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With all three reference experiments present, expect `Ran 55 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. Experiment 03 should report `Numerical derivatives, reference solutions and sufficient descent guarantee: PASS`. The individual experiment reports describe expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility), [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility) and [Experiment 03](experiments/exp03_logistic_regression/README.md#8-verification-and-reproducibility).
+Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With all four reference experiments present, expect `Ran 81 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. Experiment 03 should report `Numerical derivatives, reference solutions and sufficient descent guarantee: PASS`. Experiment 04 should report `Numerical gradients, scalar forward propagation and constructive XOR reference: PASS`. The individual experiment reports describe expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility), [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility), [Experiment 03](experiments/exp03_logistic_regression/README.md#8-verification-and-reproducibility) and [Experiment 04](experiments/exp04_neural_network_backpropagation/README.md#8-verification-and-reproducibility).
 
 ## Running the research laboratory locally
 
-Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html), [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html) and [logistic regression lab](docs/exp03_logistic_regression/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
+Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html), [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html), [logistic regression lab](docs/exp03_logistic_regression/index.html) and [neural network backpropagation lab](docs/exp04_neural_network_backpropagation/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
 
 ## Repository layout
 
@@ -112,9 +123,16 @@ math-ai-from-scratch/
 │   │   ├── tests/
 │   │   ├── results/
 │   │   └── research/
-│   └── exp03_logistic_regression/
+│   ├── exp03_logistic_regression/
+│   │   ├── README.md
+│   │   ├── logistic_regression.py
+│   │   ├── visualize.py
+│   │   ├── tests/
+│   │   ├── results/
+│   │   └── research/
+│   └── exp04_neural_network_backpropagation/
 │       ├── README.md
-│       ├── logistic_regression.py
+│       ├── neural_network_backpropagation.py
 │       ├── visualize.py
 │       ├── tests/
 │       ├── results/
@@ -126,7 +144,9 @@ math-ai-from-scratch/
     │   └── index.html
     ├── exp02_multivariable_linear_regression/
     │   └── index.html
-    └── exp03_logistic_regression/
+    ├── exp03_logistic_regression/
+    │   └── index.html
+    └── exp04_neural_network_backpropagation/
         └── index.html
 ```
 
