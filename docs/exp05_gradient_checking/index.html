@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 05 — Numerical gradient checking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142b42;font:15px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 18px 48px}a{color:#056962}h1{font-size:clamp(27px,3.8vw,40px);line-height:1.15;letter-spacing:-.025em;margin:10px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:10px 0}p{margin:8px 0 12px;color:#45596c}header{margin-bottom:18px}.panel{background:white;border:1px solid #dce5ed;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #19344c07}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.grid>.panel{margin:0}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}label{display:grid;gap:5px;font-weight:650;font-size:13px}select,input,button{font:inherit;border:1px solid #b9c9d2;padding:8px 12px;border-radius:7px;background:white;color:#15344c}input[type=range]{width:170px;padding:0;accent-color:#08665f}button{cursor:pointer;font-weight:600}button.primary{background:#08665f;color:white;border-color:#08665f}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4c85ad;outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:14px 0}.metric{background:#edf4f5;padding:12px;border-radius:8px}.metric span{display:block;color:#536779;font-size:12px}.metric b{font-size:21px;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid #e0e7ec;text-align:right;white-space:nowrap}th{background:#eaf1f4}th:first-child,td:first-child{text-align:left}sup{line-height:0}svg{width:100%;height:auto;display:block}.note,small{font-size:12px;color:#516579}.math{font:17px/1.7 Georgia,serif;text-align:center;background:#f7f9fa;border-radius:8px;padding:12px;overflow:auto}.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.35;margin:0 4px}.frac span:first-child{border-bottom:1px solid;padding:0 4px}.frac span:last-child{padding:0 4px}.good{color:#05635d;font-weight:700}.bad{color:#a62d43;font-weight:700}.warn{color:#9a5819;font-weight:700}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.legend i{display:inline-block;width:15px;height:3px;vertical-align:middle;margin-right:4px}.status{font-weight:600;color:#365774;min-height:24px}footer{padding-top:16px;border-top:1px solid #dce5ed}@media(max-width:600px){.panel{padding:14px}.grid{grid-template-columns:1fr}.controls{gap:10px}}
+</style>
+</head>
+<body><main>
+<header><a href="../index.html">← Research laboratory</a><h1>Numerical gradient checking</h1><p>Experiment 05 · Finite differences, error analysis, fault diagnosis and local optimization validation.</p></header>
+<section class="panel">
+<h2>1. Scalar numerical differentiation</h2><p>Change the function, floating-point precision and perturbation size. The point is fixed at x = 0.7 (encoded in the selected precision).</p>
+<div class="controls">
+<label>Function<select id="function"><option value="exponential">Exponential f(x) = exp(x)</option><option value="quadratic">Quadratic f(x) = x²</option></select></label>
+<label>Precision<select id="precision"><option value="float64">Binary64</option><option value="float32">Binary32 emulation</option></select></label>
+<label><span>Step h = 10<sup>k</sup> · <span id="scalarStep"></span></span><input type="range" id="scalarExponent" min="-16" max="0" step="1" value="-5"></label>
+<button id="scalarReset">Reset scalar study</button>
+</div>
+<div class="metrics">
+<div class="metric"><span>Encoded x</span><b id="encodedX"></b></div>
+<div class="metric"><span>Analytical derivative</span><b id="scalarReference"></b></div>
+<div class="metric"><span>Smallest current error</span><b id="bestCurrent"></b></div>
+<div class="metric"><span>Collapsed methods</span><b id="collapsed"></b></div>
+</div>
+<div class="math">
+D<sub>F</sub>(h) = <span class="frac"><span>f(x+h) − f(x)</span><span>h</span></span>
+&nbsp;&nbsp; D<sub>C</sub>(h) = <span class="frac"><span>f(x+h) − f(x−h)</span><span>2h</span></span>
+&nbsp;&nbsp; D<sub>R</sub>(h) = <span class="frac"><span>4D<sub>C</sub>(h/2) − D<sub>C</sub>(h)</span><span>3</span></span>
+</div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Estimate</th><th>Absolute error</th><th>Relative error</th><th>Function calls</th><th>Validity</th></tr></thead><tbody id="scalarRows"></tbody></table></div>
+<p id="scalarStatus" class="status" role="status"></p>
+<div class="grid">
+<div><h3>Error across all 17 step sizes</h3><svg id="scalarChart" viewBox="0 0 540 300" role="img" aria-label="Logarithmic absolute error versus step size for three numerical methods"></svg><div class="legend"><span><i style="background:#087f78"></i>Forward</span><span><i style="background:#3f78b5"></i>Central</span><span><i style="background:#b87823"></i>Richardson</span></div><p class="note">Invalid perturbations are omitted; exact zero appears at a visual floor. The vertical dotted line marks the selected step.</p></div>
+<div><h3>Best measured step in the sweep</h3><div class="scroll"><table><thead><tr><th>Method</th><th>Best h</th><th>Minimum error</th><th>Invalid steps</th></tr></thead><tbody id="bestRows"></tbody></table></div><p class="note">The best grid point is not a universal optimum. Quadratic central difference has zero truncation error in exact arithmetic. Binary32 uses Math.fround after each specified arithmetic operation; library exp rounding can differ slightly from NumPy.</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>2. Audit a previous experiment's gradient</h2>
+<p>Choose one of five objective configurations from Experiments 01–04. Inject a controlled fault into the analytical gradient only; the numerical derivative still uses the original loss.</p>
+<div class="controls">
+<label>Objective<select id="model"><option value="0">01 · Scalar mean squared error</option><option value="1">02 · Correlated multivariable MSE</option><option value="2">03 · Ridge logistic loss</option><option value="3" selected>04 · XOR tanh network</option><option value="4">04 · Linear sigmoid network</option></select></label>
+<label>Probe<select id="probe"><option value="0">Probe 0</option><option value="1">Probe 1</option></select></label>
+<label>Candidate gradient<select id="fault"><option value="correct">Correct</option><option value="sign_flip">Sign flip</option><option value="scale_mismatch">Scale mismatch</option><option value="zero_component">Zero largest component</option></select></label>
+<label><span>Step h = 10<sup>k</sup> · <span id="auditStep"></span></span><input type="range" id="auditExponent" min="-8" max="-1" value="-5" step="1"></label>
+<button id="auditReset">Reset audit</button>
+</div>
+<div class="metrics">
+<div class="metric"><span>Audit status</span><b id="auditStatus"></b></div>
+<div class="metric"><span>Failed coordinates</span><b id="failed"></b></div>
+<div class="metric"><span>Maximum absolute error</span><b id="maxError"></b></div>
+<div class="metric"><span>Maximum error / tolerance</span><b id="maxRatio"></b></div>
+</div>
+<div class="math">g<sub>j</sub><sup>num</sup> = <span class="frac"><span>L(θ + he<sub>j</sub>) − L(θ − he<sub>j</sub>)</span><span>2h</span></span>
+&nbsp;&nbsp; T<sub>j</sub> = 10<sup>−7</sup> + 10<sup>−5</sup> max(|g<sub>j</sub><sup>ana</sup>|, |g<sub>j</sub><sup>num</sup>|)</div>
+<p id="faultInfo" class="status" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Coordinate (zero-based indices)</th><th>Parameter</th><th>Candidate</th><th>Numerical</th><th>Absolute error</th><th>Error / tolerance</th><th>Result</th></tr></thead><tbody id="coordinateRows"></tbody></table></div>
+<div class="grid">
+<div><h3>Largest coordinate discrepancies</h3><svg id="ratioChart" viewBox="0 0 540 290" role="img" aria-label="Largest coordinate ratios on a log scale against the passing threshold"></svg><p class="note">Eight worst coordinates, or all if fewer. Ratios ≤ 1 pass. Values less than 10⁻⁸ are drawn at the lower plot bound.</p></div>
+<div><h3>Directional gradient checks</h3><div class="scroll"><table><thead><tr><th>Unit direction</th><th>Candidate slope</th><th>Numerical slope</th><th>Ratio</th><th>Result</th></tr></thead><tbody id="directionRows"></tbody></table></div><p class="note">A full coordinate check needs 2d loss evaluations; each directional central difference needs two. A passing directional check alone cannot establish that every component is correct.</p></div>
+</div>
+</section>
+<section class="panel"><h2>3. Reference audit at h = 10<sup>−5</sup></h2><p>Computed independently in this browser from the five objectives and two probes. Each column counts complete passing audits under the given candidate hypothesis.</p><div class="scroll"><table><thead><tr><th>Objective</th><th>Correct (of 2)</th><th>Sign flip (of 2)</th><th>Scale mismatch (of 2)</th><th>Zero component (of 2)</th></tr></thead><tbody id="referenceRows"></tbody></table></div></section>
+<section class="panel"><h2>4. Descent and ascent: local Taylor test</h2><p>At the initial XOR tanh network, compare the actual loss change with the first-order prediction along the negative gradient and its reverse.</p><div class="math">L(θ + hv) − L(θ) ≈ h ∇L(θ)<sup>T</sup>v</div><div class="scroll"><table><thead><tr><th>Direction</th><th>h</th><th>Predicted change</th><th>Actual change</th><th>Absolute remainder</th></tr></thead><tbody id="descentRows"></tbody></table></div></section>
+<section class="panel"><h2>5. Two important failure cases</h2><div class="grid"><div><h3>Nondifferentiability at a kink</h3><p>For f(x) = |x| at zero, forward and backward estimates disagree. Central difference alone is misleading.</p><div id="kink" class="math"></div></div><div><h3>Directional blind spot</h3><p>For L(x,y) = x² + y² at (1,2), a candidate gradient (3,3) is incorrect, but its projection along (1,1)/√2 equals that of the true gradient (2,4).</p><div id="blind" class="math"></div></div></div><p>These deterministic checks validate the specified probes, not every possible input or a novel optimizer.</p></section>
+<footer><small>Offline research laboratory · Independent JavaScript calculations · No external services or dependencies.</small></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), exponents=Array.from({length:17},(_,i)=>-i), methods=["forward","central","richardson"], colors=["#087f78","#3f78b5","#b87823"];
+const faults=["correct","sign_flip","scale_mismatch","zero_component"], ATOL=1e-7, RTOL=1e-5, AUDIT_H=1e-5;
+const modelNames=["exp01_scalar_mse","exp02_correlated_mse","exp03_ridge_logistic","exp04_xor_tanh","exp04_linear_sigmoid"];
+const modelLabels=["01 · Scalar MSE","02 · Correlated MSE","03 · Ridge logistic","04 · XOR tanh","04 · Linear sigmoid"];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=a=>Math.hypot(...a), unit=a=>a.map(v=>v/norm(a));
+const zeros=n=>Array(n).fill(0), sig=z=>{let e=Math.exp(-Math.abs(z));return z>=0?1/(1+e):e/(1+e)}, softplus=z=>Math.max(z,0)+Math.log1p(Math.exp(-Math.abs(z)));
+const paramNames=Array.from({length:17},(_,i)=>i<8?"W1_"+Math.floor(i/4)+"_"+i%4:i<12?"b1_0_"+(i-8):i<16?"W2_"+(i-12)+"_0":"b2_0_0");
+function scalarSample(functionName,precision,method,h){
+ const q=precision==="float32"?Math.fround:x=>x, x=q(.7), step=q(h), half=q(step/2), f=functionName==="exponential"?z=>q(Math.exp(z)):z=>q(z*z), reference=functionName==="exponential"?Math.exp(x):2*x;
+ const plus=q(x+step),minus=q(x-step), points=method==="forward"?[plus]:method==="central"?[plus,minus]:[plus,minus,q(x+half),q(x-half)];
+ const valid=new Set([...points,x]).size===points.length+1;
+ if(!valid)return {reference,x,valid:false,h,method,calls:method==="richardson"?4:2};
+ const C=(a,b,d)=>q(q(f(a)-f(b))/q(2*d)), central=method==="forward"?0:C(plus,minus,step);
+ let estimate=method==="forward"?q(q(f(plus)-f(x))/step):method==="central"?central:q(q(q(4*C(points[2],points[3],half))-central)/3);
+ const error=Math.abs(estimate-reference);
+ return {reference,x,valid:Number.isFinite(estimate),h,method,estimate,error,relative:error/Math.abs(reference),calls:method==="richardson"?4:2};
+}
+function makeLinear(rows,y,labels,first,second,logistic=false,ridge=0){
+ const loss=t=>rows.reduce((s,a,i)=>{let z=dot(a,t);return s+(logistic?softplus((1-2*y[i])*z):(z-y[i])**2)},0)/rows.length+(logistic?.5*ridge*t.slice(1).reduce((s,v)=>s+v*v,0):0);
+ const gradient=t=>{let g=zeros(t.length);rows.forEach((a,i)=>{let z=dot(a,t),r=logistic?(y[i]===1?-sig(-z):sig(z)):2*(z-y[i]);a.forEach((v,j)=>g[j]+=v*r/rows.length)});if(logistic)for(let j=1;j<g.length;j++)g[j]+=ridge*t[j];return g};
+ return {loss,gradient,labels,first,second,batch:rows.length};
+}
+function makeNetwork(data,k){
+ const X=[[-1,-1],[-1,1],[1,-1],[1,1]], Y=X.map(([a,b])=>data==="xor"?Number(a*b<0):Number(a>0));
+ const activation=z=>k==="tanh"?Math.tanh(z):sig(z), deriv=z=>{if(k==="sigmoid")return sig(z)*sig(-z);let e=Math.exp(-2*Math.abs(z));return 4*e/(1+e)**2};
+ function infer(a,t){let z=Array.from({length:4},(_,j)=>a[0]*t[j]+a[1]*t[j+4]+t[j+8]),h=z.map(activation),q=h.reduce((s,v,j)=>s+v*t[12+j],t[16]);return {z,h,q,p:sig(q)}}
+ function loss(t){return X.reduce((s,a,i)=>s+softplus((1-2*Y[i])*infer(a,t).q)/4,0)}
+ function gradient(t){const g=zeros(17);X.forEach((a,i)=>{const f=infer(a,t),d2=(Y[i]===1?-sig(-f.q):f.p)/4;
+  for(let j=0;j<4;j++){let d1=d2*t[j+12]*deriv(f.z[j]);g[j]+=a[0]*d1;g[j+4]+=a[1]*d1;g[j+8]+=d1;g[j+12]+=f.h[j]*d2}g[16]+=d2});return g}
+ let first=[.19,-.32,-.64,-.68,.44,.58,.15,.32,.04,.44,.32,-.5,.5,-.65,.32,-.45,.1],second=first.slice();
+ for(let i=0;i<3;i++){const g=gradient(second);second=second.map((v,j)=>v-.3*g[j])}
+ return {loss,gradient,labels:paramNames,first,second,batch:4};
+}
+function buildModels(){
+ let rows1=[-2,-1,0,1,2].map(x=>[x,1]), y1=[-4,-1,2,5,8], rows2=[];
+ for(let i=0;i<8;i++){let u=i<4?-1:1,v=Math.floor(i/2)%2===0?-1:1,z=i%2===0?-1:1;rows2.push([1,u,10*v,.1*(.95*u+Math.sqrt(1-.95**2)*z)])}
+ const y2=rows2.map(a=>dot(a,[1.5,2,-.8,5])),rows3=[],y3=[];
+ for(const [x1,x2,positive,total] of [[-1,-1,1,7],[-1,1,3,5],[1,-1,2,5],[1,1,6,7]])for(let i=0;i<total;i++){rows3.push([1,x1,x2]);y3.push(Number(i<positive))}
+ return [makeLinear(rows1,y1,["w","b"],[.6,-.4],[2.4,1.1]),makeLinear(rows2,y2,["intercept","w1","w2","w3"],[.3,-.4,.2,.1],[1.2,1.4,-.6,2]),makeLinear(rows3,y3,["intercept","w1","w2"],[.2,-.3,.5],[-.1,.9,.7],true,.1),makeNetwork("xor","tanh"),makeNetwork("linear","sigmoid")];
+}
+const objs=buildModels();
+function finiteDifference(loss,t,h){return t.map((v,j)=>{const p=t.slice(),m=t.slice();p[j]+=h;m[j]-=h;if(p[j]===v||m[j]===v)throw Error("Collapsed step");return (loss(p)-loss(m))/(2*h)})}
+function candidate(g,f,batch){let a=g.slice(),j=a.reduce((best,v,i)=>Math.abs(v)>Math.abs(a[best])?i:best,0);if(f==="sign_flip")a[j]*=-1;if(f==="scale_mismatch")a=a.map(v=>v*batch);if(f==="zero_component")a[j]=0;return a}
+function metrics(a,n){const error=Math.abs(a-n),tol=ATOL+RTOL*Math.max(Math.abs(a),Math.abs(n)),ratio=error/tol;return {a,n,error,tol,ratio,passed:ratio<=1}}
+function audit(model,probe,f,h){
+ const obj=objs[model],t=(probe===0?obj.first:obj.second).slice(),g=candidate(obj.gradient(t),f,obj.batch),n=finiteDifference(obj.loss,t,h);
+ const rows=g.map((a,j)=>({...metrics(a,n[j]),label:obj.labels[j],parameter:t[j]}));
+ const dirs=[["ones",zeros(t.length).map(()=>1)],["alternating",zeros(t.length).map((_,i)=>(-1)**i)],["ramp",zeros(t.length).map((_,i)=>i+1)]].map(([name,raw])=>{const v=unit(raw),p=t.map((a,i)=>a+h*v[i]),m=t.map((a,i)=>a-h*v[i]);return {...metrics(dot(g,v),(obj.loss(p)-obj.loss(m))/(2*h)),name}});
+ return {rows,dirs,failed:rows.filter(r=>!r.passed).length,maxError:Math.max(...rows.map(r=>r.error)),maxRatio:Math.max(...rows.map(r=>r.ratio)),t};
+}
+function descent(){const obj=objs[3],t=obj.first,g=obj.gradient(t),start=obj.loss(t);return ["descent","ascent"].flatMap(name=>{let v=unit(g).map(a=>name==="descent"?-a:a);return [.1,.01,.001,.0001].map(h=>{let predicted=h*dot(g,v),actual=obj.loss(t.map((a,i)=>a+h*v[i]))-start;return {name,h,predicted,actual,remainder:Math.abs(actual-predicted)}})})}
+function fmt(v){if(!Number.isFinite(v))return "—";if(v===0)return "0";if(Math.abs(v)>=.0001&&Math.abs(v)<10000)return Number(v.toPrecision(6)).toString();const [m,e]=v.toExponential(5).split("e");return Number(m)+" × 10<sup>"+String(Number(e)).replace("-","−")+"</sup>"}
+function power(k){const supers="⁰¹²³⁴⁵⁶⁷⁸⁹";return "10"+String(k).split("").map(c=>c==="-"?"⁻":supers[Number(c)]).join("")}
+function row(values){return "<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>"}
+function tag(p,yes="PASS",no="FAIL"){return '<span class="'+(p?"good":"bad")+'">'+(p?yes:no)+"</span>"}
+function tx(x,y,v,extra=""){return '<text x="'+x+'" y="'+y+'" font-size="11" fill="#45596c" '+extra+'>'+v+"</text>"}
+function scalarChart(groups,selected,precision){
+ const l=63,t=15,w=460,h=240,lo=precision==="float64"?-17:-9,hi=Math.max(1,Math.ceil(Math.max(...groups.flat().filter(r=>r.valid&&r.error>0).map(r=>Math.log10(r.error))))),px=k=>l-k*w/16,py=e=>t+h*(hi-Math.max(lo,Math.log10(Math.max(10**lo,e))))/(hi-lo);
+ let svg="";
+ for(let k=lo;k<=hi;k+=precision==="float64"?3:2){let y=py(10**k);svg+='<line x1="'+l+'" y1="'+y+'" x2="'+(l+w)+'" y2="'+y+'" stroke="#e0e8ec"/>'+tx(l-6,y+4,power(k),'text-anchor="end"')}
+ for(let k=0;k>=-16;k-=4)svg+=tx(px(k),t+h+17,power(k),'text-anchor="middle"');
+ svg+='<line x1="'+px(selected)+'" y1="'+t+'" x2="'+px(selected)+'" y2="'+(t+h)+'" stroke="#516579" stroke-dasharray="4 4"/>';
+ groups.forEach((group,i)=>{const points=group.filter(r=>r.valid).map(r=>px(r.k)+","+py(r.error));svg+='<polyline points="'+points.join(" ")+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.2"/>';group.filter(r=>r.valid).forEach(r=>svg+='<circle cx="'+px(r.k)+'" cy="'+py(r.error)+'" r="'+(r.k===selected?4.6:2.5)+'" fill="'+colors[i]+'"/>')});
+ return svg+tx(288,290,"Nominal step h (decreasing →)",'text-anchor="middle"');
+}
+function ratioChart(rows){const ordered=rows.slice().sort((a,b)=>b.ratio-a.ratio).slice(0,8),l=122,t=20,w=398,min=-8,max=Math.max(2,Math.ceil(Math.log10(Math.max(1,...ordered.map(r=>r.ratio))))),x=v=>l+w*(Math.max(min,Math.log10(Math.max(10**min,v)))-min)/(max-min);let svg="";
+ for(let k=min;k<=max;k+=2){let a=x(10**k);svg+='<line x1="'+a+'" y1="'+t+'" x2="'+a+'" y2="257" stroke="#e0e8ec"/>'+tx(a,274,power(k),'text-anchor="middle"')}
+ svg+='<line x1="'+x(1)+'" y1="'+t+'" x2="'+x(1)+'" y2="257" stroke="#a62d43" stroke-dasharray="4 4"/>';
+ ordered.forEach((r,i)=>{let y=t+15+i*28;svg+=tx(l-8,y+4,r.label,'text-anchor="end"')+'<rect x="'+l+'" y="'+(y-8)+'" width="'+Math.max(2,x(r.ratio)-l)+'" height="16" rx="3" fill="'+(r.passed?"#087f78":"#a62d43")+'"/>'});
+ return svg;
+}
+function renderScalar(){
+ const f=$("function").value,p=$("precision").value,k=Number($("scalarExponent").value),h=10**k;
+ $("scalarStep").innerHTML=fmt(h);
+ const samples=methods.map(m=>scalarSample(f,p,m,h)),valid=samples.filter(r=>r.valid),groups=methods.map(m=>exponents.map(k=>({...scalarSample(f,p,m,10**k),k})));
+ $("encodedX").innerHTML=fmt(samples[0].x);$("scalarReference").innerHTML=fmt(samples[0].reference);$("bestCurrent").innerHTML=valid.length?fmt(Math.min(...valid.map(r=>r.error))):"—";$("collapsed").textContent=3-valid.length;
+ $("scalarRows").innerHTML=samples.map(r=>row([r.method,r.valid?fmt(r.estimate):"—",r.valid?fmt(r.error):"—",r.valid?fmt(r.relative):"—",r.valid?r.calls:"0",r.valid?tag(true,"Valid"):'<span class="warn">Collapsed</span>'])).join("");
+ $("scalarStatus").textContent=valid.length===3?"All three perturbation sets are distinct. A valid step can still have large rounding or truncation error.":"One or more methods cannot represent distinct perturbations at this precision.";
+ $("bestRows").innerHTML=groups.map((g,i)=>{const v=g.filter(r=>r.valid),b=v.reduce((best,r)=>r.error<best.error?r:best,v[0]);return row([methods[i],fmt(b.h),fmt(b.error),g.length-v.length])}).join("");
+ $("scalarChart").innerHTML=scalarChart(groups,k,p);
+}
+function renderAudit(){
+ const m=Number($("model").value),probe=Number($("probe").value),f=$("fault").value,h=10**Number($("auditExponent").value);
+ $("auditStep").innerHTML=fmt(h);const r=audit(m,probe,f,h);$("auditStatus").innerHTML=tag(r.failed===0);$("failed").textContent=r.failed+"/"+r.rows.length;$("maxError").innerHTML=fmt(r.maxError);$("maxRatio").innerHTML=fmt(r.maxRatio);
+ $("faultInfo").textContent={correct:"Original analytical gradient from the selected mathematical model.",sign_flip:"Sign flipped at the largest absolute gradient component.",scale_mismatch:"Entire gradient multiplied by the batch size (a synthetic scaling mismatch).",zero_component:"Largest absolute gradient component set to zero."}[f];
+ $("coordinateRows").innerHTML=r.rows.map(v=>row([v.label,fmt(v.parameter),fmt(v.a),fmt(v.n),fmt(v.error),fmt(v.ratio),tag(v.passed)])).join("");
+ $("directionRows").innerHTML=r.dirs.map(v=>row([v.name,fmt(v.a),fmt(v.n),fmt(v.ratio),tag(v.passed)])).join("");
+ $("ratioChart").innerHTML=ratioChart(r.rows);
+}
+function renderReference(){
+ $("referenceRows").innerHTML=objs.map((o,m)=>row([modelLabels[m],...faults.map(f=>[0,1].filter(p=>audit(m,p,f,AUDIT_H).failed===0).length)])).join("");
+ $("descentRows").innerHTML=descent().map(v=>row([v.name,fmt(v.h),fmt(v.predicted),fmt(v.actual),fmt(v.remainder)])).join("");
+ const h=1e-4,f=Math.abs;$("kink").innerHTML="Forward: "+fmt((f(h)-f(0))/h)+" &nbsp; Backward: "+fmt((f(0)-f(-h))/h)+"<br>Central: "+fmt((f(h)-f(-h))/(2*h))+"<br><span class='warn'>Derivative undefined</span>";
+ const v=unit([1,1]),a=dot([3,3],v),n=dot([2,4],v);$("blind").innerHTML="Candidate slope = "+fmt(a)+"<br>True slope = "+fmt(n)+"<br>"+tag(metrics(a,n).passed,"Direction passes")+" · "+tag(false,"","Coordinates fail");
+}
+function setup(){
+ ["function","precision"].forEach(id=>$(id).addEventListener("change",renderScalar));$("scalarExponent").addEventListener("input",renderScalar);
+ ["model","probe","fault"].forEach(id=>$(id).addEventListener("change",renderAudit));$("auditExponent").addEventListener("input",renderAudit);
+ $("scalarReset").addEventListener("click",()=>{$("function").value="exponential";$("precision").value="float64";$("scalarExponent").value="-5";renderScalar()});
+ $("auditReset").addEventListener("click",()=>{$("model").value="3";$("probe").value="0";$("fault").value="correct";$("auditExponent").value="-5";renderAudit()});
+ renderScalar();renderAudit();renderReference();
+}
+setup();
+</script></body></html>

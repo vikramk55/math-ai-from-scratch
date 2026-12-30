@@ -1,0 +1,13 @@
+function,precision,method,best_h,min_abs_error,invalid_steps
+exponential,float64,forward,1e-08,1.2660902104499883e-08,0
+exponential,float64,central,1e-06,4.359623773098065e-12,0
+exponential,float64,richardson,0.001,3.0331293032759277e-13,1
+exponential,float32,forward,0.001,0.0008843099435296153,9
+exponential,float32,central,0.01,3.7923987719068464e-05,9
+exponential,float32,richardson,0.1,2.1612008538340888e-06,9
+quadratic,float64,forward,1e-08,1.5916447271280276e-08,0
+quadratic,float64,central,1.0,0.0,0
+quadratic,float64,richardson,1.0,2.220446049250313e-16,1
+quadratic,float32,forward,0.0001,0.00041115283966064453,9
+quadratic,float32,central,1.0,1.1920928955078125e-07,9
+quadratic,float32,richardson,1.0,1.1920928955078125e-07,9

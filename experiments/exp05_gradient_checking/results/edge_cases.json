@@ -1,0 +1,26 @@
+{
+  "kink": {
+    "h": 0.0001,
+    "forward": 1.0,
+    "backward": -1.0,
+    "central": 0.0,
+    "differentiable": false
+  },
+  "directional_blind_spot": {
+    "true_gradient": [
+      2.0,
+      4.0
+    ],
+    "proposed": [
+      3.0,
+      3.0
+    ],
+    "direction": [
+      0.7071067811865475,
+      0.7071067811865475
+    ],
+    "numerical_derivative": 4.242640687079913,
+    "coordinate_pass": false,
+    "direction_pass": true
+  }
+}
