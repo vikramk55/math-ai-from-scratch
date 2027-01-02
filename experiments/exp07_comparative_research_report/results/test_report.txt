@@ -1,0 +1,41 @@
+test_all_group_checks (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_all_group_checks) ... ok
+test_condition_number_singular_ratio (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_condition_number_singular_ratio) ... ok
+test_counts (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_counts) ... ok
+test_curvature_factor_eight (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_curvature_factor_eight) ... ok
+test_full_rank (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_full_rank) ... ok
+test_logistic_curvature_changes (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_logistic_curvature_changes) ... ok
+test_logistic_global_bound (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_logistic_global_bound) ... ok
+test_minimax_rate (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_minimax_rate) ... ok
+test_quadratic_bound (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_quadratic_bound) ... ok
+test_rank_zero (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_rank_zero) ... ok
+test_same_variance_different_targets (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_same_variance_different_targets) ... ok
+test_standardization_not_whitening (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_standardization_not_whitening) ... ok
+test_variance_does_not_imply_prediction (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_variance_does_not_imply_prediction) ... ok
+test_whitening (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestBridges.test_whitening) ... ok
+test_audit_corruption_detected (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_audit_corruption_detected) ... ok
+test_dashboard_contract (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_dashboard_contract) ... ok
+test_fresh_layout (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_fresh_layout) ... ok
+test_manifest_hashes (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_manifest_hashes) ... ok
+test_metadata (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_metadata) ... ok
+test_source_output_guard (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestIntegration.test_source_output_guard) ... ok
+test_audit_empty (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_audit_empty) ... ok
+test_audit_failure (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_audit_failure) ... ok
+test_audit_nonfinite (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_audit_nonfinite) ... ok
+test_audit_pass (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_audit_pass) ... ok
+test_audit_shape (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_audit_shape) ... ok
+test_bad_boolean (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_bad_boolean) ... ok
+test_boolean_parser (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_boolean_parser) ... ok
+test_columns (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_columns) ... ok
+test_count_mismatch (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_count_mismatch) ... ok
+test_duplicate_pick (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_duplicate_pick) ... ok
+test_empty_file (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_empty_file) ... ok
+test_group (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_group) ... ok
+test_missing_column (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_missing_column) ... ok
+test_missing_file (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_missing_file) ... ok
+test_nonfinite_column (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_nonfinite_column) ... ok
+test_pick (experiments.exp07_comparative_research_report.tests.test_comparative_research_report.TestPrimitives.test_pick) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.375s
+
+OK

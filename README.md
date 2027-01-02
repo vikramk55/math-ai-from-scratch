@@ -15,8 +15,9 @@ Explore the completed experiments directly in a browser, without installation, a
 - [Experiment 04 — Neural network backpropagation](https://vikramk55.github.io/math-ai-from-scratch/exp04_neural_network_backpropagation/)
 - [Experiment 05 — Numerical gradient checking](https://vikramk55.github.io/math-ai-from-scratch/exp05_gradient_checking/)
 - [Experiment 06 — SVD and dimensionality reduction](https://vikramk55.github.io/math-ai-from-scratch/exp06_svd_and_dimensionality_reduction/)
+- [Experiment 07 — Comparative research report](https://vikramk55.github.io/math-ai-from-scratch/exp07_comparative_research_report/)
 
-The hosted labs run independent JavaScript calculations. Detailed mathematical reports, Python implementation and measured reference results are available in the experiment directories below. New laboratories become available after the corresponding verified changes are merged and GitHub Pages publishes the updated docs.
+The hosted labs run independent JavaScript calculations; Experiment 07 additionally displays a generated recorded-evidence snapshot. Detailed mathematical reports, Python implementation and measured reference results are available in the experiment directories below. New laboratories become available after the corresponding verified changes are merged and GitHub Pages publishes the updated docs.
 
 ## Research studies
 
@@ -28,9 +29,12 @@ The hosted labs run independent JavaScript calculations. Detailed mathematical r
 | [04 — Neural network backpropagation](experiments/exp04_neural_network_backpropagation/README.md) | Multivariable chain rule, matrix derivatives | Vectorized forward and backward propagation, XOR, initialization and gradient flow | Reference implementation complete |
 | [05 — Gradient checking](experiments/exp05_gradient_checking/README.md) | Numerical differentiation, Taylor series, floating-point error | Finite differences, gradient fault diagnosis, directional checks and local descent validation | Reference implementation complete |
 | [06 — SVD and dimensionality reduction](experiments/exp06_svd_and_dimensionality_reduction/README.md) | Eigenvalues, singular value decomposition, covariance | Optimal low-rank approximation, PCA and compression trade-offs | Reference implementation complete |
-| 07 — Comparative research report | Experimental analysis | Cross-study findings, limitations and follow-up hypotheses | Planned |
+| [07 — Comparative research report](experiments/exp07_comparative_research_report/README.md) | Spectral geometry, curvature, numerical verification, PCA | Read-only cross-study audit and three new mathematical bridges | Reference implementation complete |
+| Next — Transformer mathematics and attention | Vector projections, softmax and scaled dot products | Attention geometry, masks and numerical stability | Planned |
+| Later — LLM uncertainty and calibration | Probability and statistical evaluation | Reliability, Brier score and selective prediction | Planned |
+| Later — Flagship research study | Hypothesis-driven experimental research | Literature review, matched baselines and downstream evaluation | Planned |
 
-Planned studies are roadmap items, not completed experiments. Each completed study will have its own runnable implementation, mathematical report, tests, reference results and research notes.
+The seven foundational experiments are complete in the reference project. Planned directions are provisional roadmap items, not completed experiments. Each completed study will have its own runnable implementation, mathematical report, tests, reference results and research notes.
 
 ## Start with Experiment 01
 
@@ -80,6 +84,14 @@ The study derives the singular value decomposition, optimal low-rank approximati
 
 ![Measured compression error and factor storage](experiments/exp06_svd_and_dimensionality_reduction/results/compression_tradeoff.png)
 
+## Continue with Experiment 07 — Comparative research report
+
+[**Read the full mathematical report →**](experiments/exp07_comparative_research_report/README.md) · [Source code](experiments/exp07_comparative_research_report/comparative_research_report.py) · [Experiment evidence](experiments/exp07_comparative_research_report/results/) · [Code walkthrough](experiments/exp07_comparative_research_report/research/CODE_WALKTHROUGH.md)
+
+The comparative study consumes 27 source CSV files from the six preceding studies, checks 450 verification groups (83,614 scalar/Boolean comparisons), and carries out three new controlled mathematical bridges: Hessian spectrum versus design SVD and optimization, MSE versus BCE curvature on the same design, and PCA input variance versus target prediction. The engineered low-variance-target example retains approximately 99.9901% input variance with two components but has zero training R². The study includes 36 Python tests, 59 browser bridge comparisons and four figures; it makes no novel-algorithm or real-world generalization claim.
+
+![Input explained variance versus target fit](experiments/exp07_comparative_research_report/results/variance_vs_prediction.png)
+
 ## Reproduce the experiments
 
 Clone this repository using the HTTPS URL from its **Code** menu, or download and extract its ZIP. Open a terminal in the repository root (the folder containing this README and `requirements.txt`). Python 3.12 is recommended. No GPU, API key, ML framework or backend server is needed. The dependency versions are pinned in [requirements.txt](requirements.txt).
@@ -98,6 +110,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m experiments.exp04_neural_network_backpropagation.neural_network_backpropagation --output-dir local_runs/exp04_neural_network_backpropagation/verification
 .\.venv\Scripts\python.exe -m experiments.exp05_gradient_checking.gradient_checking --output-dir local_runs/exp05_gradient_checking/verification
 .\.venv\Scripts\python.exe -m experiments.exp06_svd_and_dimensionality_reduction.svd_and_dimensionality_reduction --output-dir local_runs/exp06_svd_and_dimensionality_reduction/verification
+.\.venv\Scripts\python.exe -m experiments.exp07_comparative_research_report.comparative_research_report --source-root local_runs --source-layout verification --output-dir local_runs/exp07_comparative_research_report/verification
 Start-Process .\docs\index.html
 ```
 
@@ -113,13 +126,14 @@ python3 -m venv .venv
 ./.venv/bin/python -m experiments.exp04_neural_network_backpropagation.neural_network_backpropagation --output-dir local_runs/exp04_neural_network_backpropagation/verification
 ./.venv/bin/python -m experiments.exp05_gradient_checking.gradient_checking --output-dir local_runs/exp05_gradient_checking/verification
 ./.venv/bin/python -m experiments.exp06_svd_and_dimensionality_reduction.svd_and_dimensionality_reduction --output-dir local_runs/exp06_svd_and_dimensionality_reduction/verification
+./.venv/bin/python -m experiments.exp07_comparative_research_report.comparative_research_report --source-root local_runs --source-layout verification --output-dir local_runs/exp07_comparative_research_report/verification
 ```
 
-Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With all six reference experiments present, expect `Ran 153 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. Experiment 03 should report `Numerical derivatives, reference solutions and sufficient descent guarantee: PASS`. Experiment 04 should report `Numerical gradients, scalar forward propagation and constructive XOR reference: PASS`. Experiment 05 should report `Finite differences, gradient fault detection and descent validation: PASS`. Experiment 06 should report `SVD reconstruction, optimal rank errors and PCA covariance checks: PASS`. The individual experiment reports describe expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility), [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility), [Experiment 03](experiments/exp03_logistic_regression/README.md#8-verification-and-reproducibility), [Experiment 04](experiments/exp04_neural_network_backpropagation/README.md#8-verification-and-reproducibility), [Experiment 05](experiments/exp05_gradient_checking/README.md#8-verification-and-reproducibility) and [Experiment 06](experiments/exp06_svd_and_dimensionality_reduction/README.md#8-verification-and-reproducibility).
+Open `docs/index.html` in a browser to launch the research laboratory. Every experiment's reproducibility instructions are maintained in its own README. With all seven reference experiments present, expect `Ran 189 tests` and `OK` from combined discovery. Experiment 01 should report `Analytical trajectory checks and numerical gradient checks: PASS`; Experiment 02 should report `Analytical trajectories, numerical gradients and independent solvers: PASS`. Experiment 03 should report `Numerical derivatives, reference solutions and sufficient descent guarantee: PASS`. Experiment 04 should report `Numerical gradients, scalar forward propagation and constructive XOR reference: PASS`. Experiment 05 should report `Finite differences, gradient fault detection and descent validation: PASS`. Experiment 06 should report `SVD reconstruction, optimal rank errors and PCA covariance checks: PASS`. Experiment 07 should report `Cross-study evidence audit and mathematical bridge checks: PASS` (450/450 groups). The individual experiment reports describe expected results. The generated evidence belongs in `local_runs/`, which is Git-ignored; the recorded reference files remain unchanged. See the verification sections for [Experiment 01](experiments/exp01_gradient_descent/README.md#8-verification-and-reproducibility), [Experiment 02](experiments/exp02_multivariable_linear_regression/README.md#8-verification-and-reproducibility), [Experiment 03](experiments/exp03_logistic_regression/README.md#8-verification-and-reproducibility), [Experiment 04](experiments/exp04_neural_network_backpropagation/README.md#8-verification-and-reproducibility), [Experiment 05](experiments/exp05_gradient_checking/README.md#8-verification-and-reproducibility), [Experiment 06](experiments/exp06_svd_and_dimensionality_reduction/README.md#8-verification-and-reproducibility) and [Experiment 07](experiments/exp07_comparative_research_report/README.md#8-verification-and-reproducibility).
 
 ## Running the research laboratory locally
 
-Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html), [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html), [logistic regression lab](docs/exp03_logistic_regression/index.html), [neural network backpropagation lab](docs/exp04_neural_network_backpropagation/index.html), [numerical gradient checking lab](docs/exp05_gradient_checking/index.html) and [SVD and dimensionality reduction lab](docs/exp06_svd_and_dimensionality_reduction/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
+Open [docs/index.html](docs/index.html) from a local copy to view the experiment directory. The [gradient descent lab](docs/exp01_gradient_descent/index.html), [multivariable linear regression lab](docs/exp02_multivariable_linear_regression/index.html), [logistic regression lab](docs/exp03_logistic_regression/index.html), [neural network backpropagation lab](docs/exp04_neural_network_backpropagation/index.html), [numerical gradient checking lab](docs/exp05_gradient_checking/index.html), [SVD and dimensionality reduction lab](docs/exp06_svd_and_dimensionality_reduction/index.html) and [comparative research lab](docs/exp07_comparative_research_report/index.html) run entirely in the browser. When GitHub Pages is enabled and configured to serve `/docs`, the same hub is available at the repository's Pages deployment URL. Use the deployed URL shown by GitHub; viewing HTML source in the repository is not the same as running it.
 
 ## Repository layout
 
@@ -166,9 +180,16 @@ math-ai-from-scratch/
 │   │   ├── tests/
 │   │   ├── results/
 │   │   └── research/
-│   └── exp06_svd_and_dimensionality_reduction/
+│   ├── exp06_svd_and_dimensionality_reduction/
+│   │   ├── README.md
+│   │   ├── svd_and_dimensionality_reduction.py
+│   │   ├── visualize.py
+│   │   ├── tests/
+│   │   ├── results/
+│   │   └── research/
+│   └── exp07_comparative_research_report/
 │       ├── README.md
-│       ├── svd_and_dimensionality_reduction.py
+│       ├── comparative_research_report.py
 │       ├── visualize.py
 │       ├── tests/
 │       ├── results/
@@ -186,8 +207,11 @@ math-ai-from-scratch/
     │   └── index.html
     ├── exp05_gradient_checking/
     │   └── index.html
-    └── exp06_svd_and_dimensionality_reduction/
-        └── index.html
+    ├── exp06_svd_and_dimensionality_reduction/
+    │   └── index.html
+    └── exp07_comparative_research_report/
+        ├── index.html
+        └── dashboard_data.js
 ```
 
 Future experiment folders are created when their implementations are ready. The root README remains the navigation entry point, not a duplicate of the experiment reports. Optional equation assets, if retained, reside with their experiment.

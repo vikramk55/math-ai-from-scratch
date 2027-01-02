@@ -1,0 +1,451 @@
+study,check,comparisons,max_absolute_error,max_tolerance_ratio,atol,rtol,passed
+01,runs,1,0.0,0.0,0.5,0,True
+01,states,1,0.0,0.0,0.5,0,True
+01,gradient probe rows,1,0.0,0.0,0.5,0,True
+01,unique runs,1,0.0,0.0,0.5,0,True
+01,"('0.01',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.1',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.25',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.49',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.5',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.51',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,"('0.6',): ordered complete states",1,0.0,0.0,0.5,0,True
+01,closed-form weights,427,2.384185791015625e-07,2.70907572304576e-07,1e-08,1e-08,True
+01,closed-form bias,427,2.1872953581691945e-07,0.21444072138913672,1e-06,1e-08,True
+01,closed-form loss,427,1536.0,4.370166134434174e-07,1e-08,1e-08,True
+01,recorded weight gradients,427,0.0,0.0,1e-08,1e-08,True
+01,recorded bias gradients,427,0.0,0.0,1e-08,1e-08,True
+01,rate 0.01 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.01 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.1 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.1 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.25 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.25 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.49 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.49 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.5 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.5 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.51 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.51 stability label,1,0.0,0.0,0.5,0,True
+01,rate 0.6 final loss,1,0.0,0.0,1e-08,1e-08,True
+01,rate 0.6 stability label,1,0.0,0.0,0.5,0,True
+01,central differences dw,4,2.76658695952392e-10,0.0012575395270721414,1e-07,1e-08,True
+01,central differences db,4,1.8083534669699475e-10,0.0013699647476857375,1e-07,1e-08,True
+02,runs,1,0.0,0.0,0.5,0,True
+02,states,1,0.0,0.0,0.5,0,True
+02,geometry rows,1,0.0,0.0,0.5,0,True
+02,gradient rows,1,0.0,0.0,0.5,0,True
+02,solver rows,1,0.0,0.0,0.5,0,True
+02,unique runs,1,0.0,0.0,0.5,0,True
+02,"('orthogonal', 'raw', 'optimal'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('orthogonal', 'standardized', 'optimal'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'raw', 'optimal'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'standardized', 'optimal'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'standardized', 'below_bound'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'standardized', 'boundary'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'standardized', 'above_bound'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,"('correlated', 'whitened', 'optimal'): ordered complete states",1,0.0,0.0,0.5,0,True
+02,orthogonal/raw spectrum,4,2.842170943040401e-14,1.4802973661668755e-08,1e-08,1e-08,True
+02,orthogonal/raw geometry metrics,3,5.4569682106375694e-12,5.456422568380734e-08,1e-08,1e-08,True
+02,orthogonal/standardized spectrum,4,4.440892098500626e-16,1.4802973661668755e-08,1e-08,1e-08,True
+02,orthogonal/standardized geometry metrics,3,4.440892098500626e-16,2.2204460492503124e-08,1e-08,1e-08,True
+02,correlated/raw spectrum,4,8.526512829121202e-14,1.0119901582849168e-06,1e-08,1e-08,True
+02,correlated/raw geometry metrics,3,5.429465090855956e-07,0.0005246283805998991,1e-08,1e-08,True
+02,correlated/standardized spectrum,4,4.440892098500626e-16,2.1447490248440525e-08,1e-08,1e-08,True
+02,correlated/standardized geometry metrics,3,9.237055564881302e-14,2.3092638912203243e-07,1e-08,1e-08,True
+02,correlated/whitened spectrum,4,1.7763568394002505e-15,5.921189464667506e-08,1e-08,1e-08,True
+02,correlated/whitened geometry metrics,3,6.661338147750939e-16,3.3306690738754676e-08,1e-08,1e-08,True
+02,"('orthogonal', 'raw', 'optimal'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('orthogonal', 'raw', 'optimal'): raw prediction losses",121,3.552713678800501e-14,5.561045277478796e-08,1e-08,1e-08,True
+02,"('orthogonal', 'raw', 'optimal'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('orthogonal', 'standardized', 'optimal'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('orthogonal', 'standardized', 'optimal'): raw prediction losses",121,0.0,0.0,1e-08,1e-08,True
+02,"('orthogonal', 'standardized', 'optimal'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'raw', 'optimal'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'raw', 'optimal'): raw prediction losses",121,4.263256414560601e-14,6.27034027368564e-08,1e-08,1e-08,True
+02,"('correlated', 'raw', 'optimal'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'optimal'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'optimal'): raw prediction losses",121,2.220446049250313e-15,6.928742380832096e-08,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'optimal'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'below_bound'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'below_bound'): raw prediction losses",121,8.881784197001252e-16,3.258141961628603e-08,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'below_bound'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'boundary'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'boundary'): raw prediction losses",121,5.329070518200751e-15,7.512249334021605e-08,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'boundary'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'above_bound'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'above_bound'): raw prediction losses",121,7.62939453125e-06,5.880291393947373e-08,1e-08,1e-08,True
+02,"('correlated', 'standardized', 'above_bound'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'whitened', 'optimal'): reexecuted trajectory",484,0.0,0.0,1e-08,1e-08,True
+02,"('correlated', 'whitened', 'optimal'): raw prediction losses",121,5.127595883936577e-30,5.127595883936577e-22,1e-08,1e-08,True
+02,"('correlated', 'whitened', 'optimal'): summary loss",1,0.0,0.0,1e-08,1e-08,True
+02,central differences,40,1.5544632248065682e-09,0.01351678162978442,1e-07,1e-08,True
+02,normal versus SVD predictions,5,0.0,0.0,0.5,0,True
+03,runs,1,0.0,0.0,0.5,0,True
+03,states,1,0.0,0.0,0.5,0,True
+03,gradient rows,1,0.0,0.0,0.5,0,True
+03,Hessian rows,1,0.0,0.0,0.5,0,True
+03,unique runs,1,0.0,0.0,0.5,0,True
+03,"('overlap_slow',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('overlap_base',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('overlap_safe',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('overlap_aggressive',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('overlap_ridge',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('separable_unregularized',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,"('separable_ridge',): ordered complete states",1,0.0,0.0,0.5,0,True
+03,overlap_slow: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: objective,201,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: prediction rows,1,0.0,0.0,0.5,0,True
+03,overlap_slow: probability,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: labels,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_slow: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,overlap_base: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: objective,201,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: prediction rows,1,0.0,0.0,0.5,0,True
+03,overlap_base: probability,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: labels,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_base: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,overlap_safe: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: objective,201,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: prediction rows,1,0.0,0.0,0.5,0,True
+03,overlap_safe: probability,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: labels,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_safe: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,overlap_aggressive: initial state and one-step recurrence,603,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: objective,201,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: prediction rows,1,0.0,0.0,0.5,0,True
+03,overlap_aggressive: probability,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: labels,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_aggressive: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: objective,201,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: prediction rows,1,0.0,0.0,0.5,0,True
+03,overlap_ridge: probability,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: labels,24,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,overlap_ridge: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,separable_unregularized: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: objective,201,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: prediction rows,1,0.0,0.0,0.5,0,True
+03,separable_unregularized: probability,4,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: labels,4,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,separable_unregularized: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,separable_ridge: reexecuted trajectory,603,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: objective,201,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: summary objective,1,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: prediction rows,1,0.0,0.0,0.5,0,True
+03,separable_ridge: probability,4,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: labels,4,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: accuracy,1,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: sufficient rate,1,0.0,0.0,1e-08,1e-08,True
+03,separable_ridge: guaranteed nonincrease,200,0.0,0.0,0.5,0,True
+03,gradient differences,24,1.2107009839112948e-11,0.00012030089596966442,1e-07,1e-08,True
+03,Hessian differences,72,9.964140623708317e-12,9.684527015604794e-05,1e-07,1e-08,True
+04,runs,1,0.0,0.0,0.5,0,True
+04,states,1,0.0,0.0,0.5,0,True
+04,gradient rows,1,0.0,0.0,0.5,0,True
+04,forward checks,1,0.0,0.0,0.5,0,True
+04,unique runs,1,0.0,0.0,0.5,0,True
+04,"('xor_tanh',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('xor_tanh_slow',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('xor_sigmoid',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('xor_identity',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('xor_zero',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('xor_saturated',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,"('linear_identity',): ordered complete states",1,0.0,0.0,0.5,0,True
+04,xor_tanh: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh_slow: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh_slow: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh_slow: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_tanh_slow: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,xor_sigmoid: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_sigmoid: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_sigmoid: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_sigmoid: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,xor_identity: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_identity: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_identity: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_identity: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,xor_zero: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_zero: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_zero: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_zero: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,xor_saturated: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,xor_saturated: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,xor_saturated: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,xor_saturated: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,linear_identity: replayed losses,501,0.0,0.0,1e-08,1e-08,True
+04,linear_identity: replayed accuracy,501,0.0,0.0,1e-08,1e-08,True
+04,linear_identity: summary loss/accuracy,2,0.0,0.0,1e-08,1e-08,True
+04,linear_identity: gradient updates,8500,0.0,0.0,1e-08,1e-08,True
+04,gradient differences,204,1.2381937489203132e-11,0.00012365966688626147,1e-07,1e-08,True
+04,forward check flags and tolerances,12,0.0,0.0,0.5,0,True
+05,audit rows,1,0.0,0.0,0.5,0,True
+05,coordinate rows,1,0.0,0.0,0.5,0,True
+05,direction rows,1,0.0,0.0,0.5,0,True
+05,scalar rows,1,0.0,0.0,0.5,0,True
+05,Taylor rows,1,0.0,0.0,0.5,0,True
+05,coordinates: absolute error,344,0.0,0.0,1e-08,1e-08,True
+05,coordinates: mixed tolerance,344,0.0,0.0,1e-08,1e-08,True
+05,coordinates: normalized ratio,344,0.0,0.0,1e-06,1e-08,True
+05,coordinates: flag agreement,344,0.0,0.0,0.5,0,True
+05,directions: absolute error,120,0.0,0.0,1e-08,1e-08,True
+05,directions: mixed tolerance,120,0.0,0.0,1e-08,1e-08,True
+05,directions: normalized ratio,120,0.0,0.0,1e-06,1e-08,True
+05,directions: flag agreement,120,0.0,0.0,0.5,0,True
+05,unique coordinate groups,1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '0', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp01_scalar_mse', '1', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '0', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp02_correlated_mse', '1', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '0', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp03_ridge_logistic', '1', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '0', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_xor_tanh', '1', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '0', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'correct'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'correct'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'correct'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'sign_flip'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'sign_flip'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'sign_flip'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'scale_mismatch'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'scale_mismatch'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'scale_mismatch'): audit flag",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'zero_component'): coordinate count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'zero_component'): failed count",1,0.0,0.0,0.5,0,True
+05,"('exp04_linear_sigmoid', '1', 'zero_component'): audit flag",1,0.0,0.0,0.5,0,True
+05,correct audits,1,0.0,0.0,0.5,0,True
+05,fault audits,1,0.0,0.0,0.5,0,True
+05,correct accepted and injected faults detected,40,0.0,0.0,0.5,0,True
+05,direction detection,120,0.0,0.0,0.5,0,True
+05,Taylor remainder,8,0.0,0.0,1e-08,1e-08,True
+05,local descent/ascent signs,8,0.0,0.0,0.5,0,True
+06,matrix rank rows,1,0.0,0.0,0.5,0,True
+06,PCA rank rows,1,0.0,0.0,0.5,0,True
+06,original verification rows,1,0.0,0.0,0.5,0,True
+06,original verification tolerance,115,0.0,0.0,0.5,0,True
+06,known: descending singular values,2,0.0,0.0,0.5,0,True
+06,known/0: SVD tails,2,8.881784197001252e-16,1.2688263138573217e-08,1e-08,1e-08,True
+06,known/0: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,known/0: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,known/1: SVD tails,2,4.440892098500626e-16,1.1102230246251565e-08,1e-08,1e-08,True
+06,known/1: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,known/1: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,known/2: SVD tails,2,0.0,0.0,1e-08,1e-08,True
+06,known/2: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,known/2: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,known/3: SVD tails,2,1.8090163519169172e-15,1.8090163519169172e-07,1e-08,1e-08,True
+06,known/3: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,known/3: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,rank_deficient: descending singular values,2,0.0,0.0,0.5,0,True
+06,rank_deficient/0: SVD tails,2,8.881784197001252e-16,1.2688263138573217e-08,1e-08,1e-08,True
+06,rank_deficient/0: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,rank_deficient/0: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,rank_deficient/1: SVD tails,2,4.440892098500626e-16,1.1102230246251565e-08,1e-08,1e-08,True
+06,rank_deficient/1: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,rank_deficient/1: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,rank_deficient/2: SVD tails,2,1.7832822334594722e-15,1.7832822334594723e-07,1e-08,1e-08,True
+06,rank_deficient/2: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,rank_deficient/2: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,rank_deficient/3: SVD tails,2,1.7832822334594722e-15,1.7832822334594723e-07,1e-08,1e-08,True
+06,rank_deficient/3: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,rank_deficient/3: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,repeated: descending singular values,2,0.0,0.0,0.5,0,True
+06,repeated/0: SVD tails,2,8.881784197001252e-16,1.2688263138573217e-08,1e-08,1e-08,True
+06,repeated/0: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,repeated/0: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,repeated/1: SVD tails,2,0.0,0.0,1e-08,1e-08,True
+06,repeated/1: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,repeated/1: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,repeated/2: SVD tails,2,4.440892098500626e-16,1.1102230246251565e-08,1e-08,1e-08,True
+06,repeated/2: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,repeated/2: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,repeated/3: SVD tails,2,1.9922239907684116e-15,1.9922239907684116e-07,1e-08,1e-08,True
+06,repeated/3: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,repeated/3: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image: descending singular values,31,0.0,0.0,0.5,0,True
+06,image/0: SVD tails,2,1.7763568394002505e-14,9.515726861365756e-08,1e-08,1e-08,True
+06,image/0: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/0: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/1: SVD tails,2,2.6645352591003757e-15,6.366656397342769e-08,1e-08,1e-08,True
+06,image/1: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/1: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/2: SVD tails,2,8.881784197001252e-16,3.1140928571898604e-08,1e-08,1e-08,True
+06,image/2: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/2: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/4: SVD tails,2,2.7755575615628914e-16,2.292063513889962e-08,1e-08,1e-08,True
+06,image/4: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/4: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/8: SVD tails,2,1.3877787807814457e-16,1.1468477956370138e-08,1e-08,1e-08,True
+06,image/8: retained energy,1,2.220446049250313e-16,1.1111455033091103e-08,1e-08,1e-08,True
+06,image/8: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/16: SVD tails,2,1.1102230246251565e-16,7.354903376082874e-09,1e-08,1e-08,True
+06,image/16: retained energy,1,2.220446049250313e-16,1.1106848687944757e-08,1e-08,1e-08,True
+06,image/16: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/24: SVD tails,2,2.0816681711721685e-16,1.8565018268796996e-08,1e-08,1e-08,True
+06,image/24: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/24: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,image/32: SVD tails,2,2.570385100147657e-14,2.570385100147657e-06,1e-08,1e-08,True
+06,image/32: retained energy,1,0.0,0.0,1e-08,1e-08,True
+06,image/32: optimal vs column baseline,1,0.0,0.0,0.5,0,True
+06,known_raw/0: PCA cumulative variance and tail,2,1.7763568394002505e-15,1.2939735755059695e-08,1e-08,1e-08,True
+06,known_raw/1: PCA cumulative variance and tail,2,8.881784197001252e-16,1.300226430185159e-08,1e-08,1e-08,True
+06,known_raw/2: PCA cumulative variance and tail,2,1.1102230246251565e-16,5.585594099045819e-09,1e-08,1e-08,True
+06,known_raw/3: PCA cumulative variance and tail,2,2.220446049250313e-16,1.1102230246251565e-08,1e-08,1e-08,True
+06,scaled_raw/0: PCA cumulative variance and tail,2,3.552713678800501e-15,1.2058669510839914e-08,1e-08,1e-08,True
+06,scaled_raw/1: PCA cumulative variance and tail,2,2.220446049250313e-16,9.117669073781662e-09,1e-08,1e-08,True
+06,scaled_raw/2: PCA cumulative variance and tail,2,1.1102230246251565e-16,5.551389238731092e-09,1e-08,1e-08,True
+06,scaled_raw/3: PCA cumulative variance and tail,2,7.562566735475685e-15,7.562566735475685e-07,1e-08,1e-08,True
+06,scaled_standardized/0: PCA cumulative variance and tail,2,0.0,0.0,1e-08,1e-08,True
+06,scaled_standardized/1: PCA cumulative variance and tail,2,0.0,0.0,1e-08,1e-08,True
+06,scaled_standardized/2: PCA cumulative variance and tail,2,1.1102230246251565e-16,5.6505390022647195e-09,1e-08,1e-08,True
+06,scaled_standardized/3: PCA cumulative variance and tail,2,0.0,0.0,1e-08,1e-08,True
+bridge,orthogonal/raw: Hessian spectrum,4,2.842170943040401e-14,1.4802973661668755e-08,1e-08,1e-08,True
+bridge,orthogonal/raw: minimax contraction,1,0.0,0.0,1e-08,1e-08,True
+bridge,orthogonal/raw: quadratic loss upper bound,1,0.0,0.0,0.5,0,True
+bridge,orthogonal/standardized: Hessian spectrum,4,4.440892098500626e-16,1.4802973661668755e-08,1e-08,1e-08,True
+bridge,orthogonal/standardized: minimax contraction,1,4.930380657631324e-32,4.930380657631323e-24,1e-08,1e-08,True
+bridge,orthogonal/standardized: quadratic loss upper bound,1,0.0,0.0,0.5,0,True
+bridge,correlated/raw: Hessian spectrum,4,8.526512829121202e-14,1.0120550849417786e-06,1e-08,1e-08,True
+bridge,correlated/raw: minimax contraction,1,2.220446049250313e-16,1.1102337523879444e-08,1e-08,1e-08,True
+bridge,correlated/raw: quadratic loss upper bound,1,0.0,0.0,0.5,0,True
+bridge,correlated/standardized: Hessian spectrum,4,4.440892098500626e-16,1.7662639028127487e-08,1e-08,1e-08,True
+bridge,correlated/standardized: minimax contraction,1,0.0,0.0,1e-08,1e-08,True
+bridge,correlated/standardized: quadratic loss upper bound,1,0.0,0.0,0.5,0,True
+bridge,correlated/whitened: Hessian spectrum,4,1.7763568394002505e-15,5.921189464667506e-08,1e-08,1e-08,True
+bridge,correlated/whitened: minimax contraction,1,3.944304526105059e-31,3.944304526105056e-23,1e-08,1e-08,True
+bridge,correlated/whitened: quadratic loss upper bound,1,0.0,0.0,0.5,0,True
+bridge,curvature scale 0.0: PSD and global bound,1,0.0,0.0,0.5,0,True
+bridge,MSE vs BCE at zero: matrix factor eight,9,0.0,0.0,1e-08,1e-08,True
+bridge,curvature scale 1.0: PSD and global bound,1,0.0,0.0,0.5,0,True
+bridge,curvature scale 2.0: PSD and global bound,1,0.0,0.0,0.5,0,True
+bridge,curvature scale 5.0: PSD and global bound,1,0.0,0.0,0.5,0,True
+bridge,curvature scale 10.0: PSD and global bound,1,0.0,0.0,0.5,0,True
+bridge,original/0: score solver vs orthogonal projection,8,0.0,0.0,1e-08,1e-08,True
+bridge,original/1: score solver vs orthogonal projection,8,3.552713678800501e-15,3.3835368369528595e-08,1e-08,1e-08,True
+bridge,original/2: score solver vs orthogonal projection,8,2.6645352591003757e-15,4.844609562000682e-08,1e-08,1e-08,True
+bridge,original/3: score solver vs orthogonal projection,8,2.6645352591003757e-15,4.440892098500625e-08,1e-08,1e-08,True
+bridge,low_variance_target/0: score solver vs orthogonal projection,8,0.0,0.0,1e-08,1e-08,True
+bridge,low_variance_target/1: score solver vs orthogonal projection,8,5.887846720064157e-17,5.887846720064157e-09,1e-08,1e-08,True
+bridge,low_variance_target/2: score solver vs orthogonal projection,8,5.887846720064157e-17,5.887846720064157e-09,1e-08,1e-08,True
+bridge,low_variance_target/3: score solver vs orthogonal projection,8,4.440892098500626e-16,2.220446049250313e-08,1e-08,1e-08,True
+bridge,high input variance and no low-variance target fit,1,0.0,0.0,0.5,0,True

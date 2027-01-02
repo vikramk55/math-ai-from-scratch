@@ -29,6 +29,9 @@ jobs:
       - run: python -m experiments.exp05_gradient_checking.gradient_checking --output-dir ci-results/exp05_gradient_checking
       - run: node experiments/exp06_svd_and_dimensionality_reduction/tests/browser_logic_test.js
       - run: python -m experiments.exp06_svd_and_dimensionality_reduction.svd_and_dimensionality_reduction --output-dir ci-results/exp06_svd_and_dimensionality_reduction
+      - run: node experiments/exp07_comparative_research_report/tests/browser_logic_test.js
+      - run: python -m experiments.exp07_comparative_research_report.comparative_research_report --source-root ci-results --source-layout flat --output-dir ci-results/exp07_comparative_research_report
+      - run: python -m experiments.exp07_comparative_research_report.visualize --evidence-dir ci-results/exp07_comparative_research_report --output-dir ci-results/exp07_comparative_research_report
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-evidence

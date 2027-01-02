@@ -1,0 +1,20 @@
+{
+  "source_layout": "reference",
+  "source_files": 27,
+  "audit_groups": 450,
+  "passed_groups": 450,
+  "scalar_or_boolean_comparisons": 83614,
+  "group_counts": {
+    "01": 32,
+    "02": 50,
+    "03": 76,
+    "04": 42,
+    "05": 140,
+    "06": 80,
+    "bridge": 30
+  },
+  "spectral_rows": 5,
+  "curvature_rows": 5,
+  "rank_prediction_rows": 8,
+  "numpy": "2.3.5"
+}
