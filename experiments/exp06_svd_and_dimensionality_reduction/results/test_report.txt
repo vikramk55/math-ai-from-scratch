@@ -1,0 +1,43 @@
+test_image_monotonic (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestImageAndEvidence.test_image_monotonic) ... ok
+test_image_shape_and_range (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestImageAndEvidence.test_image_shape_and_range) ... ok
+test_image_storage (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestImageAndEvidence.test_image_storage) ... ok
+test_output_contract (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestImageAndEvidence.test_output_contract) ... ok
+test_centering (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_centering) ... ok
+test_constant_feature (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_constant_feature) ... ok
+test_covariance_reference (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_covariance_reference) ... ok
+test_explained_variance (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_explained_variance) ... ok
+test_feature_mismatch (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_feature_mismatch) ... ok
+test_full_inverse (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_full_inverse) ... ok
+test_holdout_no_refit (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_holdout_no_refit) ... ok
+test_known_variance (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_known_variance) ... ok
+test_mean (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_mean) ... ok
+test_rank_two_tail (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_rank_two_tail) ... ok
+test_rank_zero_mean (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_rank_zero_mean) ... ok
+test_scaling_changes_objective (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_scaling_changes_objective) ... ok
+test_scores_covariance (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_scores_covariance) ... ok
+test_small_sample (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_small_sample) ... ok
+test_standardized_variance (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_standardized_variance) ... ok
+test_zero_variance_raw (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestPCA.test_zero_variance_raw) ... ok
+test_feasible_baseline (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_feasible_baseline) ... ok
+test_frobenius_energy (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_frobenius_energy) ... ok
+test_gram_spectrum (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_gram_spectrum) ... ok
+test_invalid_input (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_invalid_input) ... ok
+test_invalid_rank (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_invalid_rank) ... ok
+test_known_spectrum (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_known_spectrum) ... ok
+test_left_orthogonality (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_left_orthogonality) ... ok
+test_rank_deficient (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_rank_deficient) ... ok
+test_rank_errors (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_rank_errors) ... ok
+test_rank_one (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_rank_one) ... ok
+test_rank_zero (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_rank_zero) ... ok
+test_reconstruction (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_reconstruction) ... ok
+test_repeated_subspace (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_repeated_subspace) ... ok
+test_right_orthogonality (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_right_orthogonality) ... ok
+test_spectral_errors (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_spectral_errors) ... ok
+test_thin_shapes (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_thin_shapes) ... ok
+test_wide_matrix (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_wide_matrix) ... ok
+test_zero_energy (experiments.exp06_svd_and_dimensionality_reduction.tests.test_svd_and_dimensionality_reduction.TestSVD.test_zero_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.180s
+
+OK

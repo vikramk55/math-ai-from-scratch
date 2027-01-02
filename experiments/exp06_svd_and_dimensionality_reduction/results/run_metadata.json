@@ -1,0 +1,24 @@
+{
+  "matrix_cases": [
+    "known",
+    "rank_deficient",
+    "repeated",
+    "image"
+  ],
+  "pca_cases": [
+    "known_raw",
+    "scaled_raw",
+    "scaled_standardized"
+  ],
+  "image_shape": [
+    32,
+    40
+  ],
+  "matrix_rank_rows": 20,
+  "pca_rank_rows": 12,
+  "checks": 115,
+  "checks_passed": 115,
+  "absolute_tolerance": 1e-09,
+  "numpy_version": "2.3.5",
+  "deterministic": true
+}
