@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 06 — SVD and dimensionality reduction</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#153145;background:#eef3f5;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:28px 22px 50px}a{color:#096477}header{background:#122d41;color:#fff;padding:28px 0}header>div{max-width:1180px;padding:0 22px;margin:auto}header a{color:#bce9e8}h1{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.15;margin:12px 0}h2{font-size:1.35rem;margin:0 0 14px}h3{font-size:1rem;margin:8px 0}p{margin:8px 0 14px}section{background:#fff;border:1px solid #d8e4e8;border-radius:13px;margin:20px 0;padding:22px;box-shadow:0 3px 10px #183b4b08}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}.metric{background:#ecf5f4;border-radius:8px;padding:12px;overflow-wrap:anywhere}.metric strong{display:block;font-size:1.25rem;color:#126677}.muted,small{color:#486372;font-size:.88rem}label{display:block;font-weight:600}input[type=range]{width:100%;accent-color:#087b86}select{width:100%;padding:9px;border:1px solid #aec4cc;border-radius:6px;background:white;color:#153145}button{background:#126677;border:0;color:white;padding:9px 14px;border-radius:6px;cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8ad61;outline-offset:3px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #dde7e9}th{background:#ecf2f4}td:first-child,th:first-child{text-align:left}canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;background:#eef3f5}svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:#254653;font-size:13px}.formula{font:1.15rem Georgia,serif;text-align:center;background:#f3f7f8;padding:12px;margin:12px 0;overflow-x:auto}.numbers{font-family:Georgia,serif;font-variant-numeric:tabular-nums}.status{color:#126677;font-weight:700}.notice{border-left:4px solid #bc7632;padding-left:12px}.tablewrap .active{background:#d9f1ef}.error{color:#9e2232;font-weight:bold}@media(max-width:500px){main{padding:12px}section{padding:14px}header>div{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div><a href="../index.html">← All research experiments</a><h1>Singular value decomposition and dimensionality reduction</h1><p>Experiment 06 · Matrix algebra, PCA and compression</p><a href="https://github.com/vikramk55/math-ai-from-scratch/tree/main/experiments/exp06_svd_and_dimensionality_reduction">Mathematical report and Python evidence</a></div></header>
+<main>
+<section><h2>1. Low-rank approximation</h2><p>Change the matrix and retain only its largest singular modes. The residual is compared with the exact singular-value tail and a feasible first-column approximation.</p>
+<div class="grid"><div><label for="matrixCase">Matrix spectrum</label><select id="matrixCase"><option value="known">Known: 6, 3, 1</option><option value="rank_deficient">Rank deficient: 6, 3, 0</option><option value="repeated">Repeated: 6, 3, 3</option></select></div><div><label for="matrixRank">Retained rank: <span id="matrixRankLabel">1</span></label><input id="matrixRank" type="range" min="0" max="3" value="1" step="1"></div></div>
+<div class="formula">A<sub>k</sub> = U<sub>k</sub>Σ<sub>k</sub>V<sub>k</sub><sup>T</sup> &nbsp; · &nbsp; ‖A − A<sub>k</sub>‖<sub>F</sub> = √<span style="text-decoration:overline">Σ<sub>j&gt;k</sub> σ<sub>j</sub><sup>2</sup></span></div>
+<div id="matrixMetrics" class="metrics"></div><div class="grid"><div><h3>Original matrix</h3><div id="originalMatrix" class="tablewrap"></div></div><div><h3>Reconstructed matrix</h3><div id="approxMatrix" class="tablewrap"></div></div><div><h3>Residual A − A<sub>k</sub></h3><div id="residualMatrix" class="tablewrap"></div></div></div><h3>Singular spectrum and retained modes</h3><svg id="matrixSpectrum" viewBox="0 0 640 190" role="img" aria-label="Singular value spectrum"></svg><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Measured residual</th><th>Predicted residual</th><th>Retained energy</th><th>Baseline residual</th></tr></thead><tbody id="matrixRows"></tbody></table></div></section>
+<section><h2>2. Principal component analysis</h2><p>Center observations, optionally standardize feature units, then project onto the dominant covariance eigenvectors. Compare how scaling affects the variance retained.</p><div class="grid"><div><label for="pcaCase">Dataset and preprocessing</label><select id="pcaCase"><option value="known_raw">Known covariance (centered)</option><option value="scaled_raw">Scale-sensitive (centered)</option><option value="scaled_standardized">Scale-sensitive (standardized)</option></select></div><div><label for="pcaRank">Components: <span id="pcaRankLabel">2</span></label><input id="pcaRank" type="range" min="0" max="3" value="2" step="1"></div></div>
+<div class="formula">C = Z<sup>T</sup>Z / (n − 1) &nbsp; · &nbsp; T = ZV<sub>k</sub> &nbsp; · &nbsp; Ẑ = TV<sub>k</sub><sup>T</sup></div><div id="pcaMetrics" class="metrics"></div><div class="grid"><div><h3>Explained variance by component</h3><svg id="pcaSpectrum" viewBox="0 0 640 190" role="img" aria-label="Explained variance spectrum"></svg></div><div><h3>PC1 / PC2 scores</h3><svg id="pcaScatter" viewBox="0 0 360 240" role="img" aria-label="Scores projected onto first two principal components"></svg><small>Full two-component projection, independent of reconstruction rank. Overlapping observations are possible.</small></div></div><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Variance retained</th><th>Transformed residual</th><th>Predicted residual</th><th>Original-unit RMSE</th></tr></thead><tbody id="pcaRows"></tbody></table></div><p class="notice">Raw and standardized PCA optimize different objectives. Component signs are arbitrary; compare variances or subspaces rather than the sign of a score.</p></section>
+<section><h2>3. Synthetic image compression</h2><p>Reconstruct an original 32 × 40 grayscale field from its dominant singular modes. Move the slider to see image quality and theoretical scalar storage change together.</p><label for="imageRank">Retained rank: <span id="imageRankLabel">4</span></label><input id="imageRank" type="range" min="0" max="32" step="1" value="4"><div class="grid"><div><h3>Original</h3><canvas id="imageOriginal" width="40" height="32" aria-label="Original grayscale field"></canvas></div><div><h3>Rank-limited reconstruction</h3><canvas id="imageApprox" width="40" height="32" aria-label="Reconstructed field"></canvas></div><div><h3>Absolute error (×4 display gain)</h3><canvas id="imageResidual" width="40" height="32" aria-label="Absolute residual"></canvas></div></div><div id="imageMetrics" class="metrics"></div><h3>Factor scalar storage versus dense matrix</h3><svg id="storageChart" viewBox="0 0 640 190" role="img" aria-label="Storage versus rank"></svg><div class="tablewrap"><table><thead><tr><th>Rank</th><th>RMSE</th><th>Energy retained</th><th>Factor values</th><th>Dense / factor</th></tr></thead><tbody id="imageRows"></tbody></table></div><p class="notice">Storage is a theoretical count of scalar entries, not a file-size benchmark. Pixel errors are measured before display clipping. Rank zero is a zero image, with no stored factors and an undefined ratio.</p></section>
+<section><h2>Verification and reproducibility</h2><p id="verificationStatus" class="status" role="status">Computing independent browser checks…</p><p>The browser uses a symmetric Jacobi eigensolver on Gram matrices and covariance matrices, while Python uses NumPy's direct SVD and independent eigensolver. These are deterministic, educational examples, not a large-scale SVD benchmark. Forming a Gram matrix squares the condition number; the direct SVD is preferable for ill-conditioned numerical problems.</p><button type="button" id="reset">Reset all controls</button><p><small>Python reference evidence, full derivations and run instructions are in the linked experiment report. Results are not a claim of a novel algorithm.</small></p></section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const sum = xs => xs.reduce((a,b)=>a+b,0);
+const dot = (a,b)=>sum(a.map((x,i)=>x*b[i]));
+const tr = a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const mm=(a,b)=>{const bt=tr(b);return a.map(r=>bt.map(c=>dot(r,c)));};
+const sub=(a,b)=>a.map((r,i)=>r.map((x,j)=>x-b[i][j]));
+const norm=a=>Math.sqrt(sum(a.flat().map(v=>v*v)));
+const identity=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const zeros=(m,n)=>Array.from({length:m},()=>Array(n).fill(0));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// Symmetric cyclic Jacobi rotations. The residual is explicitly checked.
+function eigenSym(input){
+  const n=input.length, a=input.map(r=>r.slice()), v=identity(n);
+  const tolerance=1e-14*Math.max(1,norm(a));
+  let converged=false;
+  for(let sweep=0;sweep<100;sweep++){
+    let largest=0;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+      const off=a[p][q];largest=Math.max(largest,Math.abs(off));
+      if(Math.abs(off)<=tolerance)continue;
+      const tau=(a[q][q]-a[p][p])/(2*off);
+      const t=(tau>=0?1:-1)/(Math.abs(tau)+Math.hypot(1,tau));
+      const c=1/Math.hypot(1,t),s=t*c,app=a[p][p],aqq=a[q][q];
+      a[p][p]=app-t*off;a[q][q]=aqq+t*off;a[p][q]=a[q][p]=0;
+      for(let i=0;i<n;i++)if(i!==p&&i!==q){
+        const aip=a[i][p],aiq=a[i][q];
+        a[i][p]=a[p][i]=c*aip-s*aiq;a[i][q]=a[q][i]=s*aip+c*aiq;
+      }
+      for(let i=0;i<n;i++){const vip=v[i][p],viq=v[i][q];v[i][p]=c*vip-s*viq;v[i][q]=s*vip+c*viq;}
+    }
+    if(largest<=tolerance){converged=true;break;}
+  }
+  if(!converged)throw new Error("Jacobi eigensolver did not converge");
+  const order=Array.from({length:n},(_,i)=>i).sort((i,j)=>a[j][j]-a[i][i]);
+  return {values:order.map(i=>a[i][i]),vectors:v.map(r=>order.map(i=>r[i]))};
+}
+function matrixCase(name){
+  const u=[[.5,.5,.5],[.5,-.5,.5],[.5,.5,-.5],[.5,-.5,-.5]],v=[[.6,-.8,0],[.8,.6,0],[0,0,1]];
+  const s={known:[6,3,1],rank_deficient:[6,3,0],repeated:[6,3,3]}[name];
+  return mm(u.map(r=>r.map((x,j)=>x*s[j])),tr(v));
+}
+function imageData(){
+  return Array.from({length:32},(_,i)=>Array.from({length:40},(_,j)=>
+    .45+.18*Math.sin(2*Math.PI*i/32)*Math.cos(2*Math.PI*j/40)
+    +.16*Math.exp(-(((i-15)/8)**2))*Math.exp(-(((j-19)/10)**2))
+    +.09*Math.cos(4*Math.PI*i/32)*Math.sin(4*Math.PI*j/40)
+    +.035*Math.sin(.13*(i+1)*(j+1))));
+}
+function decompose(a){
+  const left=a.length<=a[0].length, at=tr(a);
+  const eig=eigenSym(left?mm(a,at):mm(at,a));
+  const s=eig.values.map(v=>Math.sqrt(Math.max(v,0)));
+  return {a,left,s,v:eig.vectors};
+}
+function reconstruction(d,k){
+  if(k===0)return zeros(d.a.length,d.a[0].length);
+  const w=d.v.map(r=>r.slice(0,k)),p=mm(w,tr(w));
+  return d.left?mm(p,d.a):mm(d.a,p);
+}
+function metrics(d,k){
+  const a=d.a,rec=reconstruction(d,k),res=sub(a,rec),s2=d.s.map(x=>x*x);
+  const err=norm(res),storage=k*(a.length+a[0].length+1),dense=a.length*a[0].length;
+  const baseline=a.map(r=>r.map((x,j)=>j<k?x:0));
+  return {rank:k,rec,res,error:err,tail:Math.sqrt(sum(s2.slice(k))),
+          energy:sum(s2.slice(0,k))/sum(s2),rmse:err/Math.sqrt(dense),storage,dense,
+          ratio:storage?dense/storage:null,baseline:norm(sub(a,baseline))};
+}
+function pcaData(name){
+  const rows=[];
+  for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1]){
+    rows.push(name==="known_raw"?[10+2.4*a-1.6*b,-4+3.2*a+1.2*b,2+.5*c]:[20+10*a,3+a+.5*b,1+.1*c]);
+  }
+  return rows;
+}
+function pcaFit(name){
+  const x=pcaData(name),mean=tr(x).map(c=>sum(c)/x.length);
+  const scale=name==="scaled_standardized"?tr(x).map((c,j)=>Math.sqrt(sum(c.map(a=>(a-mean[j])**2))/x.length)):[1,1,1];
+  const z=x.map(r=>r.map((a,j)=>(a-mean[j])/scale[j]));
+  const d=decompose(z),variance=d.s.map(v=>v*v/(x.length-1)),ratio=variance.map(v=>v/sum(variance));
+  return {x,mean,scale,d,variance,ratio,scores:mm(z,d.v)};
+}
+function pcaMetrics(p,k){
+  const m=metrics(p.d,k);
+  const rec=m.rec.map(r=>r.map((v,j)=>v*p.scale[j]+p.mean[j]));
+  return {rank:k,energy:sum(p.ratio.slice(0,k)),error:m.error,tail:m.tail,rmse:norm(sub(p.x,rec))/Math.sqrt(p.x.length*3)};
+}
+function fmt(x,digits=5){
+  if(x===null)return "—";if(!Number.isFinite(x))return "undefined";if(x===0)return "0";
+  if(Math.abs(x)<.001||Math.abs(x)>=1e5){
+    const [a,b]=x.toExponential(digits-1).split("e");
+    return Number(a).toString()+" × 10<sup>"+Number(b)+"</sup>";
+  }
+  return Number(x.toPrecision(digits)).toString();
+}
+const pct=x=>fmt(100*x)+"%";
+const metric=(label,value)=>'<div class="metric"><small>'+label+'</small><strong>'+value+'</strong></div>';
+const table=(a)=>'<table class="numbers"><tbody>'+a.map(r=>'<tr>'+r.map(x=>'<td>'+fmt(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+const row=(cells,k,active)=>'<tr'+(k===active?' class="active"':'')+'>'+cells.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+function bars(id,values,k,percent=false){
+  const max=Math.max(...values,1e-15),w=500/values.length;
+  $(id).innerHTML='<line x1="55" y1="147" x2="600" y2="147" stroke="#79929d"/>'+values.map((v,i)=>{
+    const h=110*v/max,x=70+i*w;
+    return '<rect x="'+x+'" y="'+(147-h)+'" width="'+(w-20)+'" height="'+h+'" rx="3" fill="'+(i<k?'#16828a':'#afc0c6')+'"/><text x="'+(x+(w-20)/2)+'" y="'+(140-h)+'" text-anchor="middle">'+(percent?(100*v).toFixed(1)+"%":v.toFixed(3))+'</text><text x="'+(x+(w-20)/2)+'" y="170" text-anchor="middle">'+(i+1)+'</text>';
+  }).join("");
+}
+function scatter(scores){
+  const max1=Math.max(...scores.map(r=>Math.abs(r[0])),1e-9),max2=Math.max(...scores.map(r=>Math.abs(r[1])),1e-9);
+  $("pcaScatter").innerHTML='<line x1="20" y1="120" x2="340" y2="120" stroke="#869ca5"/><line x1="180" y1="15" x2="180" y2="220" stroke="#869ca5"/><text x="315" y="112">PC1</text><text x="187" y="20">PC2</text>'+scores.map(r=>'<circle cx="'+(180+140*r[0]/max1)+'" cy="'+(120-88*r[1]/max2)+'" r="7" fill="#16828a" fill-opacity=".65" stroke="#123b4d"/>').join("");
+}
+function draw(id,a,gain=1){
+  const ctx=$(id).getContext("2d"),img=ctx.createImageData(a[0].length,a.length);
+  a.flat().forEach((v,i)=>{const val=Math.round(clamp(v*gain,0,1)*255);img.data.set([val,val,val,255],4*i);});
+  ctx.putImageData(img,0,0);
+}
+const matrices=Object.fromEntries(["known","rank_deficient","repeated"].map(n=>[n,decompose(matrixCase(n))]));
+const pcas=Object.fromEntries(["known_raw","scaled_raw","scaled_standardized"].map(n=>[n,pcaFit(n)]));
+const im=decompose(imageData()),imageRanks=[0,1,2,4,8,16,24,32];
+function renderMatrix(){
+  const d=matrices[$("matrixCase").value],k=Number($("matrixRank").value),m=metrics(d,k);
+  $("matrixRankLabel").textContent=k;
+  $("matrixMetrics").innerHTML=metric("Frobenius residual",fmt(m.error))+metric("Predicted tail",fmt(m.tail))+metric("Retained energy",pct(m.energy))+metric("First-column residual",fmt(m.baseline));
+  $("originalMatrix").innerHTML=table(d.a);$("approxMatrix").innerHTML=table(m.rec);$("residualMatrix").innerHTML=table(m.res);
+  bars("matrixSpectrum",d.s,k);
+  $("matrixRows").innerHTML=[0,1,2,3].map(r=>{const v=metrics(d,r);return row([r,fmt(v.error),fmt(v.tail),pct(v.energy),fmt(v.baseline)],r,k);}).join("");
+}
+function renderPCA(){
+  const p=pcas[$("pcaCase").value],k=Number($("pcaRank").value),m=pcaMetrics(p,k);
+  $("pcaRankLabel").textContent=k;
+  $("pcaMetrics").innerHTML=metric("Explained variance",pct(m.energy))+metric("Transformed residual",fmt(m.error))+metric("Predicted tail",fmt(m.tail))+metric("Original-unit RMSE",fmt(m.rmse));
+  bars("pcaSpectrum",p.ratio,k,true);scatter(p.scores);
+  $("pcaRows").innerHTML=[0,1,2,3].map(r=>{const v=pcaMetrics(p,r);return row([r,pct(v.energy),fmt(v.error),fmt(v.tail),fmt(v.rmse)],r,k);}).join("");
+}
+function renderImage(){
+  const k=Number($("imageRank").value),m=metrics(im,k);
+  $("imageRankLabel").textContent=k;
+  draw("imageOriginal",im.a);draw("imageApprox",m.rec);draw("imageResidual",m.res.map(r=>r.map(Math.abs)),4);
+  $("imageMetrics").innerHTML=metric("Pixel RMSE",fmt(m.rmse))+metric("Retained energy",pct(m.energy))+metric("Factor values",m.storage+" / "+m.dense)+metric("Dense / factors",m.ratio===null?"—":fmt(m.ratio)+"×");
+  $("imageRows").innerHTML=imageRanks.map(r=>{const v=metrics(im,r);return row([r,fmt(v.rmse),pct(v.energy),v.storage,v.ratio===null?"—":fmt(v.ratio)+"×"],r,k);}).join("");
+  const x=r=>65+510*r/32,y=v=>150-120*v/2336;
+  $("storageChart").innerHTML='<line x1="65" y1="'+y(1280)+'" x2="575" y2="'+y(1280)+'" stroke="#bc7632" stroke-dasharray="6 4"/><text x="70" y="'+(y(1280)-7)+'">Dense: 1280</text><line x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(32)+'" y2="'+y(2336)+'" stroke="#16828a" stroke-width="3"/><circle cx="'+x(k)+'" cy="'+y(m.storage)+'" r="7" fill="#122d41"/><text x="'+clamp(x(k),85,545)+'" y="'+Math.max(16,y(m.storage)-12)+'" text-anchor="middle">'+m.storage+'</text><text x="65" y="173">0</text><text x="575" y="173" text-anchor="end">32 components</text>';
+}
+function browserChecks(){
+  let count=0;
+  const check=(a,b,tol=2e-7)=>{if(!Number.isFinite(a)||Math.abs(a-b)>tol)throw new Error("Numerical mismatch "+a+" vs "+b);count++;};
+  for(const [name,d] of Object.entries(matrices)){
+    const expected={known:[6,3,1],rank_deficient:[6,3,0],repeated:[6,3,3]}[name];d.s.forEach((x,i)=>check(x,expected[i]));
+    for(let k=0;k<=3;k++){const m=metrics(d,k);check(m.error,m.tail);check(Math.max(0,m.error-m.baseline),0);}
+  }
+  for(const p of Object.values(pcas))for(let k=0;k<=3;k++){const m=pcaMetrics(p,k);check(m.error,m.tail);}
+  for(const k of imageRanks){const m=metrics(im,k);check(m.error,m.tail);}
+  return count;
+}
+function reset(){ $("matrixCase").value="known";$("matrixRank").value="1";$("pcaCase").value="known_raw";$("pcaRank").value="2";$("imageRank").value="4";renderMatrix();renderPCA();renderImage();}
+function init(){
+  try{
+    $("matrixCase").addEventListener("change",renderMatrix);$("matrixRank").addEventListener("input",renderMatrix);
+    $("pcaCase").addEventListener("change",renderPCA);$("pcaRank").addEventListener("input",renderPCA);
+    $("imageRank").addEventListener("input",renderImage);$("reset").addEventListener("click",reset);
+    reset();$("verificationStatus").textContent=browserChecks()+" independent browser numerical comparisons: PASS";
+  }catch(err){$("verificationStatus").className="error";$("verificationStatus").textContent="Verification failed: "+err.message;throw err;}
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={matrices,pcas,im,metrics,pcaMetrics,fmt,browserChecks,init};
+else init();
+</script>
+</body>
+</html>

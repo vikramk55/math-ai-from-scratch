@@ -1,0 +1,7 @@
+{
+  "zero_matrix_energy_undefined": true,
+  "constant_standardization_rejected": true,
+  "repeated_singular_values_basis_not_unique": true,
+  "rank_zero_storage_ratio_undefined": true,
+  "heldout_uses_training_fit": true
+}
