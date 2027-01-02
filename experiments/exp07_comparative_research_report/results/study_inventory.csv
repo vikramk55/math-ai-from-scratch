@@ -1,0 +1,7 @@
+study,topic,runs,states,derivative_rows,metric,caution
+01,Gradient descent,7,427,4,final MSE,Exact boundary for this quadratic only
+02,Multivariable regression,8,968,40,final MSE,Compare representations within a fixed geometry
+03,Logistic regression,7,1407,96,penalized objective,"Sufficient bound, not exact boundary"
+04,Backpropagation,7,3507,204,BCE / training accuracy,"Synthetic training cases, no generalization"
+05,Gradient checking,,,464,tolerance ratio,Injected faults at chosen probes only
+06,SVD and PCA,,,,rank residual / explained variance,Input variance is not task accuracy
